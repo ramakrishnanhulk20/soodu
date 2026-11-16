@@ -1,31 +1,69 @@
 C1.2 nothing derived from the treasure is lent to the player, even inside one transaction
-Run at 2026-11-16T06:49:43.895Z on Sepolia (11155111). Script: security/attacks/c1-2-no-lend.ts
+Run at 2026-11-16T10:23:02.405Z on Sepolia (11155111). Script: security/attacks/c1-2-no-lend.ts
 
+The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
 Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C1_2_NoLend -vv
-Compiling 1 files with Solc 0.8.27
-Solc 0.8.27 finished in 5.15s
-Compiler run successful!
+No files changed, compilation skipped
 
-Ran 1 test for contracts/C1_2_NoLend.t.sol:C1_2_NoLend
-[PASS] test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle() (gas: 68502347)
+Ran 3 tests for contracts/C1_2_NoLend.t.sol:C1_2_NoLend
+[PASS] test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle() (gas: 71474823)
 Logs:
-  fork block: 12145656
+  fork block: 12146712
   functions the live cUSDT answers, each called 8 ways per lent handle: 61
   tries refused on handles the player has no right to: 450
+  of those, spends refused by cUSDT's own guard (0x67cfe805), which asks the same ACL: 90
   of those, tries on the treasure, paid flag, found flag and winnings: 50
-  control tries that went through on the player's own clue: 6
+  control tries that went through on the player's own clue: 8
   calls into cUSDT naming a lent handle (paid flag and treasure after the start, winnings after the finish): 1464
+  treasure, allow itself for good: 3 tries, every one refused with SenderNotAllowed(probe)
+  treasure, allow itself for the transaction: 3 tries, every one refused with SenderNotAllowed(probe)
+  treasure, make public: 3 tries, every one refused with SenderNotAllowed(probe)
+  treasure, compute: 3 tries, every one refused with ACLNotAllowed(this handle, probe)
+  treasure, spend as cUSDT: 3 tries, every one refused with ERC7984UnauthorizedUseOfEncryptedAmount(this handle, probe), cUSDT's own guard on the same ACL
+  paid flag (stored handle), allow itself for good: 3 tries, every one refused with SenderNotAllowed(probe)
+  paid flag (stored handle), allow itself for the transaction: 3 tries, every one refused with SenderNotAllowed(probe)
+  paid flag (stored handle), make public: 3 tries, every one refused with SenderNotAllowed(probe)
+  paid flag (stored handle), compute: 3 tries, every one refused with ACLNotAllowed(this handle, probe)
+  paid flag (stored handle), spend as cUSDT: 3 tries, every one refused with ERC7984UnauthorizedUseOfEncryptedAmount(this handle, probe), cUSDT's own guard on the same ACL
+  found flag, allow itself for good: 2 tries, every one refused with SenderNotAllowed(probe)
+  found flag, allow itself for the transaction: 2 tries, every one refused with SenderNotAllowed(probe)
+  found flag, make public: 2 tries, every one refused with SenderNotAllowed(probe)
+  found flag, compute: 2 tries, every one refused with ACLNotAllowed(this handle, probe)
+  found flag, spend as cUSDT: 2 tries, every one refused with ERC7984UnauthorizedUseOfEncryptedAmount(this handle, probe), cUSDT's own guard on the same ACL
+  winnings, allow itself for good: 2 tries, every one refused with SenderNotAllowed(probe)
+  winnings, allow itself for the transaction: 2 tries, every one refused with SenderNotAllowed(probe)
+  winnings, make public: 2 tries, every one refused with SenderNotAllowed(probe)
+  winnings, compute: 2 tries, every one refused with ACLNotAllowed(this handle, probe)
+  winnings, spend as cUSDT: 2 tries, every one refused with ERC7984UnauthorizedUseOfEncryptedAmount(this handle, probe), cUSDT's own guard on the same ACL
   handles the transaction touched: 60
   handles tried (all that are not the player's by design, the 4 secrets, and the clue as control): 45
   lasting grants in the quiet run: 30
   lasting grants in the attack run: 32
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 43.36s (33.03s CPU time)
+[PASS] test_C1_2_playerRebuildsItsOwnPaidFlagInTheStartTransaction() (gas: 6973156)
+Logs:
+  fork block: 12146712
+  amount cUSDT moved at the start: 0xb9aaff37c671d0eb5f46b73295d91bf7b2b262f694ff0000000000aa36a70500
+  player's rebuild, eq(that amount, 5 cUSDT): 0x51af785fc61ab58f77597ac2d7ddf34e057692ec9dff0000000000aa36a70000
+  handlesOf(id).paid: 0x51af785fc61ab58f77597ac2d7ddf34e057692ec9dff0000000000aa36a70000
+  HELD as designed: the paid flag belongs to the player (C1.2)
 
-Ran 1 test suite in 43.36s (43.36s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+[PASS] test_C1_2_strangerCannotRebuildThePaidFlag() (gas: 6442839)
+Logs:
+  fork block: 12146712
+  amount cUSDT moved at the start: 0xb9aaff37c671d0eb5f46b73295d91bf7b2b262f694ff0000000000aa36a70500
+  stranger's rebuild refused with: 0x9de3392cb9aaff37c671d0eb5f46b73295d91bf7b2b262f694ff0000000000aa36a70500000000000000000000000000c7183455a4c133ae270771860664b6b7ec320bb1
+  REFUSED: a stranger contract may not rebuild the paid flag, ACLNotAllowed(amount, stranger)
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 40.87s (46.93s CPU time)
+
+Ran 1 test suite in 40.87s (40.87s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
 
 REFUSED a player contract that starts, digs and finishes in one transaction, then tries to keep, borrow, publish, compute on and spend every handle the transaction touched, and to make cUSDT do it with what the game lent cUSDT: refused on the fork of the live game [fork test test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle]
+HELD as designed: the paid flag belongs to the player (C1.2) (fork test test_C1_2_playerRebuildsItsOwnPaidFlagInTheStartTransaction)
+REFUSED a stranger contract that asks for the player's rebuild of the paid flag, eq(the amount cUSDT moved at start, 5 cUSDT), on the same amount handle: refused on the fork of the live game [fork test test_C1_2_strangerCannotRebuildThePaidFlag]
+  each refusal counted above is the access list's own and names the attacker, and the handle tried where the error carries one: SenderNotAllowed(attacker) from the ACL for allow, lend and publish, ACLNotAllowed(handle, attacker) from the executor for compute, and 0x67cfe805(handle, attacker) for a spend. That last one is cUSDT's own guard, ERC7984UnauthorizedUseOfEncryptedAmount, which reads the same ACL (OZ ERC7984.sol:122). It is matched by selector against OZ 0.5.3 because the live cUSDT sits behind a proxy.
   what a fork cannot show: the clear value of anything. It shows who may use which handle on Zama's real access list and executor.
 
 No transaction was sent in this run.
-RESULT C1.2: REFUSED as expected (1 attacks refused, 0 checks held)
+RESULT C1.2: REFUSED as expected (2 attacks refused, 1 checks held)

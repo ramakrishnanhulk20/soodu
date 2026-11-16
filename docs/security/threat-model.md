@@ -233,12 +233,17 @@ Each line is an outcome the code must uphold, and names how it will be shown.
   (Hardhat, with its own clue as the working control), and one that starts on Sepolia's real ACL
   and executor and tries the same on those three plus the found flag (fork, with its own fee handle
   as the control). Every attempt must fail, while the control works.
+  The paid flag belongs to the player. Zama's handles do not record who computed them, and cUSDT
+  lets the player keep the amount it moved at start, so a player contract can rebuild
+  eq(that amount, 5 cUSDT) in the start transaction, get the very same handle, and make it public or
+  lend it. That reveals only the player's own fee status, which they know and could disclose
+  through cUSDT anyway. Only third parties are kept out of it, and a stranger asking is refused.
   Two values reach the player by design and carry nothing new: Zama's input check lends each
   player's own dug square back to them for the transaction (they chose it), and at finish cUSDT
   grants the player the amount it paid them, which their clues already told them.
 * C1.3 Every encrypted value entering the game is a fresh input bound to the game and to the direct
   caller, or the amount cUSDT passes in its callback. Every dig needs a non-empty proof. No function
-  takes an existing handle as an argument. Shown by: an empty proof with a clue handle, a proof for
+  takes an existing handle as an argument except the cUSDT callback, whose caller is checked first. Shown by: an empty proof with a clue handle, a proof for
   another user, another contract and the wrong type, all reverting.
 * C1.4 The treasure handle is written once, at start, and never reassigned.
 * C1.5 The treasure becomes publicly decryptable only after the finish is final: the reveal delay
@@ -287,8 +292,10 @@ Each line is an outcome the code must uphold, and names how it will be shown.
   Checking the gas left after the call is not enough, because an out-of-gas several calls deep
   hands back each level's 1/64 share. Nor by using up Zama's compute meter first, which is shared
   by every call in a transaction (and every transaction in a block, if Zama sets a block cap): a
-  payment the meter refuses reverts the finish with PayoutOutOfCompute. Every other failure defers
-  (the token's own refusal, a Zama host refusal, running out of gas inside the fixed budget); the
+  payment the meter refuses reverts the finish with PayoutOutOfCompute. Every other failure inside
+  the payment defers (the token's own refusal, running out of gas inside the fixed budget). A Zama
+  ACL pause or deny of the game refuses earlier, at finish's own grant to cUSDT, so finish reverts
+  and the hunt stays live until Zama lifts it; the
   budgets a caller controls, gas and the meter, are closed. Shown by: a second finish, a stranger's finish after the deadline, a mock token
   that reverts on payout, a stranger's finish tried at every gas limit from 30,000 to the estimate
   in steps of 1,000, none of which defers, and a contract that burns compute and then finishes in
@@ -310,7 +317,10 @@ Each line is an outcome the code must uphold, and names how it will be shown.
   reveal and publish all work while paused. There is no withdrawal function. The owner can return a
   plain ERC-20 token sent to the game by mistake, and that function refuses cUSDT by address, so
   the bank cannot move that way even if a Zama upgrade ever gave cUSDT an ERC-20 transfer.
-* C3.8 Every function that calls out sets its final state first and cannot be re-entered.
+* C3.8 Every function a stranger can call that calls out sets its final state first and cannot be
+  re-entered (nonReentrant). Two writes or calls sit outside that pattern, both harmless: finish
+  writes payoutPending after a failed payment, still behind the guard, and the owner-only
+  rescueERC20 calls the stray token with no guard and holds no game state.
 * C3.9 No contract uses `tx.origin` or treats "has code" as "is a contract": with Privy's sponsored
   gas every player's address has code and `tx.origin` is the bundler.
 
@@ -333,6 +343,13 @@ Each line is an outcome the code must uphold, and names how it will be shown.
   list, so finish, reveal and publish work on a hunt with zero digs.
 * C4.4 `confirmReveal` checks the proof against the treasure handle read from storage, stores and
   emits exactly the value it checked, and succeeds once.
+* C4.5 The reveal makes only the treasure public. The squares, clues, paid flag and winnings stay
+  sealed until the player publishes, and found is never published. Shown by: the fork transition
+  test and prove-reveal, which open nothing but the treasure before publish.
+* C4.6 Every sealed value has at least one input only the game may use. The values without one
+  are named, with who can reach them: the paid flag (the player, C1.2) and the pre-dig found and
+  winnings constants (anyone, C9.4). Any new mode, the shared island included, is checked against
+  this before it ships.
 
 ### C5. Liveness under fixed limits
 
@@ -426,7 +443,8 @@ Each line is an outcome the code must uphold, and names how it will be shown.
 * C9.3 The unpaid constant clue lies outside 0 to 5, and `publish` includes the paid flag and the
   winnings, so the page can prove an unpaid or a payout instead of inferring it.
 * C9.4 "Try to peek" shows what it attempted and the refusal. If an attempt on a live hunt ever
-  succeeds, the page shows a security failure and the daily job reports it. Until a hunt's first
+  succeeds, the page shows a security failure and the daily job reports it, except on the paid
+  flag, which the player may have made public themselves (C1.2). Until a hunt's first
   dig, its found flag and winnings are plain encryptions of false and zero. Their handles depend
   only on the value, the type, the chain and the block, so another contract that encrypts the same
   constant in the same block shares them and may make them public. They are public constants, not
@@ -434,8 +452,8 @@ Each line is an outcome the code must uphold, and names how it will be shown.
 
 ### C10. Outfitter
 
-* C10.1 The Outfitter holds no tokens after any call, reaches only the two token addresses fixed at
-  deploy, and gives a fixed amount per call. Shown by: balance checks and a fork test against Zama's
+* C10.1 The Outfitter holds no tokens after any call, reaches only the two token addresses and the
+  game fixed at deploy, and gives a fixed amount per call. Shown by: balance checks and a fork test against Zama's
   live tokens.
 
 ### The five general standards, as applied here

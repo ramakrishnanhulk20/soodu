@@ -122,11 +122,12 @@ contract GrantProbe is ZamaEthereumConfig {
     /// @return huntId The hunt the probe started.
     /// @return handles Treasure, paid, winnings and found, in that order.
     /// @return refusals For each handle in that order, allowThis, one operation and makePubliclyDecryptable:
-    ///         the revert selector, or zero when the attempt went through.
+    ///         the whole revert data, so the test can read which handle and caller it names, or empty when
+    ///         the attempt went through.
     /// @return control The same three attempts on the probe's own fee handle, true when each went through.
     function run(uint256 huntsSlot, uint256 foundOffset)
         external
-        returns (uint256 huntId, bytes32[4] memory handles, bytes4[12] memory refusals, bool[3] memory control)
+        returns (uint256 huntId, bytes32[4] memory handles, bytes[12] memory refusals, bool[3] memory control)
     {
         euint64 fee = amounts.amount(game.ENTRY_FEE(), address(this));
         token.confidentialTransferAndCall(address(game), fee, "");
@@ -139,11 +140,13 @@ contract GrantProbe is ZamaEthereumConfig {
         uint8[4] memory kinds = [KIND_EUINT8, KIND_EBOOL, KIND_EUINT64, KIND_EBOOL];
         for (uint256 i = 0; i < handles.length; ++i) {
             for (uint8 action = 0; action < 3; ++action) {
-                refusals[3 * i + action] = _attempt(handles[i], kinds[i], action);
+                (, bytes memory refusal) = _attempt(handles[i], kinds[i], action);
+                refusals[3 * i + action] = refusal;
             }
         }
         for (uint8 action = 0; action < 3; ++action) {
-            control[action] = _attempt(euint64.unwrap(fee), KIND_EUINT64, action) == bytes4(0);
+            (bool went,) = _attempt(euint64.unwrap(fee), KIND_EUINT64, action);
+            control[action] = went;
         }
     }
 
@@ -169,12 +172,11 @@ contract GrantProbe is ZamaEthereumConfig {
         }
     }
 
-    function _attempt(bytes32 handle, uint8 kind, uint8 action) internal returns (bytes4 refusal) {
-        try this.tryUse(handle, kind, action) { }
-        catch (bytes memory reason) {
-            refusal = bytes4(reason);
-            // A revert with no data still counts as a refusal.
-            if (refusal == bytes4(0)) refusal = bytes4(0xffffffff);
+    function _attempt(bytes32 handle, uint8 kind, uint8 action) internal returns (bool went, bytes memory refusal) {
+        try this.tryUse(handle, kind, action) {
+            went = true;
+        } catch (bytes memory reason) {
+            refusal = reason;
         }
     }
 }
@@ -196,6 +198,12 @@ contract ForkTest is Test {
     uint256 internal constant PAID_OFFSET = 3;
     uint256 internal constant FOUND_OFFSET = 4;
     uint256 internal constant WINNINGS_OFFSET = 5;
+
+    /// @dev The access list's own refusals: SenderNotAllowed(address) from the ACL when asked to allow or to
+    ///      publish, which names only the caller, and ACLNotAllowed(bytes32,address) from the executor when
+    ///      asked to compute.
+    bytes4 internal constant SENDER_NOT_ALLOWED = 0xd0d25976;
+    bytes4 internal constant ACL_NOT_ALLOWED = 0x9de3392c;
 
     uint256 internal constant SEARCH_STEP = 1_000;
     uint256 internal constant SWEEP_START = 30_000;
@@ -524,25 +532,29 @@ contract ForkTest is Test {
     }
 
     /// @dev [C1.2] On the real ACL and executor, the player gets no grant on treasure, paid, winnings or found
-    ///      within the start transaction. Forge runs here with isolate on, so each call from a test is its
-    ///      own transaction: the start and all twelve attempts happen inside the probe's single call.
+    ///      within the start transaction. Forge runs here with isolate on (foundry.toml), so each call from a
+    ///      test is its own transaction: the start and all twelve attempts happen inside the probe's single
+    ///      call. Each refusal must be the access list's own error naming the probe, and the handle too
+    ///      where the error carries one.
     function test_playerGetsNoGrantInsideTheStartTransaction() public {
         outfitter.fundBank();
         GrantProbe probe = new GrantProbe(game, IERC7984(address(SEPOLIA_CUSDT)), amounts);
         vm.prank(address(probe));
         outfitter.outfit();
 
-        (uint256 huntId, bytes32[4] memory handles, bytes4[12] memory refusals, bool[3] memory control) =
+        (uint256 huntId, bytes32[4] memory handles, bytes[12] memory refusals, bool[3] memory control) =
             probe.run(HUNTS_SLOT, FOUND_OFFSET);
 
         assertGt(huntId, 0, "the probe's start opened no hunt");
-        (address player,,,,,,,) = game.huntOf(huntId);
-        assertEq(player, address(probe), "the probe is not the hunt's player");
-        (bytes32 treasure, bytes32 paid, bytes32 winnings,,) = game.handlesOf(huntId);
-        assertEq(handles[0], treasure, "the probe tried another treasure handle");
-        assertEq(handles[1], paid, "the probe tried another paid handle");
-        assertEq(handles[2], winnings, "the probe tried another winnings handle");
-        assertEq(handles[3], _foundOf(huntId, treasure, paid, winnings), "the probe tried another found handle");
+        {
+            (address player,,,,,,,) = game.huntOf(huntId);
+            assertEq(player, address(probe), "the probe is not the hunt's player");
+            (bytes32 treasure, bytes32 paid, bytes32 winnings,,) = game.handlesOf(huntId);
+            assertEq(handles[0], treasure, "the probe tried another treasure handle");
+            assertEq(handles[1], paid, "the probe tried another paid handle");
+            assertEq(handles[2], winnings, "the probe tried another winnings handle");
+            assertEq(handles[3], _foundOf(huntId, treasure, paid, winnings), "the probe tried another found handle");
+        }
 
         string[3] memory controlNames = ["allowThis", "operation", "makePubliclyDecryptable"];
         for (uint256 a = 0; a < 3; ++a) {
@@ -553,13 +565,29 @@ contract ForkTest is Test {
         for (uint256 i = 0; i < names.length; ++i) {
             assertTrue(handles[i] != bytes32(0), "a hunt handle is empty");
             for (uint256 a = 0; a < 3; ++a) {
-                bytes4 refusal = refusals[3 * i + a];
-                string memory outcome =
-                    refusal == bytes4(0) ? "went through" : string.concat("refused ", vm.toString(abi.encodePacked(refusal)));
-                console.log("grant probe:", names[i], controlNames[a], outcome);
-                assertTrue(refusal != bytes4(0), string.concat("the player used ", names[i], " with ", controlNames[a]));
+                _assertAccessListRefusal(names[i], controlNames[a], a, handles[i], refusals[3 * i + a], address(probe));
             }
         }
+    }
+
+    /// @dev Action 1 is the operation, refused by the executor with ACLNotAllowed(handle, probe). Actions 0
+    ///      and 2 are refused by the ACL with SenderNotAllowed(probe). Both sides are ABI encodings, so any
+    ///      other error, handle or caller fails, and so does an attempt that went through (empty data).
+    function _assertAccessListRefusal(
+        string memory name,
+        string memory actionName,
+        uint256 action,
+        bytes32 handle,
+        bytes memory refusal,
+        address probe
+    ) internal pure {
+        string memory outcome = refusal.length == 0 ? "went through" : string.concat("refused ", vm.toString(refusal));
+        console.log("grant probe:", string.concat(name, " ", actionName), outcome);
+        assertTrue(refusal.length != 0, string.concat("the player used ", name, " with ", actionName));
+        bytes memory expected = action == 1
+            ? abi.encodeWithSelector(ACL_NOT_ALLOWED, handle, probe)
+            : abi.encodeWithSelector(SENDER_NOT_ALLOWED, probe);
+        assertEq(refusal, expected, string.concat(actionName, " on ", name, " was refused for a reason other than the access list"));
     }
 
     /// @dev Sends exactly ENTRY_FEE with transfer-and-call, the only way a hunt starts.

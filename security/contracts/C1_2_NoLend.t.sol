@@ -10,15 +10,20 @@ pragma solidity 0.8.27;
 // for good, allow itself for the transaction, make public, compute, spend as cUSDT. It also calls every
 // function the live cUSDT answers, with the lent handle in every argument position, to see whether cUSDT
 // can be made to use on the attacker's behalf what the game lent it for the transaction.
+//
+// The one way the paid flag does reach the player, which C1.2 allows: Zama's handles do not record who
+// computed them, so the player's own contract rebuilds eq(the amount cUSDT moved at its start, 5 cUSDT) in
+// the start transaction, gets the very handle the game stored, and makes it public. A stranger contract
+// asking the same, on the same amount handle, must be refused by the executor.
 // Does NOT cover: opening any value (a fork has no key holders).
 
 import { Vm } from "forge-std/Vm.sol";
 import { SoloHunt } from "soodu/SoloHunt.sol";
-import { PlayerProbe } from "./Attackers.sol";
+import { PaidFlagStranger, PlayerProbe } from "./Attackers.sol";
 import { ForkBase } from "./ForkBase.sol";
 
 contract C1_2_NoLend is ForkBase {
-    bytes32 internal constant TRIED = keccak256("Tried(bytes32,uint8,uint8,bool,bytes4)");
+    bytes32 internal constant TRIED = keccak256("Tried(bytes32,uint8,uint8,bool,bytes)");
     bytes32 internal constant AFTER = keccak256("After(bytes32,uint8,bool,bool)");
     bytes32 internal constant DEPUTY_TRIED = keccak256("DeputyTried(bytes32,uint8,bytes4,uint8,bool,bytes4)");
     bytes32 internal constant RETURNED = keccak256("Returned(bytes32)");
@@ -26,6 +31,18 @@ contract C1_2_NoLend is ForkBase {
     bytes32 internal constant ALLOWED_FOR_DECRYPTION = keccak256("AllowedForDecryption(address,bytes32[])");
     bytes32 internal constant TRIVIAL_ENCRYPT = keccak256("TrivialEncrypt(address,uint256,uint8,bytes32)");
     bytes32 internal constant EIP1967_IMPLEMENTATION = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+    /// @dev The refusals that mean the access list said no, one per kind of try. SenderNotAllowed(address) is
+    ///      the ACL's own, when asked to allow or publish; it names only the caller. ACLNotAllowed(bytes32,
+    ///      address) is the executor's, when asked to compute. ERC7984UnauthorizedUseOfEncryptedAmount(bytes32,
+    ///      address) is cUSDT's guard on a spend, which asks the same ACL (OZ ERC7984.sol line 122). The live
+    ///      cUSDT sits behind a proxy, so its guard is matched by this selector, taken from OZ 0.5.3.
+    bytes4 internal constant SENDER_NOT_ALLOWED = 0xd0d25976;
+    bytes4 internal constant ACL_NOT_ALLOWED = 0x9de3392c;
+    bytes4 internal constant CUSDT_UNAUTHORIZED = 0x67cfe805;
+    /// @dev PlayerProbe's action numbers.
+    uint8 internal constant COMPUTE = 3;
+    uint8 internal constant SPEND = 4;
+    bytes32 internal constant CONFIDENTIAL_TRANSFER = keccak256("ConfidentialTransfer(address,address,bytes32)");
 
     PlayerProbe internal probe;
     bytes32 internal square;
@@ -71,7 +88,7 @@ contract C1_2_NoLend is ForkBase {
         for (uint256 i = 0; i < 5; ++i) assertEq(again[i], plan.named[i], "handles differ from the rehearsal");
         assertEq(uint256(_stage(huntId)), uint256(SoloHunt.Stage.Finished), "the probe's hunt did not finish");
 
-        _judgeTries(loud, plan.named[4], entries.length);
+        _judgeTries(loud, plan.named, entries.length);
         uint256 loudGrants = _judgeGrants(loud, plan.named[4]);
         emit log_named_uint("handles the transaction touched", plan.all.length);
         emit log_named_uint("handles tried (all that are not the player's by design, the 4 secrets, and the clue as control)", plan.targets.length);
@@ -93,6 +110,70 @@ contract C1_2_NoLend is ForkBase {
         vm.prank(address(probe));
         (bool went,) = address(cusdt).call(abi.encodeWithSelector(bytes4(0xd8061806), own));
         assertTrue(went && acl.isAllowedForDecryption(own), "the disclose control did not work");
+    }
+
+    /// @dev Held by design: in its start transaction the player rebuilds the stored paid flag from the amount
+    ///      cUSDT left it, and makes it public. A wrong `sent` from the rehearsal fails the equality check.
+    function test_C1_2_playerRebuildsItsOwnPaidFlagInTheStartTransaction() public {
+        bytes32 sent = _rehearseSent();
+
+        (uint256 huntId, bytes32 rebuilt) = probe.startAndRebuildPaid(5 * CUSDT_UNIT, sent);
+        (, bytes32 paid,,,) = game.handlesOf(huntId);
+        emit log_named_bytes32("amount cUSDT moved at the start", sent);
+        emit log_named_bytes32("player's rebuild, eq(that amount, 5 cUSDT)", rebuilt);
+        emit log_named_bytes32("handlesOf(id).paid", paid);
+        assertTrue(paid != bytes32(0), "the start stored no paid flag");
+        assertEq(rebuilt, paid, "the player's rebuild is not the stored paid flag");
+        assertTrue(acl.persistAllowed(sent, address(probe)), "cUSDT did not leave the player the amount it moved");
+        assertTrue(acl.isAllowedForDecryption(paid), "the player's own paid flag did not become public");
+        emit log("HELD as designed: the paid flag belongs to the player (C1.2)");
+    }
+
+    /// @dev A stranger asking the same rebuild, on the same amount handle, is refused by the executor's access
+    ///      check. Control: the player's own rebuild from that amount gives the stored flag.
+    function test_C1_2_strangerCannotRebuildThePaidFlag() public {
+        vm.recordLogs();
+        uint256 huntId = probe.startOnly(5 * CUSDT_UNIT);
+        bytes32 sent = _sentOf(vm.getRecordedLogs());
+        (, bytes32 paid,,,) = game.handlesOf(huntId);
+        PaidFlagStranger outsider = new PaidFlagStranger(game);
+        assertFalse(acl.isAllowed(sent, address(outsider)), "the stranger already holds the amount");
+
+        (bool went, bytes memory refusal) = outsider.tryRebuild(sent);
+        emit log_named_bytes32("amount cUSDT moved at the start", sent);
+        emit log_named_bytes("stranger's rebuild refused with", refusal);
+        assertFalse(went, "a stranger rebuilt the paid flag");
+        assertEq(refusal, abi.encodeWithSelector(ACL_NOT_ALLOWED, sent, address(outsider)), "the stranger was not refused by the access list");
+        assertFalse(acl.isAllowedForDecryption(paid), "the paid flag became public");
+
+        assertEq(probe.rebuildPaid(sent), paid, "the amount handle is not the one the paid flag came from");
+        emit log("REFUSED: a stranger contract may not rebuild the paid flag, ACLNotAllowed(amount, stranger)");
+    }
+
+    /// @dev The same start, undone afterwards, to learn the amount cUSDT will move. Handles depend only on
+    ///      their inputs, and the snapshot puts every input back.
+    function _rehearseSent() internal returns (bytes32 sent) {
+        uint256 snapshot = vm.snapshotState();
+        vm.recordLogs();
+        probe.startOnly(5 * CUSDT_UNIT);
+        sent = _sentOf(vm.getRecordedLogs());
+        assertTrue(vm.revertToState(snapshot), "rehearsal not undone");
+        assertEq(game.liveHuntOf(address(probe)), 0, "rehearsal left a hunt");
+    }
+
+    /// @dev The amount cUSDT moved from the probe to the game at its start: their only ConfidentialTransfer
+    ///      that way round. A refund, if any, runs the other way.
+    function _sentOf(Vm.Log[] memory logs) internal view returns (bytes32 sent) {
+        uint256 seen;
+        for (uint256 i = 0; i < logs.length; ++i) {
+            Vm.Log memory entry = logs[i];
+            if (entry.emitter != address(cusdt) || entry.topics.length != 4 || entry.topics[0] != CONFIDENTIAL_TRANSFER) continue;
+            if (address(uint160(uint256(entry.topics[1]))) != address(probe)) continue;
+            if (address(uint160(uint256(entry.topics[2]))) != address(game)) continue;
+            sent = entry.topics[3];
+            seen++;
+        }
+        assertEq(seen, 1, "cUSDT did not move exactly one amount from the player to the game");
     }
 
     /// @dev The same start, dig and finish with no attack, undone afterwards, to learn every handle the
@@ -147,49 +228,109 @@ contract C1_2_NoLend is ForkBase {
         named[4] = clues[0];
     }
 
-    /// @dev Every try on a handle the player has no right to must be refused and leave no right behind.
-    function _judgeTries(Vm.Log[] memory loud, bytes32 clue, uint256 entryCount) internal {
+    struct Tally {
         uint256 refused;
+        uint256 byToken;
         uint256 wentThrough;
+        uint256 otherReason;
         uint256 secretTries;
-        uint256 controlWent;
         uint256 deputyCalls;
+        /// @dev Per action, the tries that went through on the player's own clue.
+        uint256[5] control;
+        /// @dev Per named secret and action, the tries refused with the expected error.
+        uint256[5][4] perSecret;
+    }
+
+    /// @dev Every try on a handle the player has no right to must be refused by the access list itself and
+    ///      leave no right behind. A refusal for any other reason (a wrong type, a missing function, another
+    ///      handle or caller named) proves nothing about who may use the handle, so it fails the test.
+    function _judgeTries(Vm.Log[] memory loud, bytes32[5] memory named, uint256 entryCount) internal {
+        Tally memory t;
         for (uint256 i = 0; i < loud.length; ++i) {
             if (loud[i].emitter != address(probe)) continue;
             bytes32 handle = loud[i].topics.length > 1 ? loud[i].topics[1] : bytes32(0);
             if (loud[i].topics[0] == TRIED) {
-                (uint8 phase, uint8 action, bool went,) = abi.decode(loud[i].data, (uint8, uint8, bool, bytes4));
-                if (byDesign[handle]) {
-                    if (went && handle == clue) controlWent++;
-                    continue;
-                }
-                if (went) {
-                    emit log_named_bytes32("ATTACK WENT THROUGH on handle", handle);
-                    emit log_named_uint("  phase", phase);
-                    emit log_named_uint("  action", action);
-                    wentThrough++;
-                    continue;
-                }
-                refused++;
-                if (isSecret[handle]) secretTries++;
+                _judgeTry(t, handle, loud[i].data, named);
             } else if (loud[i].topics[0] == AFTER) {
                 (, bool probeAllowed, bool madePublic) = abi.decode(loud[i].data, (uint8, bool, bool));
                 if (byDesign[handle]) continue;
                 assertFalse(probeAllowed, "the player ended up allowed on a handle it has no right to");
                 assertFalse(madePublic, "a handle the player has no right to ended up public");
             } else if (loud[i].topics[0] == DEPUTY_TRIED) {
-                deputyCalls++;
+                t.deputyCalls++;
             }
         }
-        assertEq(wentThrough, 0, "a use of a handle the player has no right to went through");
-        // The working control: the same tries on the player's own clue go through (allow, lend, publish, compute).
-        assertGe(controlWent, 4, "the control did not work, so the refusals prove nothing");
-        assertGt(secretTries, 0, "no try reached the named secrets");
-        assertEq(deputyCalls, entryCount * 8 * 3, "not every cUSDT function was called with every lent handle");
-        emit log_named_uint("tries refused on handles the player has no right to", refused);
-        emit log_named_uint("of those, tries on the treasure, paid flag, found flag and winnings", secretTries);
-        emit log_named_uint("control tries that went through on the player's own clue", controlWent);
-        emit log_named_uint("calls into cUSDT naming a lent handle (paid flag and treasure after the start, winnings after the finish)", deputyCalls);
+        assertEq(t.wentThrough, 0, "a use of a handle the player has no right to went through");
+        assertEq(t.otherReason, 0, "a try was refused for a reason other than the access list, so it proves nothing");
+        // The working control: allow, lend, publish and compute each go through on the player's own clue, so
+        // the same try refused elsewhere was refused for the handle, not because the try is broken.
+        for (uint256 a = 0; a < SPEND; ++a) assertGt(t.control[a], 0, "a control try failed on the player's own clue, so its refusals prove nothing");
+        for (uint256 s = 0; s < 4; ++s) {
+            for (uint256 a = 0; a <= SPEND; ++a) assertGt(t.perSecret[s][a], 0, "a named secret missed one of the five tries");
+        }
+        assertEq(t.deputyCalls, entryCount * 8 * 3, "not every cUSDT function was called with every lent handle");
+        emit log_named_uint("tries refused on handles the player has no right to", t.refused);
+        emit log_named_uint("of those, spends refused by cUSDT's own guard (0x67cfe805), which asks the same ACL", t.byToken);
+        emit log_named_uint("of those, tries on the treasure, paid flag, found flag and winnings", t.secretTries);
+        emit log_named_uint("control tries that went through on the player's own clue", t.control[0] + t.control[1] + t.control[2] + t.control[3] + t.control[4]);
+        emit log_named_uint("calls into cUSDT naming a lent handle (paid flag and treasure after the start, winnings after the finish)", t.deputyCalls);
+        _logSecretTries(t.perSecret);
+    }
+
+    function _judgeTry(Tally memory t, bytes32 handle, bytes memory data, bytes32[5] memory named) internal {
+        (uint8 phase, uint8 action, bool went, bytes memory refusal) = abi.decode(data, (uint8, uint8, bool, bytes));
+        if (byDesign[handle]) {
+            if (went && handle == named[4]) t.control[action]++;
+            return;
+        }
+        if (went) {
+            emit log_named_bytes32("ATTACK WENT THROUGH on handle", handle);
+            emit log_named_uint("  phase", phase);
+            emit log_named_uint("  action", action);
+            t.wentThrough++;
+            return;
+        }
+        if (keccak256(refusal) != keccak256(_expectedRefusal(action, handle))) {
+            emit log_named_bytes32("REFUSED FOR A REASON OTHER THAN THE ACCESS LIST on handle", handle);
+            emit log_named_uint("  phase", phase);
+            emit log_named_uint("  action", action);
+            emit log_named_bytes("  selector", abi.encodePacked(_selector(refusal)));
+            emit log_named_bytes("  revert data", refusal);
+            t.otherReason++;
+            return;
+        }
+        t.refused++;
+        if (action == SPEND) t.byToken++;
+        for (uint256 s = 0; s < 4; ++s) {
+            if (handle != named[s]) continue;
+            t.secretTries++;
+            t.perSecret[s][action]++;
+        }
+    }
+
+    /// @dev The exact revert data the access list gives this probe when it may not use `handle`. Both sides
+    ///      of the comparison are ABI encodings, so a refusal naming any other handle or caller differs.
+    function _expectedRefusal(uint8 action, bytes32 handle) internal view returns (bytes memory) {
+        if (action == COMPUTE) return abi.encodeWithSelector(ACL_NOT_ALLOWED, handle, address(probe));
+        if (action == SPEND) return abi.encodeWithSelector(CUSDT_UNAUTHORIZED, handle, address(probe));
+        return abi.encodeWithSelector(SENDER_NOT_ALLOWED, address(probe));
+    }
+
+    function _logSecretTries(uint256[5][4] memory perSecret) internal {
+        string[4] memory names = ["treasure", "paid flag (stored handle)", "found flag", "winnings"];
+        string[5] memory actions = ["allow itself for good", "allow itself for the transaction", "make public", "compute", "spend as cUSDT"];
+        string[5] memory errors = [
+            "SenderNotAllowed(probe)",
+            "SenderNotAllowed(probe)",
+            "SenderNotAllowed(probe)",
+            "ACLNotAllowed(this handle, probe)",
+            "ERC7984UnauthorizedUseOfEncryptedAmount(this handle, probe), cUSDT's own guard on the same ACL"
+        ];
+        for (uint256 s = 0; s < 4; ++s) {
+            for (uint256 a = 0; a < 5; ++a) {
+                emit log(string.concat(names[s], ", ", actions[a], ": ", vm.toString(perSecret[s][a]), " tries, every one refused with ", errors[a]));
+            }
+        }
     }
 
     /// @dev Lasting grants: the game may grant only itself, plus the clue to the player. Nobody but the game

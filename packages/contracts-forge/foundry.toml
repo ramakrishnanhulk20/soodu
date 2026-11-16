@@ -14,6 +14,10 @@ bytecode_hash = "none"
 allow_paths = ["../contracts"]
 # Read only, so the fork test can take SEPOLIA_RPC_URL from the project's one .env without printing it.
 fs_permissions = [{ access = "read", path = "../../.env" }]
+# Each call a test makes is its own transaction, as on chain, so Zama's transaction-long grants and its
+# per-transaction compute meter start fresh for every call (test/Fork.t.sol). Forge 1.8.6 defaults to this;
+# it is written here so the fork tests do not depend on a default.
+isolate = true
 
 [fuzz]
 runs = 256
