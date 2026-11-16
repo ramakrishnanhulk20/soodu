@@ -1,0 +1,130 @@
+C6.1 a transaction's public shape does not depend on any secret
+Run at 2026-11-16T07:36:46.100Z on Sepolia (11155111). Script: security/attacks/c6-1-shape.ts
+
+
+start: 15 transactions sent straight to cUSDT (1 more went through a bundler and are left out: a bundle's gas covers more than the call)
+  hunt 2 played by 0x187Fd7, published: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0x7f959817aeb2b6409b5145cef1dd0631c07c800de072a49073525289588717b8
+  hunt 3 played by 0x187Fd7, published: gas used 3473005, calldata 177 zero + 275 other bytes, execution 3446897, not first in block  0x999531d6521d6df1f4dee9e5c91a1aa6cde81cfa7580311786e60e07f61d967f
+  hunt 4 U0, sent nothing (zero handle, empty proof, no relayer request): gas used 3296031, calldata 170 zero + 26 other bytes, execution 3273935, first in block  0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2
+  hunt 5 U4, sent 4 cUSDT: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0x4159bdde4de1a90ed51881d78d2bcad577c6882967f6a97cf47af6e5616805f6
+  hunt 6 UW, sent the whole balance, 100 cUSDT: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0x758eb788e4fe1baf2add5881bc5635fea9c82d9d8f46b27010cbe8a84017ee56
+  hunt 7 U6, sent 6 cUSDT: gas used 3472997, calldata 178 zero + 274 other bytes, execution 3446901, first in block  0x9e9a44caccc042bbefbe3eebf8a716326ba65c26092428434ba65ff1a600a4f3
+  hunt 8 P5, sent 5 cUSDT: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0x4893b7166ba316acdfc805f1f461ef6807ee957e491c01669919f8131272ac7e
+  hunt 9 played by 0xc8BB66, published: gas used 3473005, calldata 177 zero + 275 other bytes, execution 3446897, not first in block  0xa9b8de972a2cb14bce32c69491643b74b996047d3cf0487c7da0fd24f16c7a1d
+  hunt 10 played by 0xca058F, published: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0x789783a57428540b434f97cc3671b58d9e281ef7e25f4aaf926fd6d5daef7035
+  hunt 11 played by 0x21150F, published: gas used 3472973, calldata 180 zero + 272 other bytes, execution 3446901, first in block  0x4cbe9ea3728ea1f1b0f834d5b1e11cade1e0b6adad419dad22cb4124f80bffe1
+  hunt 12 another wallet's hunt: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0x1b166c8cc8576a66d2f0927fadcf71db54c46f578bbbbfa4c50d2f4c62818683
+  hunt 13 another wallet's hunt: gas used 3472997, calldata 178 zero + 274 other bytes, execution 3446901, first in block  0xda9971e6996acd66fba0410f8aae7c61c0d84ee2d1b9ccc133320384aac2744e
+  hunt 14 another wallet's hunt: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0xead78e48e5534ebcca7a5538fa2abfe9d9e16560e2b64f82bc9c99edd85b6e76
+  hunt 15 another wallet's hunt: gas used 3472985, calldata 179 zero + 273 other bytes, execution 3446901, first in block  0x6214ff74c96c9735c332386f53b5af97e39ec6272e02558cade07428da3a3aab
+  hunt 16 S1, sent 5 cUSDT: gas used 3472997, calldata 178 zero + 274 other bytes, execution 3446901, first in block  0x347781482ed2ffd701783a4f81201cec1869436f9ee7a0bacf5305aa12eef557
+HELD start (452 bytes of calldata): all 14 emitted the same sequence of events, same emitters, same topics, same data sizes (41 logs)
+HELD start (452 bytes of calldata), first metered encrypted-compute transaction in its block: all 12 used exactly the same execution gas, 3446901 [played by 0x187Fd7, published; U4, sent 4 cUSDT; UW, sent the whole balance, 100 cUSDT; U6, sent 6 cUSDT; P5, sent 5 cUSDT; played by 0xca058F, published; played by 0x21150F, published; another wallet's hunt; S1, sent 5 cUSDT]
+HELD start (452 bytes of calldata), not the first metered encrypted-compute transaction in its block: all 2 used exactly the same execution gas, 3446897 [played by 0x187Fd7, published; played by 0xc8BB66, published]
+HELD start: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+HELD start (196 bytes of calldata): all 1 emitted the same sequence of events, same emitters, same topics, same data sizes (41 logs)
+HELD start (196 bytes of calldata), first metered encrypted-compute transaction in its block: all 1 used exactly the same execution gas, 3273935 [U0, sent nothing (zero handle, empty proof, no relayer request)]
+
+dig: 54 transactions sent straight to the game (6 more went through a bundler and are left out: a bundle's gas covers more than the call)
+  hunt 2 dig 1, miss (clue 1): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xa7af7ba5f83febbbf7af06eb683a177d8a98b3605878889a6bdff88dc1922f33
+  hunt 2 dig 2, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x934fb0037892836e152725e62af99e4ccf19f557ca61eefbec68cb70a3d16f88
+  hunt 2 dig 3, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xe4836c99cf640f922f59b3b96674527075485db75fd08f7a38f2a22b8e15746e
+  hunt 2 dig 4, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x500bff843a3e616304a790815147882ec423b0476ad734d905af06805d91fb9d
+  hunt 2 dig 5, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xa71aac3bec41f22016e42037a560fd09d84621a48f5dcfb3d8dd28900dc1802b
+  hunt 2 dig 6, HIT (clue 5): gas used 1674206, calldata 136 zero + 252 other bytes, execution 1648630, first in block  0xacbf73327376131a0cd7044fe711de19e2bff0ea04bb5e2b57bd2f1794e1df03
+  hunt 3 dig 1, miss (clue 1): gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0x003d6128ee44ce67206409488a083c21444f901a0f3aca85c7dbcdf4088c06d5
+  hunt 3 dig 2, miss (clue 0): gas used 1674206, calldata 136 zero + 252 other bytes, execution 1648630, first in block  0xecc9d0b21c3e80ac2df6e1174a130c8cefd9c110aceb271a9be0998343396fcc
+  hunt 3 dig 3, miss (clue 2): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x24694675630763c72565d17861b865eaab3778f40f5ea76dd6c5071bd0170bde
+  hunt 3 dig 4, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x648b9df47ad514249e8aa278a00e702129c572ed3a4d55c2552b4a235c0bd4aa
+  hunt 3 dig 5, HIT (clue 5): gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0xaf9233dfe0c578acac9912b46c5e3a7cabcceee812643e852c048ee43b04b46a
+  hunt 3 dig 6, HIT (clue 5): gas used 1674226, calldata 134 zero + 254 other bytes, execution 1648626, not first in block  0x219e76831e385735b371f9c7c12f7819a4a093b65695bd39bebec5f7953cf84a
+  hunt 7 dig 1, unpaid (clue 7): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xb4fec63d45240a1e698040aedd502b70b298205ba19056389428e736bc71809a
+  hunt 9 dig 1, miss (clue 3): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x67a5c8463eb508a19c1a33abfd8c7e89f7e716559a3f756b2e620632310c5bc6
+  hunt 9 dig 2, miss (clue 4): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x8458a972ca19aa8d58d761115919c3cdfa5c07387cb9b1095e6252d7881f7921
+  hunt 9 dig 3, miss (clue 3): gas used 1674206, calldata 136 zero + 252 other bytes, execution 1648630, first in block  0xe4b22e195d62d691c6223069633ecb98ce3d41caf91c51a1ecc0c991f0fe8532
+  hunt 9 dig 4, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x8f5c1f90270fcb51be962c878a38869e54df43c6eb321177c5a4d549ef16201c
+  hunt 9 dig 5, HIT (clue 5): gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0xcde0881465d1265543138b60e71f30336ec3b4acdc198384744b49752a8401d2
+  hunt 9 dig 6, HIT (clue 5): gas used 1674214, calldata 135 zero + 253 other bytes, execution 1648626, not first in block  0xeac7f3ebfd173a55bb2181686cc64396377fbae805acf8c400ef4ce1af16ceff
+  hunt 8 dig 1, miss (clue 1): gas used 1674226, calldata 134 zero + 254 other bytes, execution 1648626, not first in block  0x85726ac28a1d602e105a2ddede04ed9d23ccd26dba95e67c72fe2c7394ef3181
+  hunt 10 dig 1, miss (clue 0): gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0x52d70203806e15b83b11b75a3541af0e32cf29c9359453b745de450e964886a4
+  hunt 10 dig 2, miss (clue 1): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xf3d00cdb0bf3deb208a0334e19dbe0f3b6731c4e97b16e77ec45a23e3b07e09c
+  hunt 10 dig 3, miss (clue 0): gas used 1674206, calldata 136 zero + 252 other bytes, execution 1648630, first in block  0x802270e7615211f19bf5b9985f7d3dd9fef657080e346b88437c40a1880fb7ff
+  hunt 10 dig 4, miss (clue 3): gas used 1674158, calldata 140 zero + 248 other bytes, execution 1648630, first in block  0xbc01a8543664e89c7d5171d9eb580eaf3e460b56c2d57d30bfd45d95be385aaa
+  hunt 10 dig 5, miss (clue 3): gas used 1674226, calldata 134 zero + 254 other bytes, execution 1648626, not first in block  0xf7cae8cb81a7faf3961fe8a2f3e1cac379e9b5859026e6e426689b98c65d7756
+  hunt 10 dig 6, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x3313e63bea20dacbfbf0699eab749d42554cbf3b1fe2613b68ab0c8020a5f759
+  hunt 11 dig 1, miss (clue 1): gas used 1674194, calldata 137 zero + 251 other bytes, execution 1648630, first in block  0xe0b6a8ea18ce18ca2fe27084781c9490b70180f35ff0f6ab43e7dd40e597dc75
+  hunt 11 dig 2, miss (clue 2): gas used 1674194, calldata 137 zero + 251 other bytes, execution 1648630, first in block  0x514b1deddf4d77e25008f98977c76b7625521147953965ac81dd64263b6a1f3c
+  hunt 11 dig 3, miss (clue 3): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x3e58fe0635e5a782db5d353c5bb56daf3dcded0eadfeb618f722820e3c88cb5a
+  hunt 11 dig 4, miss (clue 3): gas used 1674206, calldata 136 zero + 252 other bytes, execution 1648630, first in block  0xe509b381d02123fa63a1808ab5e1d1e2e0965585cdf5a8e5f13934620aaa5d27
+  hunt 11 dig 5, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x7c7b1bb55b798f9555d5fb50ca7c4202b98220f50045003ecaf1f4cc177dd5f0
+  hunt 11 dig 6, HIT (clue 5): gas used 1674226, calldata 134 zero + 254 other bytes, execution 1648626, not first in block  0xa4103577203934b4b89cf53785ab7fa9cc9f40205d3a9fe6be84704c012c8f7b
+  hunt 8 dig 2, miss (clue 0): gas used 1674214, calldata 135 zero + 253 other bytes, execution 1648626, not first in block  0x669420ee78f0381d142c7e2ae75179c270e60aa72989c4ce3b86c61f7667c96c
+  hunt 8 dig 3, miss (clue 0): gas used 1674214, calldata 135 zero + 253 other bytes, execution 1648626, not first in block  0x445ccd633e32a6259109098d985953cca786f77bfa6810d6c4e16853f3761323
+  hunt 8 dig 4, miss (clue 3): gas used 1674206, calldata 136 zero + 252 other bytes, execution 1648630, first in block  0x8306a5be9f901b443aa27f8adf2a7e1144604305e1c0c54f6d4f4d02e974abe3
+  hunt 12 dig 1, clue not known: gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0x827bccbf54562997db62b27fd692cbab1f73bc45e856822447cf2dd3d8bfcc91
+  hunt 12 dig 2, clue not known: gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0x0ebd8800b0b43a3fe12577834b33e45c95874eabed924c6a588dba56c79d1fea
+  hunt 8 dig 5, miss (clue 3): gas used 1674226, calldata 134 zero + 254 other bytes, execution 1648626, not first in block  0x2cef12ef1787526f10d843000bbe0498f52b9a2ec7b415592b6fc9a449555677
+  hunt 8 dig 6, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x92ded3d75d0c4fa8b46a61d46c7673ff70123d348351aa086b51eb143c7a9b26
+  hunt 13 dig 1, clue not known: gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x629d36e4337f046f8b18c40d4f8498b16838601d69432270d1e4ad267bc040b4
+  hunt 13 dig 2, clue not known: gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x21b9273208e437ebbea9d80045df1b1b9f03e18187ca5da50187b476b88dea5e
+  hunt 13 dig 3, clue not known: gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xb1d2a1457b8b13ddb7ec617349a50fffd2b1a62ed56540907b9ac136d1839e1e
+  hunt 13 dig 4, clue not known: gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x41bba90622588aff11ce3aa1883a12ae9d1d7ec839fd1880f367fdef0a65d264
+  hunt 13 dig 5, clue not known: gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0xbbc7f85557daa286b30840d30201ba8a3cdaf9b7993f3f9f7b65c92de703e8f1
+  hunt 13 dig 6, clue not known: gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0xf38b59f5b8ff6164a61fd426df271e7163ebfba2847417dbc6c43d52ab8d8354
+  hunt 14 dig 1, clue not known: gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xaa92249d6ac332655a8d9cc7fa02a8f959552dce353e056124314e5bf8fc7ca5
+  hunt 14 dig 2, clue not known: gas used 1674202, calldata 136 zero + 252 other bytes, execution 1648626, not first in block  0x2db898ea533dfa3701f195dab3a0ea1aae2aa4c1450b7f0c73110e0afb5e78b6
+  hunt 14 dig 3, clue not known: gas used 1674194, calldata 137 zero + 251 other bytes, execution 1648630, first in block  0x8d521a005df86ac62368705ab3bd3576359b676f09a472a8fc373c907db4821c
+  hunt 14 dig 4, clue not known: gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xb5878a492bb31c0d71c841c45a87bbc7f101ff1b125609522e52e142500f3844
+  hunt 14 dig 5, clue not known: gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xb922ea54caf1cd3be4b84806058f21386037d59bd70190f2067b2ae929ee8959
+  hunt 14 dig 6, clue not known: gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x4f1755c7de125c98b361c0015eed3ffb9dc4e2c6e5376d9420a5df0f7f884939
+  hunt 15 dig 1, clue not known: gas used 1674206, calldata 136 zero + 252 other bytes, execution 1648630, first in block  0x49423d2f5f340812c145d94b02d2d456789ece36d01954a99a37dd491eb67b59
+  hunt 15 dig 2, clue not known: gas used 1674226, calldata 134 zero + 254 other bytes, execution 1648626, not first in block  0x24cb133c2b0fdeafe163a0141be78dfb5fd5ab6f0d77437fe597c01886596d77
+  hunt 16 dig 1, miss (clue 1): gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0xc14f07707343e7de66c9e2dc423c59171d64226eddde9d4303318b23e7600258
+HELD dig (388 bytes of calldata): all 54 emitted the same sequence of events, same emitters, same topics, same data sizes (42 logs)
+HELD dig (388 bytes of calldata), first metered encrypted-compute transaction in its block: all 44 used exactly the same execution gas, 1648630 [miss (clue 1); HIT (clue 5); miss (clue 0); miss (clue 2); unpaid (clue 7); miss (clue 3); miss (clue 4); clue not known]
+HELD dig (388 bytes of calldata), not the first metered encrypted-compute transaction in its block: all 10 used exactly the same execution gas, 1648626 [HIT (clue 5); miss (clue 1); miss (clue 3); miss (clue 0); clue not known]
+HELD dig: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+
+finish: 13 transactions sent straight to the game (1 more went through a bundler and are left out: a bundle's gas covers more than the call)
+  hunt 2 played by 0x187Fd7, published: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x20fbfd30bcd03c70e9aaaea5d18cbebaeb559312c931051d33824385b4681006
+  hunt 3 played by 0x187Fd7, published: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x63b0f631e5463c00fa384e5b567521ab5f73b872de7ab58634e4173b1bde864d
+  hunt 4 U0, sent nothing (zero handle, empty proof, no relayer request): gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x722e7a1a0df5499aae054fee1ebf291eacbad26879b5b074d865fd8f09cfdc2e
+  hunt 5 U4, sent 4 cUSDT: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x9f2abcaab505e552f6589efda7293920f008d302b4c2020734f14e076ee1ea1f
+  hunt 6 UW, sent the whole balance, 100 cUSDT: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x09738751fe7d8496e7564c43942de3cc29f589e5a7788cc5063f3a7887a527b8
+  hunt 7 U6, sent 6 cUSDT: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0xb76f0199b9a7f37a59b4aee42cb221676c51345f9009926dc58923f3749c65c6
+  hunt 9 played by 0xc8BB66, published: gas used 1053186, calldata 31 zero + 5 other bytes, execution 1031982, not first in block  0xb035e8d6cb549be7f7707186e26285260d85e0f5df45d38f952220368e3ca17e
+  hunt 10 played by 0xca058F, published: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0xf64e02d732592650ab7e8a3418389b2fbceb720f6e88b6bdb8dc0c0bbdde240b
+  hunt 11 played by 0x21150F, published: gas used 1053186, calldata 31 zero + 5 other bytes, execution 1031982, not first in block  0x54d53f9e69a533ff68365c22e3b4da4039e8f27b294ccb909b91bd60c2347da2
+  hunt 12 another wallet's hunt: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0xbaa341362d78a7293c40ba8d4f1c016bad6ba81f60b3e5e4e5326bbf5f2c198d
+  hunt 8 P5, sent 5 cUSDT: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x12b468768a02cc957b8d31384bf854c214cc897b8b256eaa24661400badff066
+  hunt 13 another wallet's hunt: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x1241ec8893051c4187dff4099863c1829cc0773e9bc6c15e6168e73cdf8ebbb7
+  hunt 14 another wallet's hunt: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0xf4f86cce1f730b7204377478359ef509dc67b504b24cb4bd18aa95227764e0dc
+HELD finish (36 bytes of calldata): all 13 emitted the same sequence of events, same emitters, same topics, same data sizes (15 logs)
+HELD finish (36 bytes of calldata), first metered encrypted-compute transaction in its block: all 11 used exactly the same execution gas, 1031986 [played by 0x187Fd7, published; U0, sent nothing (zero handle, empty proof, no relayer request); U4, sent 4 cUSDT; UW, sent the whole balance, 100 cUSDT; U6, sent 6 cUSDT; played by 0xca058F, published; another wallet's hunt; P5, sent 5 cUSDT]
+HELD finish (36 bytes of calldata), not the first metered encrypted-compute transaction in its block: all 2 used exactly the same execution gas, 1031982 [played by 0xc8BB66, published; played by 0x21150F, published]
+HELD finish: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+  digs compared: 15 hits, 22 misses, 1 on an unpaid hunt, 16 with a clue this script could not learn
+  first in block: 12 hits and 17 misses, so the 4 gas step does not follow hit or miss
+  not first in block: 3 hits and 5 misses, so the 4 gas step does not follow hit or miss
+  the wallet's paid hunt 8: dig 1 square 0x55 clue 1, dig 2 square 0x7a clue 0, dig 3 square 0xb2 clue 0, dig 4 square 0x02 clue 3, dig 5 square 0x00 clue 3, dig 6 square 0x11 clue 5
+
+The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
+Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C6_Shape -vv --isolate
+No files changed, compilation skipped
+
+Ran 1 test for contracts/C2_C6_Rules.t.sol:C6_Shape
+[PASS] test_C6_1_aDigWritesTheSameSlotsWhateverTheSecrets() (gas: 12575179)
+Logs:
+  fork block: 12145894
+  game slots written by each dig, all inside the hunt's own record: 5
+  access list slots written by each dig: 5
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 28.68s (25.46s CPU time)
+
+Ran 1 test suite in 28.68s (28.68s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+HELD two digs in two hunts with different treasures and squares write the same slots of their own hunt record and the same number of access-list slots (fork test test_C6_1_aDigWritesTheSameSlotsWhateverTheSecrets)
+  why gas cannot follow a secret: on chain, Zama's executor only derives handles from handles. No clear value ever reaches the EVM, so no instruction can branch on one.
+
+No transaction was sent in this run.
+RESULT C6.1: HELD as expected (0 attacks refused, 15 checks held)

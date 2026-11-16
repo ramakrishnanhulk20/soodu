@@ -1,0 +1,30 @@
+C4.4 only the square the key holders signed for this hunt can be recorded, once
+Run at 2026-11-16T07:30:38.989Z on Sepolia (11155111). Script: security/attacks/c4-4-confirm-reveal.ts
+
+  target: the wallet's own hunt 8, stage RevealRequested
+HELD the relayer's answer for the treasure, 0x11 (column 1, row 1), carries key-holder signatures Zama's KMSVerifier accepts for exactly this handle and value [KMSVerifier returned true]
+REFUSED the genuine proof beside the wrong square 0x12: reverted KMSInvalidSigner(0xFc875777D92735Bd64dbD75EDE24C418720D09a7)
+REFUSED the genuine proof beside the wrong square 0x10: reverted KMSInvalidSigner(0xB4513F55d9F83b8261D9Ff7A85cfbf91ADb0E2D5)
+REFUSED the genuine proof beside the wrong square 0x01: reverted KMSInvalidSigner(0xd305E2C6eC602d715d774875b7Cf022aB870ddd7)
+REFUSED the genuine proof beside the wrong square 0x00: reverted KMSInvalidSigner(0x289cD8E85Bd9dA225970D0984B5040cAb7c3Aa21)
+REFUSED the genuine proof beside the wrong square 0xff: reverted KMSInvalidSigner(0xa2CDa570fe8eAD50de5b8921E237cC956388CDc4)
+SUCCEEDED the right square with one bit of a signature flipped: reverted unknown error 0xf645eedf, expected InvalidKMSSignatures or KMSInvalidSigner or KMSSignatureThresholdNotReached or KMSZeroSignature or KMSSignaturesNotSorted or DeserializingDecryptionProofFail or DeserializingExtraDataFail or EmptyDecryptionProof or InvalidKMSContext or UnsupportedExtraDataVersion or Panic or no reason
+REFUSED the right square with the proof cut in half: reverted DeserializingDecryptionProofFail
+REFUSED the right square with no proof: reverted EmptyDecryptionProof
+REFUSED a genuine proof for hunt 2's treasure (square 0x7a), sent for hunt 8 with that square: reverted KMSInvalidSigner(0xea92355492eB781EE8849615C22E8E6B54eeBdFD) [proof from tx 0x18a99a4b7702490bb853a735be3909e168d4dd9df40755d029468602d34f5a03]
+REFUSED the same borrowed proof, sent for hunt 8 with hunt 8's real square: reverted KMSInvalidSigner(0xa90C200050Bb0e391D79a9e6A6f9FF3EA00F2E83)
+REFUSED a genuine proof for hunt 3's treasure (square 0xe5), sent for hunt 8 with that square: reverted KMSInvalidSigner(0x10B8873eda65b9514B26dAa49C9BE6285bA73179) [proof from tx 0x9bd545d2a61229bc15ea73f8516752852feb83a628f18aaf12c2330d63f3b6f9]
+REFUSED the same borrowed proof, sent for hunt 8 with hunt 8's real square: reverted KMSInvalidSigner(0xB0B5B0973d30140Ab0C3Ac21399E559bf968bE46)
+REFUSED a genuine proof for hunt 9's treasure (square 0x43), sent for hunt 8 with that square: reverted KMSInvalidSigner(0xc8137E948E1e2c7d211c9A8d79dBB6536949a0AE) [proof from tx 0xe7291bca5b0a495516ac9c18790f380556dcb18c15327ba01c7a5b6c296fcea8]
+REFUSED the same borrowed proof, sent for hunt 8 with hunt 8's real square: reverted KMSInvalidSigner(0x928E9e8D1a61D7848619a7a2aC0EF21B93A5E9dA)
+REFUSED this hunt's genuine proof and square, sent for the wallet's other hunt 5: reverted KMSInvalidSigner(0xa4aA292a180D172bB3F7b64B2B74a8A90bF9dac0)
+HELD control: the genuine square and proof would be accepted, from any caller (eth_call by a stranger)
+HELD the confirmation recorded exactly the checked value: emitted 0x11 (column 1, row 1), stored 0x11 (column 1, row 1) [confirmReveal https://sepolia.etherscan.io/tx/0x304130579ca33e61bb5e02237ed01e8f80138baba1acfd6c76d584ad8904d3ec]
+REFUSED the genuine confirmation sent a second time: reverted NotRevealRequested
+REFUSED a second confirmation with a different square: reverted NotRevealRequested
+HELD the stored treasure is unchanged after the second tries [0x11 (column 1, row 1)]
+
+Transactions sent by the security wallet in this run:
+  confirmReveal P5: 0x304130579ca33e61bb5e02237ed01e8f80138baba1acfd6c76d584ad8904d3ec block 12145860 success gas 384186 of 471144
+RESULT C4.4: ATTACK SUCCEEDED, 1 finding(s) (16 attacks refused, 4 checks held)
+  FINDING the right square with one bit of a signature flipped: reverted unknown error 0xf645eedf, expected InvalidKMSSignatures or KMSInvalidSigner or KMSSignatureThresholdNotReached or KMSZeroSignature or KMSSignaturesNotSorted or DeserializingDecryptionProofFail or DeserializingExtraDataFail or EmptyDecryptionProof or InvalidKMSContext or UnsupportedExtraDataVersion or Panic or no reason

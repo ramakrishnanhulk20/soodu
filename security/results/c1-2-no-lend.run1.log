@@ -1,0 +1,36 @@
+C1.2 nothing derived from the treasure is lent to the player, even inside one transaction
+Run at 2026-11-16T06:47:57.615Z on Sepolia (11155111). Script: security/attacks/c1-2-no-lend.ts
+
+Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C1_2_NoLend -vv
+No files changed, compilation skipped
+
+Ran 1 test for contracts/C1_2_NoLend.t.sol:C1_2_NoLend
+[FAIL: a use of a handle the player has no right to went through] test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle() (block: 12145649) (gas: 37938971)
+Logs:
+  fork block: 12145649
+  functions the live cUSDT answers, each called 8 ways per lent handle: 61
+  ATTACK WENT THROUGH on handle: 0xcabecadf6afdb5755e1d460368e61c5195082fe38aff0000000000aa36a70500
+    phase: 2
+    action: 0
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 46.87s (36.10s CPU time)
+
+Ran 1 test suite in 46.88s (46.87s CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in contracts/C1_2_NoLend.t.sol:C1_2_NoLend
+[FAIL: a use of a handle the player has no right to went through] test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle() (block: 12145649) (gas: 37938971)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+
+SUCCEEDED fork test test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle failed: a player contract that starts, digs and finishes in one transaction, then tries to keep, borrow, publish, compute on and spend every handle the transaction touched, and to make cUSDT do it with what the game lent cUSDT [see the forge output above]
+SUCCEEDED fork test test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle failed: a player contract that starts, digs and finishes in one transaction, then tries to keep, borrow, publish, compute on and spend every handle the transaction touched, and to make cUSDT do it with what the game lent cUSDT [see the forge output above]
+  what a fork cannot show: the clear value of anything. It shows who may use which handle on Zama's real access list and executor.
+
+No transaction was sent in this run.
+RESULT C1.2: ATTACK SUCCEEDED, 2 finding(s) (0 attacks refused, 0 checks held)
+  FINDING fork test test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle failed: a player contract that starts, digs and finishes in one transaction, then tries to keep, borrow, publish, compute on and spend every handle the transaction touched, and to make cUSDT do it with what the game lent cUSDT
+  FINDING fork test test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle failed: a player contract that starts, digs and finishes in one transaction, then tries to keep, borrow, publish, compute on and spend every handle the transaction touched, and to make cUSDT do it with what the game lent cUSDT

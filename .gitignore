@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# builds
+.next/
+.next-verify/
+out/
+build/
+dist/
+artifacts/
+cache/
+types/
+typechain-types/
+fhevmTemp/
+coverage/
+coverage.json
+*.tsbuildinfo
+
+# environment
+.env
+.env.*
+!.env.example
+
+# editors and os
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# logs
+npm-debug.log*
+yarn-error.log*
+
+# vercel
+.vercel
+
+# saved program material and vendor docs, not ours to publish
+reference/
+
+# local working files, never part of the product
+scratchpad/
+packages/contracts/deployments/localhost/

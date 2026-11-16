@@ -1,0 +1,15 @@
+TIDY leave no hunt of the security wallet live
+Run at 2026-11-16T07:46:30.358Z on Sepolia (11155111). Script: security/attacks/tidy.ts
+
+HELD the security wallet has no live hunt
+  hunt 4 (U0, sent nothing (zero handle, empty proof, no relayer request)): Revealed, 0 digs, published
+  hunt 5 (U4, sent 4 cUSDT): Revealed, 0 digs
+  hunt 6 (UW, sent the whole balance, 100 cUSDT): Finished, 0 digs
+  hunt 7 (U6, sent 6 cUSDT): Revealed, 1 digs, published
+  hunt 8 (P5, sent 5 cUSDT): Revealed, 6 digs, published
+  hunt 16 (S1, sent 5 cUSDT): Finished, 1 digs
+  security wallet 0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6: 0.000999999151994555 Sepolia ETH left, 37 transactions sent in all
+  the game can still take 10984 hunts
+
+No transaction was sent in this run.
+RESULT TIDY: HELD as expected (0 attacks refused, 1 checks held)

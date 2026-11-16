@@ -1,0 +1,22 @@
+{
+  "name": "contracts-forge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Foundry fuzz, invariant, leak and Sepolia fork tests for the contracts in ../contracts",
+  "scripts": {
+    "test": "forge test"
+  },
+  "dependencies": {
+    "@fhevm/forge": "0.13.1",
+    "@fhevm/solidity": "0.13.4",
+    "@openzeppelin/confidential-contracts": "0.5.3",
+    "@openzeppelin/contracts": "5.6.1",
+    "encrypted-types": "0.0.4",
+    "forge-std": "git+https://github.com/foundry-rs/forge-std.git#v1.11.0"
+  },
+  "overrides": {
+    "@openzeppelin/confidential-contracts": {
+      "@fhevm/solidity": "$@fhevm/solidity"
+    }
+  }
+}

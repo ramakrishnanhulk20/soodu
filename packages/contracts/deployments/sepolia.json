@@ -1,0 +1,61 @@
+{
+  "chainId": 11155111,
+  "network": "sepolia",
+  "deployedAt": "2026-11-15T16:25:24.000Z",
+  "deployer": "0x1f6A4c6Cc6b50d58383d86aFbBa5DDE7D7d894e2",
+  "tokens": {
+    "cusdt": "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+    "usdt": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0"
+  },
+  "contracts": {
+    "SoloHunt": {
+      "address": "0x99c4de5428523De28A268669B50BB8a431D7AD81",
+      "txHash": "0x39d6775bb3b99170d8003ed59c8496bfcf666e87ddf815807680304abdd50e6f",
+      "block": 12141395,
+      "gasUsed": "21734776",
+      "constructorArgs": [
+        "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+        "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+        "300",
+        "96",
+        "0x1f6A4c6Cc6b50d58383d86aFbBa5DDE7D7d894e2"
+      ]
+    },
+    "Outfitter": {
+      "address": "0xfc1087321B965EBD629771dAB8E69dD59787D96b",
+      "txHash": "0x7b42c946f5f290c9e2efa505c17d8e935b385576e96f052f3580655789a11225",
+      "block": 12141397,
+      "gasUsed": "2818656",
+      "constructorArgs": [
+        "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+        "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+        "0x99c4de5428523De28A268669B50BB8a431D7AD81"
+      ]
+    }
+  },
+  "compiler": {
+    "solc": "0.8.27",
+    "optimizerRuns": 800,
+    "evmVersion": "cancun",
+    "bytecodeHash": "none"
+  },
+  "bank": {
+    "fundBankCalls": 10,
+    "depositsTotal": "1000000000000",
+    "capacityLeft": "10000"
+  },
+  "verification": {
+    "etherscan": {
+      "SoloHunt": "verified",
+      "Outfitter": "verified"
+    },
+    "blockscout": {
+      "SoloHunt": "partial match",
+      "Outfitter": "partial match"
+    },
+    "sourcify": {
+      "SoloHunt": "partial match",
+      "Outfitter": "partial match"
+    }
+  }
+}

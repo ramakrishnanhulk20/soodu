@@ -1,0 +1,29 @@
+C1.4 the treasure is drawn once, at the start, and never replaced
+Run at 2026-11-16T07:10:59.754Z on Sepolia (11155111). Script: security/attacks/c1-4-treasure-once.ts
+
+  14 hunts started on this game so far, 53 digs, 6 reveals requested
+HELD hunt 1 (Finished, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 1, start tx 0x77e99d9954c7c20dae4a71a222b5f8fd810dbbf37c9c5483f5995f5d7dc52608]
+HELD hunt 2 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 2, start tx 0x7f959817aeb2b6409b5145cef1dd0631c07c800de072a49073525289588717b8]
+HELD hunt 2: the handle made public at reveal is that same handle [reveal tx 0xe09ef3ae99e6c60aa786f3fcf7310484e4ddf93c511cdbb9098a4629338518bf]
+HELD hunt 3 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 3, start tx 0x999531d6521d6df1f4dee9e5c91a1aa6cde81cfa7580311786e60e07f61d967f]
+HELD hunt 3: the handle made public at reveal is that same handle [reveal tx 0xa48038219fe0c8a389bac4d0a0f4806204f44b4feb8afea1b3c08e6e780c094b]
+HELD hunt 4 (Finished, 0 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 4, start tx 0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2]
+HELD hunt 5 (RevealRequested, 0 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 5, start tx 0x4159bdde4de1a90ed51881d78d2bcad577c6882967f6a97cf47af6e5616805f6]
+HELD hunt 5: the handle made public at reveal is that same handle [reveal tx 0x30e63f095f4a8e3a6cac64370099279cc37925f99eddaa1e441c9a973fee0646]
+HELD hunt 6 (Finished, 0 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 6, start tx 0x758eb788e4fe1baf2add5881bc5635fea9c82d9d8f46b27010cbe8a84017ee56]
+HELD hunt 7 (Finished, 1 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 7, start tx 0x9e9a44caccc042bbefbe3eebf8a716326ba65c26092428434ba65ff1a600a4f3]
+HELD hunt 8 (Finished, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 8, start tx 0x4893b7166ba316acdfc805f1f461ef6807ee957e491c01669919f8131272ac7e]
+HELD hunt 9 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 9, start tx 0xa9b8de972a2cb14bce32c69491643b74b996047d3cf0487c7da0fd24f16c7a1d]
+HELD hunt 9: the handle made public at reveal is that same handle [reveal tx 0xd2f7486b387d54a62cf3ed24f3c2d8156b47b32350c76979e0433fba0577bcb7]
+HELD hunt 10 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 10, start tx 0x789783a57428540b434f97cc3671b58d9e281ef7e25f4aaf926fd6d5daef7035]
+HELD hunt 10: the handle made public at reveal is that same handle [reveal tx 0x3a5969fd9b54efd7d3085282fd3fc1ff463fafffd7545653f6c22719c7d26666]
+HELD hunt 11 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 11, start tx 0x4cbe9ea3728ea1f1b0f834d5b1e11cade1e0b6adad419dad22cb4124f80bffe1]
+HELD hunt 11: the handle made public at reveal is that same handle [reveal tx 0x586e9aba8e3b404d7cc02975d44c9b75c0e67831ffef86bac1e0456e1a6f4da9]
+HELD hunt 12 (Finished, 2 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 12, start tx 0x1b166c8cc8576a66d2f0927fadcf71db54c46f578bbbbfa4c50d2f4c62818683]
+HELD hunt 13 (Finished, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 13, start tx 0xda9971e6996acd66fba0410f8aae7c61c0d84ee2d1b9ccc133320384aac2744e]
+HELD hunt 14 (Live, 3 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 14, start tx 0xead78e48e5534ebcca7a5538fa2abfe9d9e16560e2b64f82bc9c99edd85b6e76]
+HELD all 14 hunts have different treasure handles
+  the contract writes h.treasure in one place only, the start callback (SoloHunt.sol:237); no other function assigns it.
+
+No transaction was sent in this run.
+RESULT C1.4: HELD as expected (0 attacks refused, 21 checks held)

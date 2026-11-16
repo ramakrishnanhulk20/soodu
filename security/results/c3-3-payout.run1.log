@@ -1,0 +1,94 @@
+C3.3 one payout, to the stored player, that no caller can force to be deferred
+Run at 2026-11-16T07:05:59.478Z on Sepolia (11155111). Script: security/attacks/c3-3-payout.ts
+
+  target: the wallet's own paid hunt 8; finish hands cUSDT exactly 3000000 gas and needs 3057619 left when it checks
+REFUSED a finish sent with a gas limit of 100000: mined as a revert (PayoutOutOfGas); the hunt is still live and nothing is pending [tx https://sepolia.etherscan.io/tx/0xbe6fd290078cefa181a95fe9fbc08fe33db78f112ee672eccee54ef1029af118]
+REFUSED a finish sent with a gas limit of 2000000: mined as a revert (PayoutOutOfGas); the hunt is still live and nothing is pending [tx https://sepolia.etherscan.io/tx/0x7926ad1adca68199761f3d7e06ce73fcac47322b6a7efd3532724e67c2e21337]
+REFUSED a finish sent with a gas limit of 3047619: mined as a revert (PayoutOutOfGas); the hunt is still live and nothing is pending [tx https://sepolia.etherscan.io/tx/0xeeac956ad14083d6fc3d0cdf5f7734cd75c528e79a7ab190420ecf51279bf756]
+REFUSED a stranger finishing the wallet's live hunt before its dig deadline: reverted NotYetFinishable
+REFUSED the owner finishing the wallet's live hunt before its dig deadline: reverted NotYetFinishable
+HELD the proper finish emitted one HuntFinished naming the stored player, payout not deferred [finish https://sepolia.etherscan.io/tx/0x12b468768a02cc957b8d31384bf854c214cc897b8b256eaa24661400badff066, gas used 1053190 of a limit of 3816028 the node estimated]
+HELD the finish made exactly one cUSDT transfer, from the game to the stored player [1 ConfidentialTransfer events]
+HELD the wallet's decrypted balance rose by exactly prizeForDig(5) = 1 cUSDT, the first hit was dig 6 [95 to 96]
+REFUSED a second finish by the player: reverted NotLive
+REFUSED a claimPayout by the player when nothing was deferred: reverted NoPayoutPending
+REFUSED a second finish by a stranger: reverted NotLive
+REFUSED a claimPayout by a stranger when nothing was deferred: reverted NoPayoutPending
+REFUSED a second finish by the owner: reverted NotLive
+REFUSED a claimPayout by the owner when nothing was deferred: reverted NoPayoutPending
+HELD the hunt is finished with no payout pending
+
+Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C3_3_Payout -vv --isolate
+No files changed, compilation skipped
+
+Ran 6 tests for contracts/C3_Money.t.sol:C3_3_Payout
+[PASS] test_C3_3_burningTheComputeTotalNeverDefers() (gas: 84729201)
+Logs:
+  fork block: 12145744
+  burn sizes tried: 41
+  finish paid: 33
+  finish reverted PayoutOutOfCompute (hunt left live): 1
+  the burner's own burn was refused before finish ran: 7
+  finish deferred: 0
+
+[PASS] test_C3_3_deepeningABalanceNeverDefers() (gas: 417995035)
+Logs:
+  fork block: 12145744
+  chain shapes tried (3 targets x 9 multiply counts x 9 add counts): 243
+  finish paid: 122
+  finish reverted PayoutOutOfCompute (hunt left live): 9
+  the attacker's own chain or transfer was refused before finish ran: 112
+  finish deferred: 0
+
+[PASS] test_C3_3_noGasLimitForcesADeferral() (gas: 712532683)
+Logs:
+  fork block: 12145744
+  gas limits tried: 3428
+  reverted (hunt left live): 3111
+  of those, with PayoutOutOfGas: 3058
+  finished and paid: 317
+  finished with the payout deferred: 0
+  lowest gas limit that paid: 3141000
+
+[PASS] test_C3_3_strangerFinishPaysTheStoredPlayerOnce() (gas: 7815082)
+Logs:
+  fork block: 12145744
+
+[FAIL: no multiply count reached the refusal] test_C3_3_theDeepRefusalIsTheDepthCap() (block: 12145744) (gas: 9792209)
+Logs:
+  fork block: 12145744
+
+[PASS] test_C3_3_tokenRefusalDefersAndTheClaimPaysThePlayerOnce() (gas: 7788916)
+Logs:
+  fork block: 12145744
+
+Suite result: FAILED. 5 passed; 1 failed; 0 skipped; finished in 261.56s (588.96s CPU time)
+
+Ran 1 test suite in 261.58s (261.56s CPU time): 5 tests passed, 1 failed, 0 skipped (6 total tests)
+
+Failing tests:
+Encountered 1 failing test in contracts/C3_Money.t.sol:C3_3_Payout
+[FAIL: no multiply count reached the refusal] test_C3_3_theDeepRefusalIsTheDepthCap() (block: 12145744) (gas: 9792209)
+
+Encountered a total of 1 failing tests, 5 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+
+REFUSED a stranger contract that spends Zama's per-transaction compute total and then finishes in the same transaction: refused on the fork of the live game [fork test test_C3_3_burningTheComputeTotalNeverDefers]
+REFUSED a stranger contract that makes the bank's or the player's cUSDT balance as deep as Zama's depth cap allows and then finishes in the same transaction (243 shapes): refused on the fork of the live game [fork test test_C3_3_deepeningABalanceNeverDefers]
+REFUSED a stranger's finish at every gas limit from 30,000 up in steps of 1,000: none closes the hunt with the payout deferred: refused on the fork of the live game [fork test test_C3_3_noGasLimitForcesADeferral]
+REFUSED a stranger finishing one block before the dig deadline, then at the deadline trying to be paid instead of the player, then finishing and claiming again: refused on the fork of the live game [fork test test_C3_3_strangerFinishPaysTheStoredPlayerOnce]
+REFUSED being paid twice, or as the caller, after the token refused the payout at finish: the claim pays the stored player once: refused on the fork of the live game [fork test test_C3_3_tokenRefusalDefersAndTheClaimPaysThePlayerOnce]
+SUCCEEDED fork test test_C3_3_theDeepRefusalIsTheDepthCap failed: HELD the refusal in that attack comes from Zama's depth cap: with that cap lifted on the fork the same transaction pays [see the forge output above]
+SUCCEEDED fork test test_C3_3_theDeepRefusalIsTheDepthCap failed: HELD the refusal in that attack comes from Zama's depth cap: with that cap lifted on the fork the same transaction pays [see the forge output above]
+  what this does not cover: a deny-listed or paused token on the live chain (only Zama can do that), and a block-wide compute cap (Zama has none set on Sepolia).
+
+Transactions sent by the security wallet in this run:
+  finish P5 with only 100000 gas: 0xbe6fd290078cefa181a95fe9fbc08fe33db78f112ee672eccee54ef1029af118 block 12145738 reverted gas 97924 of 100000
+  finish P5 with only 2000000 gas: 0x7926ad1adca68199761f3d7e06ce73fcac47322b6a7efd3532724e67c2e21337 block 12145739 reverted gas 97924 of 2000000
+  finish P5 with only 3047619 gas: 0xeeac956ad14083d6fc3d0cdf5f7734cd75c528e79a7ab190420ecf51279bf756 block 12145740 reverted gas 97924 of 3047619
+  finish P5: 0x12b468768a02cc957b8d31384bf854c214cc897b8b256eaa24661400badff066 block 12145742 success gas 1053190 of 3816028
+RESULT C3.3: ATTACK SUCCEEDED, 2 finding(s) (16 attacks refused, 4 checks held)
+  FINDING fork test test_C3_3_theDeepRefusalIsTheDepthCap failed: HELD the refusal in that attack comes from Zama's depth cap: with that cap lifted on the fork the same transaction pays
+  FINDING fork test test_C3_3_theDeepRefusalIsTheDepthCap failed: HELD the refusal in that attack comes from Zama's depth cap: with that cap lifted on the fork the same transaction pays

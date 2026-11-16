@@ -1,0 +1,22 @@
+C5.2 publish does a bounded amount of work: at most six digs
+Run at 2026-11-16T07:36:35.968Z on Sepolia (11155111). Script: security/attacks/c5-2-bounded-loop.ts
+
+HELD the live game's SHOVELS is 6 [6]
+  publish of hunt 2 (6 digs): 1759111 gas, tx 0xf56cacc3086804a88f6e4fa0b6a636fb81d67ea6ed0f70ffc6d7d25275a2a661
+  publish of hunt 3 (6 digs): 1759111 gas, tx 0xfb210b79697840ad5d427b3b2140cc948bdd44cc5023556d9ac42b7486601b9f
+  publish of hunt 9 (6 digs): 1759111 gas, tx 0x4b6c34e84f86956e1bbd7990fbc93acfd962a64cdc59a727aa4faabb1bfcf7fa
+  publish of hunt 10 (6 digs): 1759111 gas, tx 0xb53c1b14b29554f7c617d17c0cbced7aafee917fc6daa6cbda0225de06069085
+  publish of hunt 11 (6 digs): 1759111 gas, tx 0x3df550e02853a4d957e111529243b5468c5a6c2f5aeba850f95b8d0549aa063f
+  publish of hunt 4 (0 digs): 296747 gas, tx 0x3fa2effc8a8c9740f1b7373f93c2b0b01739e7aaaf1820a0fcbec4042d47c081
+  publish of hunt 7 (1 digs): 540474 gas, tx 0xec581ee22359e8f370a84944c2fee0c492ea8dd41b5302861b5764fb69c58576
+  publish of hunt 8 (6 digs): 1759111 gas, tx 0x60732a1daab1e591e46b38af64caeee1701fb0b9c68bebebbfd9e24962d52535
+HELD every publish of a hunt with 0 digs used the same gas, 296747
+HELD every publish of a hunt with 1 digs used the same gas, 540474
+HELD every publish of a hunt with 6 digs used the same gas, 1759111
+HELD the largest publish there can be, a hunt with all 6 digs, used 1759111 gas: 10.5% of a 2^24 transaction [296747 gas with no digs, about 243727 more per dig]
+HELD the wallet's paid hunt 8 holds 6 digs, the most any hunt has
+HELD none of the 16 hunts on the game holds more than 6 digs
+  a seventh dig is refused with NoShovelsLeft: c4-2-transitions.ts tried it on a live hunt with six digs. The contract's only other loop is in the handlesOf view, fixed at six.
+
+No transaction was sent in this run.
+RESULT C5.2: HELD as expected (0 attacks refused, 7 checks held)

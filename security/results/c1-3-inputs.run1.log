@@ -1,0 +1,38 @@
+First run of security/attacks/c1-3-inputs.ts, kept for the record. It ended "ATTACK SUCCEEDED" because the
+script expected a named error for a one-byte proof and Zama's input verifier answered with a Solidity panic
+(array index out of bounds). The dig was refused either way. The script's expectation was corrected and the
+script run again: see c1-3-inputs.log. This was a fault in the script, not a flaky RPC and not a finding.
+
+C1.3 a dig takes only a fresh input made for this game and this caller
+Run at 2026-11-16T06:42:37.256Z on Sepolia (11155111). Script: security/attacks/c1-3-inputs.ts
+
+  target: the wallet's own hunt 8 (P5), stage Live, 1 digs
+HELD control: the wallet's own fresh input for this game would be accepted (eth_call), so the refusals below are about the input and nothing else
+REFUSED dig with an empty proof and the player's own clue handle (a value computed from the treasure, which the player IS allowed on): reverted EmptyProof
+REFUSED dig with an empty proof and a zero handle: reverted EmptyProof
+REFUSED dig with an empty proof and the handle of a valid fresh input: reverted EmptyProof
+REFUSED dig with the player's clue handle beside a valid proof for another input: reverted InvalidIndex
+  copied from chain: the dig of hunt 2 by 0x187fd7bf90833d865a8833944b84fa96dc808858 in tx 0xa7af7ba5f83febbbf7af06eb683a177d8a98b3605878889a6bdff88dc1922f33 (that hunt is now Revealed)
+REFUSED replay of another player's real dig input into the wallet's own live hunt: reverted InvalidSigner(0x270a7414AC8c197D73cdBf024D31Db1F838041CC) [input from tx 0xa7af7ba5f83febbbf7af06eb683a177d8a98b3605878889a6bdff88dc1922f33]
+REFUSED replay of that input into its own hunt 2, sent by the wallet: reverted NotLive
+REFUSED replay of that input into its own hunt 2, as its own player (eth_call from their address, nothing signed): reverted NotLive
+REFUSED the other player digging the wallet's live hunt with their own valid input (eth_call from their address): reverted NotPlayer
+REFUSED dig with an input a stranger encrypted for the game and for themselves: reverted InvalidSigner(0xd83B978A3920fFD2c0B2546eE6200F029171Dab6)
+REFUSED the stranger digging the wallet's hunt with their own valid input: reverted NotPlayer
+REFUSED dig with the wallet's own input encrypted for cUSDT instead of the game: reverted InvalidSigner(0xE778cdCe7F0D25A6BC74952D4f7F5f0094C2a860)
+REFUSED dig with a 64-bit input for the game and the wallet: reverted InvalidType
+REFUSED dig with a 16-bit input for the game and the wallet: reverted InvalidType
+REFUSED dig with a boolean input for the game and the wallet: reverted InvalidType
+HELD control: the 8-bit value in that same four-value proof would be accepted, so the three refusals above are about the type
+REFUSED a valid proof with one bit of a signature flipped: reverted InvalidSigner(0x0f5D0c0d18B1421566b2A79e59f1bFA269b50a0E)
+REFUSED a valid proof cut in half: reverted DeserializingInputProofFail
+REFUSED a valid proof with one bit of the handle flipped: reverted InvalidInputHandle
+REFUSED a valid proof with the handle's chain id changed to mainnet: reverted InvalidChainId
+SUCCEEDED a one-byte proof: reverted Panic(50), expected DeserializingInputProofFail or EmptyInputProof or InvalidChainId or InvalidIndex or InvalidInputHandle or InvalidHandleVersion or NotASigner or InvalidSigner or SignatureThresholdNotReached or ZeroSignature or SignaturesVerificationFailed or SignatureNotSorted or InvalidType or no reason
+HELD as the threat model says, the player can send its own earlier input again; it is the player's own square, so it gives nothing new [eth_call, not sent]
+HELD in the live contract's ABI only dig (a proven input) and the token callback (cUSDT only) take a handle [dig, onConfidentialTransferReceived]
+REFUSED the token callback called directly with a handle the caller chose: reverted NotToken
+
+No transaction was sent in this run.
+RESULT C1.3: ATTACK SUCCEEDED, 1 finding(s) (19 attacks refused, 4 checks held)
+  FINDING a one-byte proof: reverted Panic(50), expected DeserializingInputProofFail or EmptyInputProof or InvalidChainId or InvalidIndex or InvalidInputHandle or InvalidHandleVersion or NotASigner or InvalidSigner or SignatureThresholdNotReached or ZeroSignature or SignaturesVerificationFailed or SignatureNotSorted or InvalidType or no reason

@@ -1,0 +1,14 @@
+C3.9 the game never looks at tx.origin or at whether a player has code
+Run at 2026-11-16T07:10:54.404Z on Sepolia (11155111). Script: security/attacks/c3-9-no-origin.ts
+
+HELD SoloHunt: the live bytecode has no ORIGIN instruction, so it cannot read tx.origin [8320 instructions scanned]
+HELD SoloHunt: the live bytecode has no EXTCODEHASH instruction [EXTCODESIZE does appear, as the compiler's own check that a called contract exists; the source has no code-size test of a player]
+HELD Outfitter: the live bytecode has no ORIGIN instruction, so it cannot read tx.origin [717 instructions scanned]
+HELD Outfitter: the live bytecode has no EXTCODEHASH instruction [EXTCODESIZE does appear, as the compiler's own check that a called contract exists; the source has no code-size test of a player]
+HELD hunt 1 was started in a transaction sent by 0xea7d0cb03009f05d713f8c038e89dd5a5f1c454a (a bundler), and the game stored 0x7E9527fE38aC6F702d50bc4c13A4cf62C20afC26 as its player, not the sender [tx 0x77e99d9954c7c20dae4a71a222b5f8fd810dbbf37c9c5483f5995f5d7dc52608]
+HELD that player's address has code (23 bytes) and its hunt was dug 6 times and finished, so having code locks nobody out [stage Finished]
+HELD its finish named the player as the one paid, not the bundler
+  the fork test for C1.2 has a contract as the player: it starts, digs and finishes like any other.
+
+No transaction was sent in this run.
+RESULT C3.9: HELD as expected (0 attacks refused, 7 checks held)

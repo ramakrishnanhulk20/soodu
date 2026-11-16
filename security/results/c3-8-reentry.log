@@ -1,0 +1,52 @@
+C3.8 nothing in the game can be re-entered
+Run at 2026-11-16T07:24:15.307Z on Sepolia (11155111). Script: security/attacks/c3-8-reentry.ts
+
+The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
+Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C3_8_Reentry -vv --isolate
+No files changed, compilation skipped
+
+Ran 3 tests for contracts/C3_Money.t.sol:C3_8_Reentry
+[PASS] test_C3_8_hostileTokenCannotReenterDuringClaimPayout() (gas: 18663820)
+Logs:
+  fork block: 12145826
+  refused inside claimPayout: finish of the same hunt
+  refused inside claimPayout: finish of another live hunt
+  refused inside claimPayout: claimPayout of the same hunt
+  refused inside claimPayout: fund
+  refused inside claimPayout: a start for alice through the token callback
+
+[PASS] test_C3_8_hostileTokenCannotReenterDuringFinish() (gas: 25310244)
+Logs:
+  fork block: 12145826
+  refused inside finish: finish of the same hunt
+  refused inside finish: finish of another live hunt
+  refused inside finish: claimPayout of the same hunt
+  refused inside finish: fund
+  refused inside finish: a start for alice through the token callback
+  refused inside finish: dig of the other live hunt
+  refused inside finish: dig of the hunt being finished
+  refused inside finish: requestReveal of the hunt being finished
+  refused inside finish: confirmReveal of the hunt being finished
+  refused inside finish: publish of the hunt being finished
+  refused inside finish: rescueERC20
+
+[PASS] test_C3_8_hostileTokenCannotReenterDuringFund() (gas: 20096276)
+Logs:
+  fork block: 12145826
+  refused inside fund: finish of the same hunt
+  refused inside fund: finish of another live hunt
+  refused inside fund: claimPayout of the same hunt
+  refused inside fund: fund
+  refused inside fund: a start for alice through the token callback
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 27.82s (73.49s CPU time)
+
+Ran 1 test suite in 27.82s (27.82s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+
+REFUSED a hostile token calling back during claimPayout: finish, claimPayout again, fund and a new start: refused on the fork of the live game [fork test test_C3_8_hostileTokenCannotReenterDuringClaimPayout]
+REFUSED a hostile token calling back during the payout inside finish: finish of the same hunt and of another, claimPayout, fund, a new start through the callback, dig, requestReveal, confirmReveal, publish and rescueERC20: refused on the fork of the live game [fork test test_C3_8_hostileTokenCannotReenterDuringFinish]
+REFUSED a hostile token calling back during fund's wrap, while the deposit counter is already raised: a new start, finish, claimPayout and fund: refused on the fork of the live game [fork test test_C3_8_hostileTokenCannotReenterDuringFund]
+  dig, requestReveal, confirmReveal and publish carry no guard. Inside a payout each is stopped by state finish wrote before it called out, which the test checks one by one.
+
+No transaction was sent in this run.
+RESULT C3.8: REFUSED as expected (3 attacks refused, 0 checks held)

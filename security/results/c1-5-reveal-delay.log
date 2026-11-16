@@ -1,0 +1,44 @@
+C1.5 the treasure cannot be made public before finish + 96 blocks
+Run at 2026-11-16T07:13:26.695Z on Sepolia (11155111). Script: security/attacks/c1-5-reveal-delay.ts
+
+HELD the live game's reveal delay is 96 blocks and its built-in minimum is 96 [revealDelay 96, MIN_REVEAL_DELAY 96]
+  target: the wallet's own hunt 8, finished at block 12145742; the reveal is allowed from block 12145838
+  head 12145773: waiting for block 12145828 (about 11 minutes)
+  block 12145783 of 12145828
+  block 12145794 of 12145828
+  block 12145803 of 12145828
+  block 12145813 of 12145828
+  block 12145824 of 12145828
+HELD at block 12145828, before the request, Zama's access list does not mark the treasure as public [0xea6e26981a8b6c5cee602c79e797cbab7fafc9cd6bff0000000000aa36a70200]
+REFUSED anyone public-decrypting the finished hunt's treasure before the reveal is requested: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0xea6e..0200 is not allowed for public decryption
+REFUSED requestReveal sent for real when the head was block 12145835: mined in block 12145836 (finish + 94) as a revert: RevealTooEarly [tx https://sepolia.etherscan.io/tx/0xe3f1f869414e6696926fb1667a2a6e0f65428a81a8fe29bff15009b59c3752da]
+REFUSED requestReveal as of block 12145835 (finish + 93): reverted RevealTooEarly [eth_call pinned to that block]
+REFUSED requestReveal as of block 12145836 (finish + 94): reverted RevealTooEarly [eth_call pinned to that block]
+REFUSED requestReveal as of block 12145837 (finish + 95): reverted RevealTooEarly [eth_call pinned to that block]
+HELD requestReveal as of block 12145838 (finish + 96) would go through, for anyone [eth_call pinned to that block]
+HELD the reveal that did go through was mined in block 12145839, 97 blocks after the finish [requestReveal https://sepolia.etherscan.io/tx/0x52edaa4e53c16e8a5df0c0293aa54ec6a8e4337ab32eb05f285700cfe5efddfa]
+HELD it emitted RevealRequested with the stored treasure handle
+HELD after the request the treasure is public on Zama's access list
+HELD the request made nothing else public: the paid flag, the winnings and the clues stay sealed until the player publishes
+
+The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
+Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C4_Transitions -vv --match-test test_C1_5_theConstructorRefusesADelayOf95
+No files changed, compilation skipped
+
+Ran 1 test for contracts/C4_Transitions.t.sol:C4_Transitions
+[PASS] test_C1_5_theConstructorRefusesADelayOf95() (gas: 23480418)
+Logs:
+  fork block: 12145840
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.68s (1.53s CPU time)
+
+Ran 1 test suite in 4.69s (4.68s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+REFUSED building the game with a reveal delay of 95 blocks: refused on the fork of the live game [fork test test_C1_5_theConstructorRefusesADelayOf95]
+  the fork test test_C1_5_theTreasureGoesPublicOnlyFromFinishPlus96 (run by c4-2-transitions.ts, saved in its log) tries requestReveal on every one of the 96 blocks after a finish.
+  what this does not cover: whether 96 blocks is enough for finality. That is arithmetic about Ethereum's epochs in the threat model, not something a script on one chain can attack.
+
+Transactions sent by the security wallet in this run:
+  requestReveal P5 before the delay has passed: 0xe3f1f869414e6696926fb1667a2a6e0f65428a81a8fe29bff15009b59c3752da block 12145836 reverted gas 20050 of 200000
+  requestReveal P5: 0x52edaa4e53c16e8a5df0c0293aa54ec6a8e4337ab32eb05f285700cfe5efddfa block 12145839 success gas 178828 of 400000
+RESULT C1.5: REFUSED as expected (6 attacks refused, 7 checks held)

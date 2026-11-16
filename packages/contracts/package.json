@@ -1,0 +1,55 @@
+{
+  "name": "contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "typecheck": "tsc --noEmit",
+    "lint:sol": "solhint contracts/SoloHunt.sol contracts/Outfitter.sol \"contracts/lib/**/*.sol\" \"contracts/interfaces/**/*.sol\"",
+    "lint:slither": "slither . --config-file slither.config.json",
+    "deploy:sepolia": "hardhat build --build-profile default && tsx scripts/deploy.ts",
+    "verify:sepolia": "hardhat --network sepolia --build-profile default run scripts/verify.ts",
+    "prove-it": "hardhat build --build-profile default && tsx scripts/prove-it.ts",
+    "prove-reveal": "hardhat build --build-profile default && tsx scripts/prove-reveal.ts",
+    "seed": "hardhat build --build-profile default && tsx scripts/seed.ts",
+    "measure:compute": "hardhat build --build-profile default && tsx scripts/measure-compute.ts",
+    "measure:gas": "tsx scripts/live-gas.ts"
+  },
+  "dependencies": {
+    "@fhevm/solidity": "0.13.4",
+    "@openzeppelin/confidential-contracts": "0.5.3",
+    "@openzeppelin/contracts": "5.6.1",
+    "encrypted-types": "0.0.4"
+  },
+  "devDependencies": {
+    "@fhevm/hardhat-plugin-v3": "0.13.1",
+    "@fhevm/sdk": "0.13.8",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "3.0.7",
+    "@types/chai": "5.2.3",
+    "@types/mocha": "10.0.10",
+    "@types/node": "26.6.6",
+    "@zama-fhe/sdk": "3.7.2",
+    "dotenv": "18.0.10",
+    "hardhat": "3.22.0",
+    "solhint": "6.2.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "viem": "2.57.19"
+  },
+  "overrides": {
+    "@openzeppelin/confidential-contracts": {
+      "@fhevm/solidity": "$@fhevm/solidity"
+    },
+    "mocha": {
+      "diff": "8.0.4",
+      "glob": "14.0.6",
+      "minimatch": "11.0.8",
+      "serialize-javascript": "7.1.4"
+    },
+    "solhint": {
+      "glob": "14.0.6"
+    }
+  }
+}

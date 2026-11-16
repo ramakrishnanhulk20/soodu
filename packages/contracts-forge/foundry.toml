@@ -1,0 +1,29 @@
+# Foundry runs the fuzz, invariant, leak and Sepolia fork tests against the contracts in ../contracts,
+# compiled here unchanged with the same settings as the Hardhat build there.
+[profile.default]
+src = "test"
+test = "test"
+out = "out"
+cache_path = "cache"
+libs = []
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+bytecode_hash = "none"
+allow_paths = ["../contracts"]
+# Read only, so the fork test can take SEPOLIA_RPC_URL from the project's one .env without printing it.
+fs_permissions = [{ access = "read", path = "../../.env" }]
+
+[fuzz]
+runs = 256
+
+[invariant]
+runs = 256
+depth = 100
+fail_on_revert = false
+show_metrics = true
+
+[rpc_endpoints]
+# The default. SEPOLIA_RPC_URL in the shell or in the project-root .env takes over when set (test/Fork.t.sol).
+sepolia = "https://ethereum-sepolia-rpc.publicnode.com"

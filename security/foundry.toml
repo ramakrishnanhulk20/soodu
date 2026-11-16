@@ -1,0 +1,15 @@
+# Builds the attacker contracts in contracts/ and runs them against a local fork of Sepolia. Nothing here
+# is ever deployed or broadcast: forge test executes in a local EVM that reads Sepolia's state.
+# Same compiler settings as packages/contracts, so the game source compiles to the bytecode that is live.
+[profile.default]
+src = "contracts"
+test = "contracts"
+out = "out"
+cache_path = "cache"
+libs = []
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+bytecode_hash = "none"
+allow_paths = ["../packages/contracts/contracts"]

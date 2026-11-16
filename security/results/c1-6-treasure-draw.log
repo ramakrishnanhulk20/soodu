@@ -1,0 +1,36 @@
+C1.6 the treasure is one unbounded random byte, drawn before the first dig
+Run at 2026-11-16T07:11:13.060Z on Sepolia (11155111). Script: security/attacks/c1-6-treasure-draw.ts
+
+  14 hunts started on this game so far, 54 digs, 6 reveals requested
+HELD hunt 1: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 1, start tx 0x77e99d9954c7c20dae4a71a222b5f8fd810dbbf37c9c5483f5995f5d7dc52608]
+HELD hunt 1: the draw (block 12145117) is in an earlier transaction than the first dig (block 12145118)
+HELD hunt 2: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 2, start tx 0x7f959817aeb2b6409b5145cef1dd0631c07c800de072a49073525289588717b8]
+HELD hunt 2: the draw (block 12145155) is in an earlier transaction than the first dig (block 12145158)
+HELD hunt 3: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 3, start tx 0x999531d6521d6df1f4dee9e5c91a1aa6cde81cfa7580311786e60e07f61d967f]
+HELD hunt 3: the draw (block 12145384) is in an earlier transaction than the first dig (block 12145387)
+HELD hunt 4: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 4, start tx 0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2]
+HELD hunt 5: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 5, start tx 0x4159bdde4de1a90ed51881d78d2bcad577c6882967f6a97cf47af6e5616805f6]
+HELD hunt 6: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 6, start tx 0x758eb788e4fe1baf2add5881bc5635fea9c82d9d8f46b27010cbe8a84017ee56]
+HELD hunt 7: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 7, start tx 0x9e9a44caccc042bbefbe3eebf8a716326ba65c26092428434ba65ff1a600a4f3]
+HELD hunt 7: the draw (block 12145587) is in an earlier transaction than the first dig (block 12145590)
+HELD hunt 8: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 8, start tx 0x4893b7166ba316acdfc805f1f461ef6807ee957e491c01669919f8131272ac7e]
+HELD hunt 8: the draw (block 12145594) is in an earlier transaction than the first dig (block 12145612)
+HELD hunt 9: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 9, start tx 0xa9b8de972a2cb14bce32c69491643b74b996047d3cf0487c7da0fd24f16c7a1d]
+HELD hunt 9: the draw (block 12145602) is in an earlier transaction than the first dig (block 12145604)
+HELD hunt 10: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 10, start tx 0x789783a57428540b434f97cc3671b58d9e281ef7e25f4aaf926fd6d5daef7035]
+HELD hunt 10: the draw (block 12145614) is in an earlier transaction than the first dig (block 12145615)
+HELD hunt 11: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 11, start tx 0x4cbe9ea3728ea1f1b0f834d5b1e11cade1e0b6adad419dad22cb4124f80bffe1]
+HELD hunt 11: the draw (block 12145627) is in an earlier transaction than the first dig (block 12145628)
+HELD hunt 12: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 12, start tx 0x1b166c8cc8576a66d2f0927fadcf71db54c46f578bbbbfa4c50d2f4c62818683]
+HELD hunt 12: the draw (block 12145639) is in an earlier transaction than the first dig (block 12145641)
+HELD hunt 13: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 13, start tx 0xda9971e6996acd66fba0410f8aae7c61c0d84ee2d1b9ccc133320384aac2744e]
+HELD hunt 13: the draw (block 12145746) is in an earlier transaction than the first dig (block 12145748)
+HELD hunt 14: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 14, start tx 0xead78e48e5534ebcca7a5538fa2abfe9d9e16560e2b64f82bc9c99edd85b6e76]
+HELD hunt 14: the draw (block 12145756) is in an earlier transaction than the first dig (block 12145758)
+HELD all 14 draws used different public seeds
+  11 hunts with digs had their treasure fixed before the first dig
+  treasures revealed so far: 0x7a, 0xe5, 0x43, 0x2d, 0x6d
+NOT TESTED that the 256 squares really are equally likely: 5 revealed treasures cannot show a distribution over 256 squares (a fair test needs thousands). The draw's fairness and unpredictability are Zama's generator, the threat model's assumption 1
+
+No transaction was sent in this run.
+RESULT C1.6: HELD as expected (0 attacks refused, 26 checks held); NOT TESTED: 1 (that the 256 squares really are equally likely)

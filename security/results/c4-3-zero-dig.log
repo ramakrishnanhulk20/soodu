@@ -1,0 +1,24 @@
+C4.3 a hunt with no digs still finishes, reveals and publishes
+Run at 2026-11-16T07:31:21.107Z on Sepolia (11155111). Script: security/attacks/c4-3-zero-dig.ts
+
+HELD the hunt's stored handles were read from its record
+HELD the treasure of a hunt with no digs is set and the game is allowed on it [0x1162a426cbc75b4ef77b7444b1fb334d1b2b7d7190ff0000000000aa36a70200]
+HELD the paid flag of a hunt with no digs is set and the game is allowed on it [0xb638a25f45f54feaaa2ebf57b899ae186e17267bf2ff0000000000aa36a70000]
+HELD the found flag of a hunt with no digs is set and the game is allowed on it [0x955206f44246f985666bbaedcb644a3d2bde6a3342ff0000000000aa36a70000]
+HELD the winnings of a hunt with no digs is set and the game is allowed on it [0x02a9ce58c090476fc67d6d6296c6c4decb88e5fe1fff0000000000aa36a70500]
+HELD it has no dug squares and no clues
+HELD finish worked with zero digs and paid at once (deferred false) [finish https://sepolia.etherscan.io/tx/0x722e7a1a0df5499aae054fee1ebf291eacbad26879b5b074d865fd8f09cfdc2e]
+HELD the player is not left stuck on it as a live hunt
+HELD requestReveal worked with zero digs [requestReveal https://sepolia.etherscan.io/tx/0xc1bf4dd912294242625cd8a5144db16093b91e74fa3549572978539439eed538]
+HELD confirmReveal worked with zero digs: treasure 0xb9 (column 9, row 11) [confirmReveal https://sepolia.etherscan.io/tx/0xa46ae5c50e489f9cdeaff0a92094629274c116d9a0ae6ea76da8a8656edce0c0]
+HELD publish worked with zero digs [publish https://sepolia.etherscan.io/tx/0x3fa2effc8a8c9740f1b7373f93c2b0b01739e7aaaf1820a0fcbec4042d47c081, gas used 296747]
+HELD its published paid flag opens to false and its winnings to 0, with key-holder signatures Zama's KMSVerifier accepts [KMSVerifier returned true]
+  its found flag and winnings were never replaced by a dig, so they are still the plain encryptions of false and 0 made at start: public constants that any contract can make (threat model C9.4).
+  hunt 5, started in block 12145577 (this one in block 12145570), holds different handles for its untouched found flag and winnings
+  hunt 6, started in block 12145582 (this one in block 12145570), holds different handles for its untouched found flag and winnings
+
+Transactions sent by the security wallet in this run:
+  requestReveal U0: 0xc1bf4dd912294242625cd8a5144db16093b91e74fa3549572978539439eed538 block 12145863 success gas 178828 of 400000
+  confirmReveal U0: 0xa46ae5c50e489f9cdeaff0a92094629274c116d9a0ae6ea76da8a8656edce0c0 block 12145865 success gas 384174 of 471129
+  publish U0: 0x3fa2effc8a8c9740f1b7373f93c2b0b01739e7aaaf1820a0fcbec4042d47c081 block 12145867 success gas 296747 of 360322
+RESULT C4.3: HELD as expected (0 attacks refused, 12 checks held)

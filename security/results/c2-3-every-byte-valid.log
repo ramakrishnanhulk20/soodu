@@ -1,0 +1,39 @@
+C2.3 every byte is a square, column in the low 4 bits
+Run at 2026-11-16T07:19:42.184Z on Sepolia (11155111). Script: security/attacks/c2-3-every-byte-valid.ts
+
+HELD column 3, row 10 is the byte 0xA3 when the row goes in the high 4 bits
+HELD live clueOf(0xA3, the same square) is 5 [got 5]
+HELD live clueOf(0xA3, one column right (0xA4)) is 4 [got 4]
+HELD live clueOf(0xA3, one column left (0xA2)) is 4 [got 4]
+HELD live clueOf(0xA3, one row down (0xB3)) is 4 [got 4]
+HELD live clueOf(0xA3, one row up (0x93)) is 4 [got 4]
+HELD live clueOf(0xA3, two columns right (0xA5)) is 3 [got 3]
+HELD live clueOf(0xA3, four rows down (0xE3)) is 2 [got 2]
+HELD live clueOf(0xA3, ten rows up (0x03)) is 1 [got 1]
+HELD live clueOf(0xA3, twelve columns right (0xAF)) is 0 [got 0]
+HELD live clueOf(0xA3, the far corner (0x0F)) is 0 [got 0]
+HELD live clueOf(0x00, 0x00) answers a clue (5) and does not revert
+HELD live clueOf(0xff, 0xff) answers a clue (5) and does not revert
+HELD live clueOf(0x00, 0xff) answers a clue (0) and does not revert
+HELD live clueOf(0xff, 0x00) answers a clue (0) and does not revert
+HELD live clueOf(0xf0, 0x0f) answers a clue (0) and does not revert
+  squares the security wallet really dug on the live game, each accepted with no range check: 0x9c, 0x55, 0x7a, 0xb2, 0x02, 0x00, 0x11
+
+The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
+Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C2_Clue -vv --match-test test_C2_3
+No files changed, compilation skipped
+
+Ran 1 test for contracts/C2_C6_Rules.t.sol:C2_Clue
+[PASS] test_C2_3_theEncodingExampleAndTheCorners() (gas: 73964)
+Logs:
+  fork block: 12145803
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.17s (277.50µs CPU time)
+
+Ran 1 test suite in 3.18s (3.17s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+HELD the example square, its four neighbours and the four corners give the clues the encoding predicts on the deployed contract (fork test test_C2_3_theEncodingExampleAndTheCorners)
+  what this does not cover: the browser's encoder. The page is not built yet; the threat model says it will call clueOf instead of keeping its own copy.
+
+No transaction was sent in this run.
+RESULT C2.3: HELD as expected (0 attacks refused, 17 checks held)

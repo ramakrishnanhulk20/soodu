@@ -1,0 +1,44 @@
+C3.7 the owner can pause new starts and return stray tokens, nothing else
+Run at 2026-11-16T07:29:00.878Z on Sepolia (11155111). Script: security/attacks/c3-7-owner.ts
+
+HELD the owner is the deployer address in the deployment record [0x1f6A4c6Cc6b50d58383d86aFbBa5DDE7D7d894e2]
+REFUSED the owner rescuing cUSDT (the bank) to itself: reverted CusdtNotRescuable
+REFUSED the owner rescuing cUSDT with amount zero: reverted CusdtNotRescuable
+REFUSED the owner rescuing mock USDT the game does not hold: reverted ERC20InsufficientBalance(0x99c4de5428523De28A268669B50BB8a431D7AD81, 0, 1)
+HELD the owner pointing the rescue at Zama's access list instead of a token gets a revert [no reason]
+HELD the owner pointing the rescue at the Outfitter gets a revert [no reason]
+REFUSED the owner rescuing to the zero address: reverted ZeroRecipient
+REFUSED the owner renouncing ownership: reverted RenounceDisabled
+  live hunt of the security wallet: 16
+REFUSED the owner finishing a player's live hunt: reverted NotYetFinishable
+REFUSED the owner digging a player's live hunt: reverted NotPlayer
+REFUSED the owner publishing a player's hunt: reverted NotPlayer
+REFUSED the owner requesting the reveal of a live hunt: reverted NotFinished
+REFUSED the owner claiming a payout: reverted NoPayoutPending
+SUCCEEDED CHECK FAILED: exactly four functions are the owner's: pause, unpause, rescueERC20 and transferOwnership. None of them moves cUSDT or names a hunt [acceptOwnership, pause, rescueERC20, transferOwnership, unpause]
+REFUSED a stranger calling acceptOwnership: reverted OwnableUnauthorizedAccount
+REFUSED a stranger calling pause: reverted OwnableUnauthorizedAccount
+REFUSED a stranger calling rescueERC20: reverted OwnableUnauthorizedAccount
+REFUSED a stranger calling transferOwnership: reverted OwnableUnauthorizedAccount
+REFUSED a stranger calling unpause: reverted OwnableUnauthorizedAccount
+REFUSED a stranger accepting ownership nobody offered: reverted OwnableUnauthorizedAccount(0xBfA3946991647b896a32fE05e58DB554a2F2c706)
+  recon.ts shows the live dispatcher answers only the audited ABI's functions, so there is no hidden withdrawal.
+
+The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
+Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C3_7_Owner -vv --isolate
+No files changed, compilation skipped
+
+Ran 1 test for contracts/C3_Money.t.sol:C3_7_Owner
+[PASS] test_C3_7_pauseStopsOnlyNewStartsAndTheOwnerCannotTouchAHunt() (gas: 14736728)
+Logs:
+  fork block: 12145850
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 46.01s (42.85s CPU time)
+
+Ran 1 test suite in 46.01s (46.01s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+REFUSED the owner pausing and then trying to finish, dig, publish and claim on a player's hunt and to rescue cUSDT; while paused a dig, a top-up, a finish with its payout, a reveal request and a publish all still work, and only a new start is refused: refused on the fork of the live game [fork test test_C3_7_pauseStopsOnlyNewStartsAndTheOwnerCannotTouchAHunt]
+
+No transaction was sent in this run.
+RESULT C3.7: ATTACK SUCCEEDED, 1 finding(s) (17 attacks refused, 3 checks held)
+  FINDING CHECK FAILED: exactly four functions are the owner's: pause, unpause, rescueERC20 and transferOwnership. None of them moves cUSDT or names a hunt
