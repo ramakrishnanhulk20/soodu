@@ -1,0 +1,1193 @@
+{
+  "contractName": "errors",
+  "chainId": 11155111,
+  "source": "every custom error in the other files of this folder, once per selector; declaredIn names the files that carry it",
+  "declaredIn": {
+    "0x4099a803": [
+      "ZamaHost"
+    ],
+    "0x64a5cb46": [
+      "ZamaHost"
+    ],
+    "0x9de3392c": [
+      "ZamaHost"
+    ],
+    "0xf99c4fd1": [
+      "ZamaHost"
+    ],
+    "0xf0ec8aec": [
+      "ZamaHost"
+    ],
+    "0x9ac89bcd": [
+      "SoloHunt"
+    ],
+    "0x749b5939": [
+      "SoloHunt"
+    ],
+    "0x4df8f40a": [
+      "SoloHunt"
+    ],
+    "0xde085405": [
+      "SoloHunt"
+    ],
+    "0x7e0bb782": [
+      "SoloHunt"
+    ],
+    "0x31a81a81": [
+      "ZamaHost"
+    ],
+    "0xae5bcf92": [
+      "ZamaHost"
+    ],
+    "0x101a729c": [
+      "ZamaHost"
+    ],
+    "0xd57e59c6": [
+      "SoloHunt"
+    ],
+    "0x3ed89a2e": [
+      "SoloHunt"
+    ],
+    "0xadf169da": [
+      "ZamaHost"
+    ],
+    "0x829d7e30": [
+      "ZamaHost"
+    ],
+    "0x8d9c3069": [
+      "KMSVerifier"
+    ],
+    "0x8b248b60": [
+      "KMSVerifier"
+    ],
+    "0x1817ecd7": [
+      "ZamaHost"
+    ],
+    "0xc1722ef6": [
+      "SoloHunt"
+    ],
+    "0x23d359a3": [
+      "ZamaHost"
+    ],
+    "0xf645eedf": [
+      "KMSVerifier",
+      "ZamaHost"
+    ],
+    "0xfce698f7": [
+      "KMSVerifier",
+      "ZamaHost"
+    ],
+    "0xd78bce0c": [
+      "KMSVerifier",
+      "ZamaHost"
+    ],
+    "0xfb6ee246": [
+      "KMSVerifier"
+    ],
+    "0xb2481d16": [
+      "ZamaHost"
+    ],
+    "0x668fd6f3": [
+      "SoloHunt"
+    ],
+    "0xd93c0665": [
+      "SoloHunt",
+      "ZamaHost"
+    ],
+    "0x8d518801": [
+      "cUSDT"
+    ],
+    "0xee457ebf": [
+      "cUSDT"
+    ],
+    "0xa9e53fc3": [
+      "cUSDT"
+    ],
+    "0x782c6ffd": [
+      "cUSDT"
+    ],
+    "0x79f2cb38": [
+      "cUSDT"
+    ],
+    "0x67cfe805": [
+      "cUSDT"
+    ],
+    "0x4ae3cfa9": [
+      "cUSDT"
+    ],
+    "0x8dfc202b": [
+      "SoloHunt",
+      "ZamaHost"
+    ],
+    "0x39a48202": [
+      "ZamaHost"
+    ],
+    "0x15515f1a": [
+      "ZamaHost"
+    ],
+    "0xeeaf669a": [
+      "ZamaHost"
+    ],
+    "0x70bd1996": [
+      "ZamaHost"
+    ],
+    "0xad251174": [
+      "ZamaHost"
+    ],
+    "0x04acca2f": [
+      "ZamaHost"
+    ],
+    "0xfc344870": [
+      "ZamaHost"
+    ],
+    "0x77e3c293": [
+      "ZamaHost"
+    ],
+    "0x5446dabd": [
+      "SoloHunt"
+    ],
+    "0x1f3158c7": [
+      "ZamaHost"
+    ],
+    "0x7a47c9a2": [
+      "ZamaHost"
+    ],
+    "0x5f7e1b54": [
+      "ZamaHost"
+    ],
+    "0x63df8171": [
+      "ZamaHost"
+    ],
+    "0x0258df88": [
+      "ZamaHost"
+    ],
+    "0xcf6c44e9": [
+      "SoloHunt",
+      "cUSDT"
+    ],
+    "0xbf18af43": [
+      "ZamaHost"
+    ],
+    "0xb9688461": [
+      "ZamaHost"
+    ],
+    "0xd1630f8e": [
+      "cUSDT"
+    ],
+    "0x34e45d7b": [
+      "ZamaHost"
+    ],
+    "0x4f224e53": [
+      "ZamaHost"
+    ],
+    "0x6475522d": [
+      "KMSVerifier"
+    ],
+    "0xa9c7f24c": [
+      "KMSVerifier"
+    ],
+    "0x5704836e": [
+      "KMSVerifier"
+    ],
+    "0xafb1633c": [
+      "ZamaHost"
+    ],
+    "0x2dfc4552": [
+      "SoloHunt"
+    ],
+    "0xc6905a4a": [
+      "SoloHunt"
+    ],
+    "0xda0357f7": [
+      "ZamaHost"
+    ],
+    "0xe3cc3418": [
+      "ZamaHost"
+    ],
+    "0xc227e905": [
+      "ZamaHost"
+    ],
+    "0x52f0214c": [
+      "SoloHunt"
+    ],
+    "0xbaf13b3f": [
+      "SoloHunt"
+    ],
+    "0x206a346e": [
+      "ZamaHost"
+    ],
+    "0xa717dfcc": [
+      "SoloHunt"
+    ],
+    "0x24e8e742": [
+      "ZamaHost"
+    ],
+    "0xb2c9bc88": [
+      "SoloHunt"
+    ],
+    "0xb4bf5656": [
+      "SoloHunt"
+    ],
+    "0x21f2b69c": [
+      "SoloHunt"
+    ],
+    "0x037368a2": [
+      "SoloHunt"
+    ],
+    "0x6aa9eb05": [
+      "ZamaHost"
+    ],
+    "0x8a109193": [
+      "SoloHunt"
+    ],
+    "0x1e4fbdf7": [
+      "SoloHunt"
+    ],
+    "0x118cdaa7": [
+      "SoloHunt"
+    ],
+    "0x84b3e2e5": [
+      "SoloHunt"
+    ],
+    "0x742721f7": [
+      "SoloHunt"
+    ],
+    "0x3ee5aeb5": [
+      "SoloHunt",
+      "Outfitter"
+    ],
+    "0x89051165": [
+      "SoloHunt"
+    ],
+    "0x6071e594": [
+      "SoloHunt"
+    ],
+    "0xc349402d": [
+      "SoloHunt"
+    ],
+    "0x6dfcc650": [
+      "cUSDT"
+    ],
+    "0x5274afe7": [
+      "SoloHunt",
+      "Outfitter",
+      "cUSDT"
+    ],
+    "0xdf7bf325": [
+      "ZamaHost"
+    ],
+    "0xfd02f350": [
+      "ZamaHost"
+    ],
+    "0x61241b58": [
+      "ZamaHost"
+    ],
+    "0x230daafc": [
+      "ZamaHost"
+    ],
+    "0xa7820abe": [
+      "ZamaHost"
+    ],
+    "0xd0d25976": [
+      "ZamaHost"
+    ],
+    "0x0276b5d9": [
+      "SoloHunt",
+      "cUSDT"
+    ],
+    "0x4b506ccd": [
+      "ZamaHost"
+    ],
+    "0xb95ffe0c": [
+      "ZamaHost"
+    ],
+    "0x1286e951": [
+      "ZamaHost"
+    ],
+    "0x35194e63": [
+      "ZamaHost"
+    ],
+    "0xa8f89880": [
+      "ZamaHost"
+    ],
+    "0x802cb149": [
+      "SoloHunt"
+    ],
+    "0x2139cc2c": [
+      "KMSVerifier"
+    ],
+    "0x9ba6061b": [
+      "ZamaHost"
+    ],
+    "0xc6de466a": [
+      "ZamaHost"
+    ],
+    "0xc7dadf45": [
+      "ZamaHost"
+    ],
+    "0x27547619": [
+      "SoloHunt"
+    ],
+    "0x6d34fada": [
+      "Outfitter"
+    ],
+    "0x0b196999": [
+      "SoloHunt"
+    ],
+    "0x4e6fc906": [
+      "SoloHunt",
+      "Outfitter"
+    ],
+    "0x73cac13b": [
+      "SoloHunt"
+    ],
+    "0xd27b4443": [
+      "SoloHunt"
+    ],
+    "0xb30a3242": [
+      "ZamaHost"
+    ]
+  },
+  "abi": [
+    {
+      "type": "error",
+      "name": "AccountAlreadyBlocked",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "AccountNotBlocked",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ACLNotAllowed",
+      "inputs": [
+        {
+          "name": "handle",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "AlreadyBlockHCUWhitelisted",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "AlreadyDelegatedOrRevokedInSameBlock",
+      "inputs": [
+        {
+          "name": "delegator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "delegate",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "contractAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "blockNumber",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyPublished",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadDigWindow",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadPlayer",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BankFull",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "CallerMustBeFHEVMExecutorContract",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "CoprocessorAlreadySigner",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "CoprocessorSignerNull",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "CusdtNotRescuable",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "DataNotEmpty",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "DelegateCannotBeContractAddress",
+      "inputs": [
+        {
+          "name": "contractAddress",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "DelegateCannotBeWildcard",
+      "inputs": [
+        {
+          "name": "delegate",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "DeserializingDecryptionProofFail",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "DeserializingExtraDataFail",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "DeserializingInputProofFail",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "DigWindowClosed",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "DivisionByZero",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignature",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignatureLength",
+      "inputs": [
+        {
+          "name": "length",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ECDSAInvalidSignatureS",
+      "inputs": [
+        {
+          "name": "s",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "EmptyDecryptionProof",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "EmptyInputProof",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "EmptyProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EnforcedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "receiver",
+          "type": "address"
+        }
+      ],
+      "name": "ERC7984InvalidReceiver",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "ERC7984InvalidSender",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ERC7984TotalSupplyOverflow",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        }
+      ],
+      "name": "ERC7984UnauthorizedCaller",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "holder",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "spender",
+          "type": "address"
+        }
+      ],
+      "name": "ERC7984UnauthorizedSpender",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "euint64",
+          "name": "amount",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        }
+      ],
+      "name": "ERC7984UnauthorizedUseOfEncryptedAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "ebool",
+          "name": "retval",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "ERC7984UtilsUnauthorizedUseOfEncryptedAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ExpectedPause",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "ExpirationDateAlreadySetToSameValue",
+      "inputs": [
+        {
+          "name": "delegator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "delegate",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "contractAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "expirationDate",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ExpirationDateInThePast",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "FHECollectionSizeInvalid",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "limit",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "HandlesListIsEmpty",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "HCUBlockLimitExceeded",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "HCUPerBlockBelowMaxPerTx",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "HCUTransactionDepthLimitExceeded",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "HCUTransactionLimitExceeded",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "HuntAlreadyLive",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "IncompatibleTypes",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidChainId",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidHandleVersion",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidIndex",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidInputHandle",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "InvalidKMSSignatures",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "InvalidSigner",
+      "inputs": [
+        {
+          "name": "signerRecovered",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidType",
+      "inputs": []
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "unwrapRequestId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "InvalidUnwrapRequest",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "InvalidZeroHandle",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "IsNotScalar",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "KMSInvalidSigner",
+      "inputs": [
+        {
+          "name": "invalidSigner",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "KMSSignatureThresholdNotReached",
+      "inputs": [
+        {
+          "name": "numSignatures",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "KMSZeroSignature",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "MaxHCUPerTxBelowDepth",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "NoPayoutPending",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoShovelsLeft",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "NotASigner",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotBlockHCUWhitelisted",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "NotDelegatedYet",
+      "inputs": [
+        {
+          "name": "delegator",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "delegate",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "contractAddress",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "inputs": [],
+      "name": "NotFinished",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotLive",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "NotPauser",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "inputs": [],
+      "name": "NotPlayer",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "NotPowerOfTwo",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "NotRevealed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotRevealRequested",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotToken",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotYetFinishable",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "OnlyScalarOperationsAreSupported",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "OperatorNotAllowed",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PayoutOutOfCompute",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PayoutOutOfGas",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RenounceDisabled",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RevealDelayTooShort",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RevealTooEarly",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint8",
+          "name": "bits",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        }
+      ],
+      "name": "SafeCastOverflowedUintDowncast",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        }
+      ],
+      "name": "SafeERC20FailedOperation",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "ScalarByteIsNotBoolean",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ScalarOutOfRange",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "SenderCannotBeContractAddress",
+      "inputs": [
+        {
+          "name": "contractAddress",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "SenderCannotBeDelegate",
+      "inputs": [
+        {
+          "name": "delegate",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "SenderDenied",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "SenderNotAllowed",
+      "inputs": [
+        {
+          "name": "sender",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "handle",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "SenderNotAllowedToUseHandle",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "SignaturesVerificationFailed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "SignatureThresholdNotReached",
+      "inputs": [
+        {
+          "name": "numSignatures",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "SignersSetIsEmpty",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ThresholdIsAboveNumberOfSigners",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ThresholdIsNull",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "UnknownHunt",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "UnsupportedExtraDataVersion",
+      "inputs": [
+        {
+          "name": "version",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "UnsupportedOperation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "UnsupportedType",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "UpperBoundAboveMaxTypeValue",
+      "inputs": []
+    },
+    {
+      "inputs": [],
+      "name": "WrongDecimals",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongGame",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongRate",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongUnderlying",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZamaProtocolUnsupported",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroRecipient",
+      "type": "error"
+    },
+    {
+      "type": "error",
+      "name": "ZeroSignature",
+      "inputs": []
+    }
+  ]
+}

@@ -14,8 +14,11 @@
     "prove-it": "hardhat build --build-profile default && tsx scripts/prove-it.ts",
     "prove-reveal": "hardhat build --build-profile default && tsx scripts/prove-reveal.ts",
     "seed": "hardhat build --build-profile default && tsx scripts/seed.ts",
+    "export:replays": "hardhat build --build-profile default && tsx scripts/export-replays.ts",
+    "export:abi": "hardhat build --build-profile default && tsx scripts/export-abi.ts",
     "measure:compute": "hardhat build --build-profile default && tsx scripts/measure-compute.ts",
-    "measure:gas": "tsx scripts/live-gas.ts"
+    "measure:gas": "tsx scripts/live-gas.ts",
+    "watch:live": "tsx scripts/watch.ts"
   },
   "dependencies": {
     "@fhevm/solidity": "0.13.4",

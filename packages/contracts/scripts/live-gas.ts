@@ -116,9 +116,26 @@ function readDeployment() {
   return { deployer: getAddress(raw.deployer), game: contract("SoloHunt"), outfitter: contract("Outfitter"), bankCalls };
 }
 
+/** Public endpoints refuse a wide log range (publicnode stops at 50,000 blocks), so logs are read in windows. */
+const LOG_RANGE = 5_000n;
+const LOG_READS_AT_ONCE = 6;
+
 /** The transactions that emitted `event` from `address` with these indexed arguments, in chain order. */
 async function emitted(address: Address, event: AbiEvent, args: Record<string, unknown>, fromBlock: bigint) {
-  const logs = await chain.getLogs({ address, event, args, fromBlock, toBlock: "latest" } as Parameters<PublicClient["getLogs"]>[0]);
+  const head = await chain.getBlockNumber();
+  const windows: [bigint, bigint][] = [];
+  for (let start = fromBlock; start <= head; start += LOG_RANGE) {
+    windows.push([start, start + LOG_RANGE - 1n < head ? start + LOG_RANGE - 1n : head]);
+  }
+  const logs: Awaited<ReturnType<PublicClient["getLogs"]>> = [];
+  for (let i = 0; i < windows.length; i += LOG_READS_AT_ONCE) {
+    const parts = await Promise.all(
+      windows
+        .slice(i, i + LOG_READS_AT_ONCE)
+        .map(([from, to]) => chain.getLogs({ address, event, args, fromBlock: from, toBlock: to } as Parameters<PublicClient["getLogs"]>[0])),
+    );
+    for (const part of parts) logs.push(...part);
+  }
   return logs.map((log) => ({ hash: log.transactionHash as Hex, block: log.blockNumber as bigint, data: log.data, topics: log.topics }));
 }
 

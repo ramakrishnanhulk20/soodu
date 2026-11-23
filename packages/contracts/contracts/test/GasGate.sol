@@ -2,7 +2,8 @@
 pragma solidity 0.8.27;
 
 /// @title GasGate
-/// @notice A test helper for the Privy gas probe only (`packages/privy-probe/scripts/privy-gas-probe.ts`).
+/// @notice A test helper for the Privy gas probe only. The probe's script needs a Privy app secret, so it is
+///         kept outside this repository.
 ///         It answers one question on Sepolia: how much gas does a Privy sponsored send hand to the
 ///         player's call. It holds no money and guards nothing, so anyone may call it. Never part of the
 ///         game.
