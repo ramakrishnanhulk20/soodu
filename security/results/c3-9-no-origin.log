@@ -1,5 +1,5 @@
 C3.9 the game never looks at tx.origin or at whether a player has code
-Run at 2026-11-16T07:10:54.404Z on Sepolia (11155111). Script: security/attacks/c3-9-no-origin.ts
+Run at 2026-11-23T09:57:51.020Z on Sepolia (11155111). Script: security/attacks/c3-9-no-origin.ts
 
 HELD SoloHunt: the live bytecode has no ORIGIN instruction, so it cannot read tx.origin [8320 instructions scanned]
 HELD SoloHunt: the live bytecode has no EXTCODEHASH instruction [EXTCODESIZE does appear, as the compiler's own check that a called contract exists; the source has no code-size test of a player]

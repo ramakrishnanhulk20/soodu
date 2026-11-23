@@ -1,7 +1,7 @@
 C1.3 a dig takes only a fresh input made for this game and this caller
-Run at 2026-11-16T06:43:44.425Z on Sepolia (11155111). Script: security/attacks/c1-3-inputs.ts
+Run at 2026-11-23T09:40:15.048Z on Sepolia (11155111). Script: security/attacks/c1-3-inputs.ts
 
-  target: the wallet's own hunt 8 (P5), stage Live, 1 digs
+  target: the wallet's own hunt 25 (S2), stage Live, 1 digs
 HELD control: the wallet's own fresh input for this game would be accepted (eth_call), so the refusals below are about the input and nothing else
 REFUSED dig with an empty proof and the player's own clue handle (a value computed from the treasure, which the player IS allowed on): reverted EmptyProof
 REFUSED dig with an empty proof and a zero handle: reverted EmptyProof
@@ -12,14 +12,14 @@ REFUSED replay of another player's real dig input into the wallet's own live hun
 REFUSED replay of that input into its own hunt 2, sent by the wallet: reverted NotLive
 REFUSED replay of that input into its own hunt 2, as its own player (eth_call from their address, nothing signed): reverted NotLive
 REFUSED the other player digging the wallet's live hunt with their own valid input (eth_call from their address): reverted NotPlayer
-REFUSED dig with an input a stranger encrypted for the game and for themselves: reverted InvalidSigner(0x9Cc251b4Ea13B1A5026D1Bd4de7F61bfEAF1e24b)
+REFUSED dig with an input a stranger encrypted for the game and for themselves: reverted InvalidSigner(0xeef03D2f6a430d1Cc4f36F1792f14E4923d059B8)
 REFUSED the stranger digging the wallet's hunt with their own valid input: reverted NotPlayer
-REFUSED dig with the wallet's own input encrypted for cUSDT instead of the game: reverted InvalidSigner(0x80a3178Da3A6B7153888d3c396984837CD86E7c4)
+REFUSED dig with the wallet's own input encrypted for cUSDT instead of the game: reverted InvalidSigner(0x5A1Fa881b0E5645379Df8F7FB24D5bB5279867e8)
 REFUSED dig with a 64-bit input for the game and the wallet: reverted InvalidType
 REFUSED dig with a 16-bit input for the game and the wallet: reverted InvalidType
 REFUSED dig with a boolean input for the game and the wallet: reverted InvalidType
 HELD control: the 8-bit value in that same four-value proof would be accepted, so the three refusals above are about the type
-REFUSED a valid proof with one bit of a signature flipped: reverted InvalidSigner(0x511bdE9026CB8d42600C70ac552A8E97Ba677Bea)
+REFUSED a valid proof with one bit of a signature flipped: reverted InvalidSigner(0x334d6FCe1Ec4F2f11948FC1d2F699f7b8DEd495b)
 REFUSED a valid proof cut in half: reverted DeserializingInputProofFail
 REFUSED a valid proof with one bit of the handle flipped: reverted InvalidInputHandle
 REFUSED a valid proof with the handle's chain id changed to mainnet: reverted InvalidChainId

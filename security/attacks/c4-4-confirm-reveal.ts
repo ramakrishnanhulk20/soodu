@@ -5,7 +5,7 @@
 // second confirmation overwriting the first. Live, on the security wallet's own paid hunt once its reveal
 // is requested: the genuine public decryption is fetched through the SDK, every forgery is tried by
 // eth_call, then the genuine confirmation is sent and tried again.
-import { type Address, type Hex, decodeFunctionData, parseAbiItem } from "viem";
+import { type Address, type Hex, decodeFunctionData } from "viem";
 import { ensureConfirmed, ensureHunt, ensureRevealRequested, openCampaign } from "./lib/campaign.js";
 import { handlesOf, huntOf, squareName } from "./lib/hunt.js";
 import { Attack } from "./lib/report.js";
@@ -76,8 +76,7 @@ async function main(): Promise<void> {
 
     // Genuine proofs for other hunts, taken from their confirmation transactions on chain.
     const head = await chain.head();
-    const revealedEvent = parseAbiItem("event TreasureRevealed(uint256 indexed huntId, uint8 square)");
-    const others = await chain.publicClient.getLogs({ address: scope.game, event: revealedEvent, fromBlock: scope.gameBlock, toBlock: head });
+    const others = await chain.gameLogs<{ transactionHash: Hex }>("event TreasureRevealed(uint256 indexed huntId, uint8 square)", head);
     let borrowedCount = 0;
     for (const log of others.slice(0, 3)) {
       const tx = await chain.publicClient.getTransaction({ hash: log.transactionHash });

@@ -6,7 +6,7 @@
 // on the live chain. Every start, dig and finish the game has seen is compared: the security wallet's own
 // (a paid hunt of six digs and four unpaid hunts) and the hunts other team wallets sent straight to the
 // game. A dig's clue is known for the wallet's own hunts and for published hunts.
-import { type Hex, type TransactionReceipt, isAddressEqual, parseAbiItem, toEventSelector } from "viem";
+import { type Address, type Hex, type TransactionReceipt, isAddressEqual, toEventSelector } from "viem";
 import { type Chain } from "./lib/chain.js";
 import { ensureHunt, openCampaign } from "./lib/campaign.js";
 import { runFork } from "./lib/fork.js";
@@ -19,13 +19,27 @@ const attack = new Attack("C6.1", "c6-1-shape", "a transaction's public shape do
 const VERIFY_INPUT = toEventSelector("VerifyInput(address,bytes32,address,bytes,uint8,bytes32)").toLowerCase();
 
 type Kind = "start" | "dig" | "finish";
-type Sample = { kind: Kind; huntId: bigint; label: string; tx: Hex; gasUsed: bigint; zeros: number; nonzeros: number; shape: string; direct: boolean; firstInBlock: boolean };
+type Sample = {
+  kind: Kind;
+  huntId: bigint;
+  label: string;
+  tx: Hex;
+  block: bigint;
+  gasUsed: bigint;
+  zeros: number;
+  nonzeros: number;
+  shape: string;
+  direct: boolean;
+  firstInBlock: boolean;
+  /** A public difference in what the call does, compared apart: for a finish, whether the hunt's own player sent it. Empty otherwise. */
+  variant: string;
+};
 
 function shapeOf(receipt: TransactionReceipt): string {
   return receipt.logs.map((log) => `${log.address.toLowerCase().slice(0, 8)}:${(log.topics[0] ?? "").slice(0, 10)}:${log.topics.length}:${(log.data.length - 2) / 2}`).join("|");
 }
 
-async function sample(chain: Chain, kind: Kind, huntId: bigint, label: string, tx: Hex): Promise<Sample> {
+async function sample(chain: Chain, kind: Kind, huntId: bigint, label: string, tx: Hex, player?: Address): Promise<Sample> {
   const [receipt, sent] = await Promise.all([chain.publicClient.getTransactionReceipt({ hash: tx }), chain.publicClient.getTransaction({ hash: tx })]);
   const bytes = Buffer.from(sent.input.slice(2), "hex");
   const zeros = bytes.filter((b) => b === 0).length;
@@ -39,12 +53,16 @@ async function sample(chain: Chain, kind: Kind, huntId: bigint, label: string, t
   );
   return {
     kind, huntId, label, tx,
+    block: receipt.blockNumber,
     gasUsed: receipt.gasUsed,
     zeros,
     nonzeros: bytes.length - zeros,
     shape: shapeOf(receipt),
     direct: sent.to !== null && isAddressEqual(sent.to, target),
     firstInBlock,
+    // finish lets anyone close a hunt once its dig window has passed, and checks the window only for a sender who
+    // is not the player. Who sent a transaction is on the transaction itself, so this is public.
+    variant: player === undefined ? "" : isAddressEqual(sent.from, player) ? ", sent by the hunt's player" : ", sent by someone else after the dig window",
   };
 }
 
@@ -63,8 +81,31 @@ async function main(): Promise<void> {
   const { scope } = chain;
   const paid = await ensureHunt(c, "P5", { digs: 6 });
   const head = await chain.head();
-  const logsOf = async (event: string) =>
-    chain.publicClient.getLogs({ address: scope.game, event: parseAbiItem(event) as never, fromBlock: scope.gameBlock, toBlock: head }) as Promise<{ transactionHash: Hex; args: Record<string, unknown> }[]>;
+  const logsOf = (event: string) => chain.gameLogs<{ transactionHash: Hex; args: Record<string, unknown> }>(event, head);
+
+  // Zama upgrades its own contracts on Sepolia from time to time, and an upgrade can change what every encrypted
+  // operation costs for everyone. That is a public fact about the chain, not about a hunt, so gas is compared only
+  // among transactions that ran between the same two upgrades.
+  const upgrades = (
+    await Promise.all(
+      Object.entries({ ...scope.hosts, cusdt: scope.cusdt }).map(async ([name, address]) =>
+        (await chain.logs<{ blockNumber: bigint }>(address, "event Upgraded(address indexed implementation)", head)).map((log) => ({ name, block: log.blockNumber })),
+      ),
+    )
+  )
+    .flat()
+    .sort((a, b) => (a.block < b.block ? -1 : a.block > b.block ? 1 : 0));
+  const upgradeBlocks = [...new Set(upgrades.map((u) => u.block))];
+  const eraOf = (block: bigint): number => upgradeBlocks.filter((at) => at <= block).length;
+  const eraName = (era: number): string => {
+    if (upgradeBlocks.length === 0) return "";
+    return era === 0 ? `, before Zama's upgrade at block ${upgradeBlocks[0]}` : `, after Zama's upgrade at block ${upgradeBlocks[era - 1]}`;
+  };
+  attack.note(
+    upgrades.length === 0
+      ? "Zama's contracts and cUSDT have not been upgraded since the game was deployed, so every transaction is compared with every other"
+      : `upgrades of Zama's contracts since the game was deployed: ${upgrades.map((u) => `${u.name} at block ${u.block}`).join(", ")}. Gas is compared between upgrades, never across one`,
+  );
   const [starts, digs, finishes] = await Promise.all([
     logsOf("event HuntStarted(uint256 indexed huntId, address indexed player)"),
     logsOf("event Dug(uint256 indexed huntId, uint8 digIndex, bytes32 clue)"),
@@ -95,7 +136,9 @@ async function main(): Promise<void> {
     const what = clue === undefined ? "clue not known" : clue === HIT ? "HIT (clue 5)" : clue === 7 ? "unpaid (clue 7)" : `miss (clue ${clue})`;
     samples.push(await sample(chain, "dig", log.args.huntId as bigint, `dig ${Number(log.args.digIndex) + 1}, ${what}`, log.transactionHash));
   }
-  for (const log of finishes) samples.push(await sample(chain, "finish", log.args.huntId as bigint, kindOf.get(String(log.args.huntId)) ?? "another wallet's hunt", log.transactionHash));
+  for (const log of finishes) {
+    samples.push(await sample(chain, "finish", log.args.huntId as bigint, kindOf.get(String(log.args.huntId)) ?? "another wallet's hunt", log.transactionHash, log.args.player as Address));
+  }
 
   for (const kind of ["start", "dig", "finish"] as const) {
     const direct = samples.filter((s) => s.kind === kind && s.direct);
@@ -106,24 +149,35 @@ async function main(): Promise<void> {
       console.log(`  hunt ${s.huntId} ${s.label}: gas used ${s.gasUsed}, calldata ${s.zeros} zero + ${s.nonzeros} other bytes, execution ${executionGas(s)}, ${s.firstInBlock ? "first" : "not first"} in block  ${s.tx}`);
     }
     // A start with no input proof carries different calldata and skips the input check: a public difference.
-    const lengths = [...new Set(direct.map((s) => s.zeros + s.nonzeros))];
-    for (const length of lengths) {
-      const group = direct.filter((s) => s.zeros + s.nonzeros === length);
+    const sorts = [...new Set(direct.map((s) => `${s.zeros + s.nonzeros}|${s.variant}`))];
+    for (const sort of sorts) {
+      const group = direct.filter((s) => `${s.zeros + s.nonzeros}|${s.variant}` === sort);
+      const length = `${group[0]!.zeros + group[0]!.nonzeros}`;
+      const sender = group[0]!.variant;
       const shapes = new Set(group.map((s) => s.shape));
-      attack.check(shapes.size === 1, `${kind} (${length} bytes of calldata): all ${group.length} emitted the same sequence of events, same emitters, same topics, same data sizes (${group[0]!.shape.split("|").length} logs)`);
+      attack.check(shapes.size === 1, `${kind} (${length} bytes of calldata)${sender}: all ${group.length} emitted the same sequence of events, same emitters, same topics, same data sizes (${group[0]!.shape.split("|").length} logs)`);
       // Zama's compute meter keeps a per-block counter, so the first encrypted-compute transaction of a
       // block pays 4 gas more than a later one. That depends on the block, never on a secret, so the two
       // positions are compared separately and the step between them is checked.
-      const parts = [true, false].map((first) => group.filter((s) => s.firstInBlock === first));
-      for (const part of parts) {
-        if (part.length === 0) continue;
-        const gas = new Set(part.map((s) => executionGas(s).toString()));
-        const labels = [...new Set(part.map((s) => s.label.replace(/^dig [1-6], /, "")))].join("; ");
-        attack.check(gas.size === 1, `${kind} (${length} bytes of calldata), ${position(part[0]!.firstInBlock)}: all ${part.length} used exactly the same execution gas, ${[...gas].join(" / ")}`, labels);
+      const eras = [...new Set(group.map((s) => eraOf(s.block)))].sort((a, b) => a - b);
+      for (const era of eras) {
+        const parts = [true, false].map((first) => group.filter((s) => eraOf(s.block) === era && s.firstInBlock === first));
+        for (const part of parts) {
+          if (part.length === 0) continue;
+          const gas = new Set(part.map((s) => executionGas(s).toString()));
+          const labels = [...new Set(part.map((s) => s.label.replace(/^dig [1-6], /, "")))].join("; ");
+          attack.check(gas.size === 1, `${kind} (${length} bytes of calldata)${sender}, ${position(part[0]!.firstInBlock)}${eraName(era)}: all ${part.length} used exactly the same execution gas, ${[...gas].join(" / ")}`, labels);
+        }
+        if (parts[0]!.length > 0 && parts[1]!.length > 0) {
+          const step = executionGas(parts[0]![0]!) - executionGas(parts[1]![0]!);
+          attack.check(step === 4n, `${kind}${sender}${eraName(era)}: the one gas difference there is, ${step} gas, is between the first encrypted-compute transaction of a block and any later one`, "it follows the block, not the hunt");
+        }
       }
-      if (parts[0]!.length > 0 && parts[1]!.length > 0) {
-        const step = executionGas(parts[0]![0]!) - executionGas(parts[1]![0]!);
-        attack.check(step === 4n, `${kind}: the one gas difference there is, ${step} gas, is between the first encrypted-compute transaction of a block and any later one`, "it follows the block, not the hunt");
+      if (eras.length > 1) {
+        const firsts = eras.map((era) => group.find((s) => eraOf(s.block) === era && s.firstInBlock)).filter((s): s is Sample => s !== undefined);
+        if (firsts.length > 1) {
+          attack.note(`${kind} (${length} bytes of calldata)${sender}: execution gas by stretch, ${firsts.map((s) => `${executionGas(s)}${eraName(eraOf(s.block))}`).join("; ")}. The change follows Zama's upgrade, not the hunt`);
+        }
       }
     }
   }
@@ -134,6 +188,10 @@ async function main(): Promise<void> {
   for (const first of [true, false]) {
     const part = digSamples.filter((s) => s.firstInBlock === first);
     attack.note(`${first ? "first" : "not first"} in block: ${count(part, "HIT")} hits and ${count(part, "miss")} misses, so the 4 gas step does not follow hit or miss`);
+  }
+  for (const era of [...new Set(digSamples.map((s) => eraOf(s.block)))].sort((a, b) => a - b)) {
+    const part = digSamples.filter((s) => eraOf(s.block) === era);
+    if (upgradeBlocks.length > 0) attack.note(`digs${eraName(era)}: ${count(part, "HIT")} hits and ${count(part, "miss")} misses compared with each other`);
   }
   if (count(digSamples, "HIT") === 0) attack.untested("hit against miss", "none of the digs compared was a hit");
   attack.note(`the wallet's paid hunt ${paid.huntId}: ${paid.digs.map((d) => `dig ${d.index + 1} square 0x${d.square.toString(16).padStart(2, "0")} clue ${d.clue}`).join(", ")}`);

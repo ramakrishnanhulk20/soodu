@@ -1,18 +1,21 @@
 C1.4 the treasure is drawn once, at the start, and never replaced
-Run at 2026-11-16T07:10:59.754Z on Sepolia (11155111). Script: security/attacks/c1-4-treasure-once.ts
+Run at 2026-11-23T09:57:56.355Z on Sepolia (11155111). Script: security/attacks/c1-4-treasure-once.ts
 
-  14 hunts started on this game so far, 53 digs, 6 reveals requested
+  25 hunts started on this game so far, 94 digs, 17 reveals requested
 HELD hunt 1 (Finished, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 1, start tx 0x77e99d9954c7c20dae4a71a222b5f8fd810dbbf37c9c5483f5995f5d7dc52608]
 HELD hunt 2 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 2, start tx 0x7f959817aeb2b6409b5145cef1dd0631c07c800de072a49073525289588717b8]
 HELD hunt 2: the handle made public at reveal is that same handle [reveal tx 0xe09ef3ae99e6c60aa786f3fcf7310484e4ddf93c511cdbb9098a4629338518bf]
 HELD hunt 3 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 3, start tx 0x999531d6521d6df1f4dee9e5c91a1aa6cde81cfa7580311786e60e07f61d967f]
 HELD hunt 3: the handle made public at reveal is that same handle [reveal tx 0xa48038219fe0c8a389bac4d0a0f4806204f44b4feb8afea1b3c08e6e780c094b]
-HELD hunt 4 (Finished, 0 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 4, start tx 0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2]
-HELD hunt 5 (RevealRequested, 0 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 5, start tx 0x4159bdde4de1a90ed51881d78d2bcad577c6882967f6a97cf47af6e5616805f6]
+HELD hunt 4 (Revealed, 0 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 4, start tx 0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2]
+HELD hunt 4: the handle made public at reveal is that same handle [reveal tx 0xc1bf4dd912294242625cd8a5144db16093b91e74fa3549572978539439eed538]
+HELD hunt 5 (Revealed, 0 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 5, start tx 0x4159bdde4de1a90ed51881d78d2bcad577c6882967f6a97cf47af6e5616805f6]
 HELD hunt 5: the handle made public at reveal is that same handle [reveal tx 0x30e63f095f4a8e3a6cac64370099279cc37925f99eddaa1e441c9a973fee0646]
 HELD hunt 6 (Finished, 0 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 6, start tx 0x758eb788e4fe1baf2add5881bc5635fea9c82d9d8f46b27010cbe8a84017ee56]
-HELD hunt 7 (Finished, 1 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 7, start tx 0x9e9a44caccc042bbefbe3eebf8a716326ba65c26092428434ba65ff1a600a4f3]
-HELD hunt 8 (Finished, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 8, start tx 0x4893b7166ba316acdfc805f1f461ef6807ee957e491c01669919f8131272ac7e]
+HELD hunt 7 (Revealed, 1 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 7, start tx 0x9e9a44caccc042bbefbe3eebf8a716326ba65c26092428434ba65ff1a600a4f3]
+HELD hunt 7: the handle made public at reveal is that same handle [reveal tx 0x14bf29c42a734da899aa0ca9fdfeb90f337abb4cf52b5c6f52d1a8c5f268794d]
+HELD hunt 8 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 8, start tx 0x4893b7166ba316acdfc805f1f461ef6807ee957e491c01669919f8131272ac7e]
+HELD hunt 8: the handle made public at reveal is that same handle [reveal tx 0x52edaa4e53c16e8a5df0c0293aa54ec6a8e4337ab32eb05f285700cfe5efddfa]
 HELD hunt 9 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 9, start tx 0xa9b8de972a2cb14bce32c69491643b74b996047d3cf0487c7da0fd24f16c7a1d]
 HELD hunt 9: the handle made public at reveal is that same handle [reveal tx 0xd2f7486b387d54a62cf3ed24f3c2d8156b47b32350c76979e0433fba0577bcb7]
 HELD hunt 10 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 10, start tx 0x789783a57428540b434f97cc3671b58d9e281ef7e25f4aaf926fd6d5daef7035]
@@ -21,9 +24,28 @@ HELD hunt 11 (Revealed, 6 digs): the treasure handle the game holds now is the o
 HELD hunt 11: the handle made public at reveal is that same handle [reveal tx 0x586e9aba8e3b404d7cc02975d44c9b75c0e67831ffef86bac1e0456e1a6f4da9]
 HELD hunt 12 (Finished, 2 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 12, start tx 0x1b166c8cc8576a66d2f0927fadcf71db54c46f578bbbbfa4c50d2f4c62818683]
 HELD hunt 13 (Finished, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 13, start tx 0xda9971e6996acd66fba0410f8aae7c61c0d84ee2d1b9ccc133320384aac2744e]
-HELD hunt 14 (Live, 3 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 14, start tx 0xead78e48e5534ebcca7a5538fa2abfe9d9e16560e2b64f82bc9c99edd85b6e76]
-HELD all 14 hunts have different treasure handles
+HELD hunt 14 (Finished, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 14, start tx 0xead78e48e5534ebcca7a5538fa2abfe9d9e16560e2b64f82bc9c99edd85b6e76]
+HELD hunt 15 (Live, 2 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 15, start tx 0x6214ff74c96c9735c332386f53b5af97e39ec6272e02558cade07428da3a3aab]
+HELD hunt 16 (Finished, 1 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 16, start tx 0x347781482ed2ffd701783a4f81201cec1869436f9ee7a0bacf5305aa12eef557]
+HELD hunt 17 (Revealed, 1 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 17, start tx 0x43ffa97fcd3c16be4f4138c82d86e8b2d94782c20ff1f6596f4b7673a20f7af5]
+HELD hunt 17: the handle made public at reveal is that same handle [reveal tx 0x347401c8b1c45b821728487982e3c358ae8c6453da2ee3dfab961d8fc06700f0]
+HELD hunt 18 (Revealed, 1 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 18, start tx 0xa1e79d96ce5a3dd27c1f6a5aa4ad7d748f641247a1b88de6bc3bbb252b9746ff]
+HELD hunt 18: the handle made public at reveal is that same handle [reveal tx 0xb73dd9c130e90fdcab0b65e6d0d584c23d68dec9f28c37bffad39c880c00a587]
+HELD hunt 19 (Revealed, 1 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 19, start tx 0x3dbf74b86e9d2c4e1e473578034e67b469ad9682c8167d9c9d8c8ade2db8af35]
+HELD hunt 19: the handle made public at reveal is that same handle [reveal tx 0xfbde921af9749727b87b30b66f64cfa26e803400af7893532068e57dcca388a3]
+HELD hunt 20 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 20, start tx 0x3c379982415c54a704bc47c16228b20571a1ebb09664e40d68a589c2e224c06c]
+HELD hunt 20: the handle made public at reveal is that same handle [reveal tx 0xaf338b4a0316c2c432cb173c5d628b6bb0de6aeab67099af52fd5d18db27be50]
+HELD hunt 21 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 21, start tx 0xd76debf34714d5b5d01f2d8e3252939db906b7aa18788b8e0b2ed0b461d77bbe]
+HELD hunt 21: the handle made public at reveal is that same handle [reveal tx 0x16fb77bd0861c644451a109d4c1e4e5a0f09577e68caf17498c3a4f53aeaae2e]
+HELD hunt 22 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 22, start tx 0x7b1b31ad0d38f0dc9639176124683bdd040a29967689f2306743e7a0fb247e4d]
+HELD hunt 22: the handle made public at reveal is that same handle [reveal tx 0x7099079d92bbd483b2ce670817ab138b0b8aa99f0f95d04b13ee8fee2dc18058]
+HELD hunt 23 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 23, start tx 0xcd7c69d66ac2e7ee9bc11d56b6b99a7edd3f5b87c0e8475ce3d14fe403f1205e]
+HELD hunt 23: the handle made public at reveal is that same handle [reveal tx 0x78ac5d458e47ea1d9ca721ea079b1ded8fc716b4a222d5e859433f8f4a821eb5]
+HELD hunt 24 (Revealed, 6 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 24, start tx 0x393219d5e2d7426a7f1ad2e9ef524a85e79464eeead47048957544c2ea07fdbd]
+HELD hunt 24: the handle made public at reveal is that same handle [reveal tx 0x8dd83200224ccb90386e329013e9f4b7a80ae993f16770fc9012070f5850c7a8]
+HELD hunt 25 (Live, 1 digs): the treasure handle the game holds now is the one drawn inside its start transaction [hunt 25, start tx 0xf7086b7275c449ff6554cf2776f0a68859bd1bb5f1a61805ff305b7ad25c9f85]
+HELD all 25 hunts have different treasure handles
   the contract writes h.treasure in one place only, the start callback (SoloHunt.sol:237); no other function assigns it.
 
 No transaction was sent in this run.
-RESULT C1.4: HELD as expected (0 attacks refused, 21 checks held)
+RESULT C1.4: HELD as expected (0 attacks refused, 43 checks held)

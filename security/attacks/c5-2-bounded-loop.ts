@@ -3,7 +3,7 @@
 // on a contract that cannot change that function would be stuck for good. The only loop that writes is in
 // publish, over the hunt's digs. Read from the chain: the gas of every publish there has been, by number of
 // digs, and the refusal of a seventh dig. Sends only what it needs to have the wallet's own hunts published.
-import { type Hex, parseAbiItem, toHex } from "viem";
+import { type Hex, toHex } from "viem";
 import { ensureConfirmed, ensureHunt, ensurePublished, openCampaign } from "./lib/campaign.js";
 import { huntOf } from "./lib/hunt.js";
 import { Attack } from "./lib/report.js";
@@ -23,12 +23,7 @@ async function main(): Promise<void> {
   }
   const head = await chain.head();
   type Log = { transactionHash: Hex; args: { huntId: bigint } };
-  const published = (await chain.publicClient.getLogs({
-    address: scope.game,
-    event: parseAbiItem("event HuntPublished(uint256 indexed huntId)"),
-    fromBlock: scope.gameBlock,
-    toBlock: head,
-  })) as unknown as Log[];
+  const published = await chain.gameLogs<Log>("event HuntPublished(uint256 indexed huntId)", head);
   const byDigs = new Map<number, bigint[]>();
   for (const log of published) {
     const [receipt, tx, state] = await Promise.all([

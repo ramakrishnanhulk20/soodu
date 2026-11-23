@@ -1,5 +1,5 @@
 C3.3 one payout, to the stored player, that no caller can force to be deferred
-Run at 2026-11-16T07:19:14.895Z on Sepolia (11155111). Script: security/attacks/c3-3-payout.ts
+Run at 2026-11-23T10:12:34.205Z on Sepolia (11155111). Script: security/attacks/c3-3-payout.ts
 
   target: the wallet's own paid hunt 8; finish hands cUSDT exactly 3000000 gas and needs 3057619 left when it checks
 REFUSED a finish sent with a gas limit of 100000 (earlier run): mined as a revert (PayoutOutOfGas) [tx https://sepolia.etherscan.io/tx/0xbe6fd290078cefa181a95fe9fbc08fe33db78f112ee672eccee54ef1029af118]
@@ -14,34 +14,34 @@ REFUSED a second finish by a stranger: reverted NotLive
 REFUSED a claimPayout by a stranger when nothing was deferred: reverted NoPayoutPending
 REFUSED a second finish by the owner: reverted NotLive
 REFUSED a claimPayout by the owner when nothing was deferred: reverted NoPayoutPending
-HELD the hunt is finished with no payout pending
+HELD the hunt is closed (stage Revealed) with no payout pending
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
 Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C3_3_Payout -vv --isolate
 No files changed, compilation skipped
 
 Ran 6 tests for contracts/C3_Money.t.sol:C3_3_Payout
-[PASS] test_C3_3_burningTheComputeTotalNeverDefers() (gas: 84729213)
+[PASS] test_C3_3_burningTheComputeTotalNeverDefers() (gas: 85689363)
 Logs:
-  fork block: 12145802
+  fork block: 12195030
   burn sizes tried: 41
   finish paid: 33
   finish reverted PayoutOutOfCompute (hunt left live): 1
   the burner's own burn was refused before finish ran: 7
   finish deferred: 0
 
-[PASS] test_C3_3_deepeningABalanceNeverDefers() (gas: 417995047)
+[PASS] test_C3_3_deepeningABalanceNeverDefers() (gas: 419601856)
 Logs:
-  fork block: 12145802
+  fork block: 12195030
   chain shapes tried (3 targets x 9 multiply counts x 9 add counts): 243
   finish paid: 122
   finish reverted PayoutOutOfCompute (hunt left live): 9
   the attacker's own chain or transfer was refused before finish ran: 112
   finish deferred: 0
 
-[PASS] test_C3_3_noGasLimitForcesADeferral() (gas: 712532695)
+[PASS] test_C3_3_noGasLimitForcesADeferral() (gas: 713577341)
 Logs:
-  fork block: 12145802
+  fork block: 12195030
   gas limits tried: 3428
   reverted (hunt left live): 3111
   of those, with PayoutOutOfGas: 3058
@@ -49,25 +49,25 @@ Logs:
   finished with the payout deferred: 0
   lowest gas limit that paid: 3141000
 
-[PASS] test_C3_3_strangerFinishPaysTheStoredPlayerOnce() (gas: 7815094)
+[PASS] test_C3_3_strangerFinishPaysTheStoredPlayerOnce() (gas: 7839692)
 Logs:
-  fork block: 12145802
+  fork block: 12195030
 
-[PASS] test_C3_3_theDeepRefusalIsTheDepthCap() (gas: 130647782)
+[PASS] test_C3_3_theDeepRefusalIsTheDepthCap() (gas: 131028745)
 Logs:
-  fork block: 12145802
+  fork block: 12195030
   chained multiplications in the first chain whose payment is refused: 1
   chained additions on top: 23
   live depth cap: 5000000
   live total cap: 20000000
 
-[PASS] test_C3_3_tokenRefusalDefersAndTheClaimPaysThePlayerOnce() (gas: 7788928)
+[PASS] test_C3_3_tokenRefusalDefersAndTheClaimPaysThePlayerOnce() (gas: 7813526)
 Logs:
-  fork block: 12145802
+  fork block: 12195030
 
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 271.01s (635.02s CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 321.49s (754.22s CPU time)
 
-Ran 1 test suite in 271.01s (271.01s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+Ran 1 test suite in 321.50s (321.49s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
 
 REFUSED a stranger contract that spends Zama's per-transaction compute total and then finishes in the same transaction: refused on the fork of the live game [fork test test_C3_3_burningTheComputeTotalNeverDefers]
 REFUSED a stranger contract that makes the bank's or the player's cUSDT balance as deep as Zama's depth cap allows and then finishes in the same transaction (243 shapes): refused on the fork of the live game [fork test test_C3_3_deepeningABalanceNeverDefers]

@@ -4,7 +4,7 @@
 // that is bounded or reduced in a way that favours some squares. For every hunt the game has seen, the
 // handle Zama's executor returned for the random draw inside the start transaction is compared with the
 // treasure handle the game holds now and with the handle it made public at reveal. Sends nothing.
-import { type Hex, type TransactionReceipt, isAddressEqual, parseAbiItem, toEventSelector } from "viem";
+import { type Hex, type TransactionReceipt, isAddressEqual, toEventSelector } from "viem";
 import { type Chain, openChain } from "./lib/chain.js";
 import { handleType, handlesOf, huntOf } from "./lib/hunt.js";
 import { Attack } from "./lib/report.js";
@@ -44,8 +44,7 @@ async function main(): Promise<void> {
   const chain = await openChain();
   const { scope, gameAbi } = chain;
   const head = await chain.head();
-  const logs = <T>(event: string) =>
-    chain.publicClient.getLogs({ address: scope.game, event: parseAbiItem(event) as never, fromBlock: scope.gameBlock, toBlock: head }) as Promise<T[]>;
+  const logs = <T>(event: string) => chain.gameLogs<T>(event, head);
   type Log = { transactionHash: Hex; blockNumber: bigint; args: Record<string, unknown> };
   const [starts, digs, reveals] = await Promise.all([
     logs<Log>("event HuntStarted(uint256 indexed huntId, address indexed player)"),

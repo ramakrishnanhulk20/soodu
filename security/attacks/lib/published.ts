@@ -5,7 +5,7 @@
 // them ask the relayer once; every reader checks the kept proof on chain again.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { type Hex, parseAbiItem } from "viem";
+import { type Hex } from "viem";
 import type { Campaign } from "./campaign.js";
 import { handlesOf, huntOf } from "./hunt.js";
 import { keyHoldersSigned, openPublicly } from "./zama.js";
@@ -63,15 +63,10 @@ export async function readPublished(c: Campaign, huntId: bigint): Promise<Publis
 export async function allPublished(c: Campaign): Promise<PublishedHunt[]> {
   const { chain } = c;
   const head = await chain.head();
-  const logs = await chain.publicClient.getLogs({
-    address: chain.scope.game,
-    event: parseAbiItem("event HuntPublished(uint256 indexed huntId)"),
-    fromBlock: chain.scope.gameBlock,
-    toBlock: head,
-  });
+  const logs = await chain.gameLogs<{ args: { huntId: bigint } }>("event HuntPublished(uint256 indexed huntId)", head);
   const hunts: PublishedHunt[] = [];
   for (const log of logs) {
-    const hunt = await readPublished(c, log.args.huntId as bigint);
+    const hunt = await readPublished(c, log.args.huntId);
     if (hunt) hunts.push(hunt);
   }
   return hunts;

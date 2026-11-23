@@ -6,7 +6,7 @@
 // another contract, or a value of the wrong type. Live eth_calls against the wallet's own live hunt,
 // including a replay of another player's real dig taken from its transaction's calldata. Sends nothing
 // beyond what it needs to have a live hunt.
-import { type Address, type Hex, decodeFunctionData, isAddressEqual, parseAbiItem, toHex } from "viem";
+import { type Address, type Hex, decodeFunctionData, isAddressEqual, toHex } from "viem";
 import { liveHuntWithDigs, openCampaign } from "./lib/campaign.js";
 import { huntOf } from "./lib/hunt.js";
 import { Attack } from "./lib/report.js";
@@ -44,9 +44,8 @@ async function main(): Promise<void> {
   attack.expectRevert("dig with the player's clue handle beside a valid proof for another input", await dig(wallet.address, huntId, clue, own.proof), INPUT_REFUSALS);
 
   // Another player's real dig, copied from the chain.
-  const dugEvent = parseAbiItem("event Dug(uint256 indexed huntId, uint8 digIndex, bytes32 clue)");
   const head = await chain.head();
-  const logs = await chain.publicClient.getLogs({ address: scope.game, event: dugEvent, fromBlock: scope.gameBlock, toBlock: head });
+  const logs = await chain.gameLogs<{ transactionHash: Hex }>("event Dug(uint256 indexed huntId, uint8 digIndex, bytes32 clue)", head);
   let copied: { from: Address; huntId: bigint; handle: Hex; proof: Hex; tx: Hex } | undefined;
   for (const log of logs) {
     const tx = await chain.publicClient.getTransaction({ hash: log.transactionHash });

@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   type Abi,
+  type AbiEvent,
   type Address,
   type Hex,
   type HttpTransport,
@@ -22,6 +23,7 @@ import {
   http,
   isAddressEqual,
   parseAbi,
+  parseAbiItem,
 } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
@@ -214,6 +216,10 @@ export async function settled<T>(label: string, read: () => Promise<T>): Promise
   }
 }
 
+/** Public endpoints refuse a wide log range (publicnode stops at 50,000 blocks), so logs are read in windows. */
+const LOG_RANGE = 5_000n;
+const LOG_READS_AT_ONCE = 6;
+
 export type KeyWallet = WalletClient<HttpTransport, typeof sepolia, PrivateKeyAccount>;
 
 export type TxRow = { step: string; hash: Hex; block: bigint; status: "success" | "reverted"; gasLimit: bigint; gasUsed: bigint };
@@ -242,6 +248,10 @@ export type Chain = {
   read<T>(address: Address, abi: Abi, functionName: string, args?: readonly unknown[], blockNumber?: bigint): Promise<T>;
   head(): Promise<bigint>;
   headAtLeast(block: bigint): Promise<bigint>;
+  /** The game's logs of one event, from its deploy block to `toBlock`, in chain order. `event` is a signature such as "event HuntPublished(uint256 indexed huntId)". */
+  gameLogs<T>(event: string, toBlock: bigint, args?: Record<string, unknown>): Promise<T[]>;
+  /** The same read for any contract in scope, such as one of Zama's: its logs of one event since the game's deploy block. */
+  logs<T>(address: Address, event: string, toBlock: bigint, args?: Record<string, unknown>): Promise<T[]>;
   /** A fresh key that is never funded or kept: it signs permits and gives eth_calls a sender. */
   throwaway(): { account: PrivateKeyAccount; walletClient: KeyWallet };
   events(receipt: TransactionReceipt, address: Address, abi: Abi, name: string): Record<string, unknown>[];
@@ -328,6 +338,29 @@ export async function openChain(): Promise<Chain> {
         if (head >= block) return head;
         await sleep(4_000);
       }
+    },
+    gameLogs<T>(event: string, toBlock: bigint, args?: Record<string, unknown>): Promise<T[]> {
+      return chain.logs<T>(scope.game, event, toBlock, args);
+    },
+    async logs<T>(address: Address, event: string, toBlock: bigint, args?: Record<string, unknown>): Promise<T[]> {
+      scope.mayRead(address);
+      const item = parseAbiItem(event) as AbiEvent;
+      const windows: [bigint, bigint][] = [];
+      for (let start = scope.gameBlock; start <= toBlock; start += LOG_RANGE) {
+        windows.push([start, start + LOG_RANGE - 1n < toBlock ? start + LOG_RANGE - 1n : toBlock]);
+      }
+      const logs: T[] = [];
+      for (let i = 0; i < windows.length; i += LOG_READS_AT_ONCE) {
+        const parts = await Promise.all(
+          windows.slice(i, i + LOG_READS_AT_ONCE).map(([fromBlock, end]) =>
+            settled(`${item.name} logs ${fromBlock} to ${end}`, () =>
+              publicClient.getLogs({ address, event: item, args, fromBlock, toBlock: end } as Parameters<PublicClient["getLogs"]>[0]),
+            ),
+          ),
+        );
+        for (const part of parts) logs.push(...(part as unknown as T[]));
+      }
+      return logs;
     },
     throwaway() {
       const account = privateKeyToAccount(generatePrivateKey());

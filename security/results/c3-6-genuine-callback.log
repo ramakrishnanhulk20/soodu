@@ -1,5 +1,5 @@
 C3.6 a hunt starts only inside a genuine cUSDT callback
-Run at 2026-11-16T07:27:23.959Z on Sepolia (11155111). Script: security/attacks/c3-6-genuine-callback.ts
+Run at 2026-11-23T09:49:55.687Z on Sepolia (11155111). Script: security/attacks/c3-6-genuine-callback.ts
 
 REFUSED the callback called directly by the security wallet, naming itself as a player who paid: reverted NotToken
 REFUSED the callback called directly by a stranger, naming itself as a player who paid: reverted NotToken
@@ -9,32 +9,30 @@ REFUSED the callback called directly by the mock USDT's address, naming itself a
 REFUSED the callback called directly by a stranger, naming the security wallet as the player: reverted NotToken
 REFUSED a start through cUSDT with one byte of data attached: reverted DataNotEmpty
 REFUSED a start through cUSDT with 32 bytes of data attached: reverted DataNotEmpty
-REFUSED a second start while the wallet's hunt 16 is live: reverted HuntAlreadyLive
-REFUSED a stranger moving the wallet's cUSDT into a start without being its operator: reverted ERC7984UnauthorizedSpender(0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6, 0x5Aa6aEb5EcfD8Edf1497f964f27D723Bd642dAA6)
-  huntCount 15 before these calls and 16 after: none of them was sent, and it moves only with real starts
+REFUSED a second start while the wallet's hunt 25 is live: reverted HuntAlreadyLive
+REFUSED a stranger moving the wallet's cUSDT into a start without being its operator: reverted ERC7984UnauthorizedSpender(0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6, 0x3f989f9Ef9ae173744134A0c376400852bB40452)
+  huntCount 25 before these calls and 25 after: none of them was sent, and it moves only with real starts
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
 Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C3_6_Callback -vv --isolate
 No files changed, compilation skipped
 
 Ran 2 tests for contracts/C3_Money.t.sol:C3_6_Callback
-[PASS] test_C3_6_anOperatorCannotStartAHuntWithAHoldersMoney() (gas: 1921398)
+[PASS] test_C3_6_anOperatorCannotStartAHuntWithAHoldersMoney() (gas: 1931047)
 Logs:
-  fork block: 12145848
+  fork block: 12194918
 
-[PASS] test_C3_6_callbackRefusesEveryForgedShape() (gas: 5975149)
+[PASS] test_C3_6_callbackRefusesEveryForgedShape() (gas: 5999346)
 Logs:
-  fork block: 12145848
+  fork block: 12194918
 
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 14.80s (18.70s CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 14.88s (18.57s CPU time)
 
-Ran 1 test suite in 14.83s (14.80s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+Ran 1 test suite in 14.89s (14.88s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
 
 REFUSED an operator the holder DID approve starting a hunt with the holder's cUSDT: refused on the fork of the live game [fork test test_C3_6_anOperatorCannotStartAHuntWithAHoldersMoney]
 REFUSED the callback called by a stranger, the owner and the Outfitter; and, from the token's own address, with an operator, a zero player, the game as player, and data; then data and a second live hunt through the real token: refused on the fork of the live game [fork test test_C3_6_callbackRefusesEveryForgedShape]
   paused starts and a full bank are in C3.7's and C5.3's fork tests.
 
-Transactions sent by the security wallet in this run:
-  start S1: 0x347781482ed2ffd701783a4f81201cec1869436f9ee7a0bacf5305aa12eef557 block 12145845 success gas 3472997 of 4248742
-  dig 1 of S1: 0xc14f07707343e7de66c9e2dc423c59171d64226eddde9d4303318b23e7600258 block 12145847 success gas 1674218 of 2026407
+No transaction was sent in this run.
 RESULT C3.6: REFUSED as expected (12 attacks refused, 0 checks held)

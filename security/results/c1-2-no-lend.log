@@ -1,14 +1,14 @@
 C1.2 nothing derived from the treasure is lent to the player, even inside one transaction
-Run at 2026-11-16T10:23:02.405Z on Sepolia (11155111). Script: security/attacks/c1-2-no-lend.ts
+Run at 2026-11-23T09:40:47.207Z on Sepolia (11155111). Script: security/attacks/c1-2-no-lend.ts
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
 Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C1_2_NoLend -vv
 No files changed, compilation skipped
 
 Ran 3 tests for contracts/C1_2_NoLend.t.sol:C1_2_NoLend
-[PASS] test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle() (gas: 71474823)
+[PASS] test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle() (gas: 71504285)
 Logs:
-  fork block: 12146712
+  fork block: 12194874
   functions the live cUSDT answers, each called 8 ways per lent handle: 61
   tries refused on handles the player has no right to: 450
   of those, spends refused by cUSDT's own guard (0x67cfe805), which asks the same ACL: 90
@@ -40,24 +40,24 @@ Logs:
   lasting grants in the quiet run: 30
   lasting grants in the attack run: 32
 
-[PASS] test_C1_2_playerRebuildsItsOwnPaidFlagInTheStartTransaction() (gas: 6973156)
+[PASS] test_C1_2_playerRebuildsItsOwnPaidFlagInTheStartTransaction() (gas: 6987199)
 Logs:
-  fork block: 12146712
-  amount cUSDT moved at the start: 0xb9aaff37c671d0eb5f46b73295d91bf7b2b262f694ff0000000000aa36a70500
-  player's rebuild, eq(that amount, 5 cUSDT): 0x51af785fc61ab58f77597ac2d7ddf34e057692ec9dff0000000000aa36a70000
-  handlesOf(id).paid: 0x51af785fc61ab58f77597ac2d7ddf34e057692ec9dff0000000000aa36a70000
+  fork block: 12194874
+  amount cUSDT moved at the start: 0x6fd335cf64796a1241efbef2a5b7dd9f03a672f662ff0000000000aa36a70500
+  player's rebuild, eq(that amount, 5 cUSDT): 0x77561e558f5df586767ab82ae056594ec125b5a8beff0000000000aa36a70000
+  handlesOf(id).paid: 0x77561e558f5df586767ab82ae056594ec125b5a8beff0000000000aa36a70000
   HELD as designed: the paid flag belongs to the player (C1.2)
 
-[PASS] test_C1_2_strangerCannotRebuildThePaidFlag() (gas: 6442839)
+[PASS] test_C1_2_strangerCannotRebuildThePaidFlag() (gas: 6451961)
 Logs:
-  fork block: 12146712
-  amount cUSDT moved at the start: 0xb9aaff37c671d0eb5f46b73295d91bf7b2b262f694ff0000000000aa36a70500
-  stranger's rebuild refused with: 0x9de3392cb9aaff37c671d0eb5f46b73295d91bf7b2b262f694ff0000000000aa36a70500000000000000000000000000c7183455a4c133ae270771860664b6b7ec320bb1
+  fork block: 12194874
+  amount cUSDT moved at the start: 0x6fd335cf64796a1241efbef2a5b7dd9f03a672f662ff0000000000aa36a70500
+  stranger's rebuild refused with: 0x9de3392c6fd335cf64796a1241efbef2a5b7dd9f03a672f662ff0000000000aa36a70500000000000000000000000000c7183455a4c133ae270771860664b6b7ec320bb1
   REFUSED: a stranger contract may not rebuild the paid flag, ACLNotAllowed(amount, stranger)
 
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 40.87s (46.93s CPU time)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 39.94s (45.43s CPU time)
 
-Ran 1 test suite in 40.87s (40.87s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+Ran 1 test suite in 39.95s (39.94s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
 
 REFUSED a player contract that starts, digs and finishes in one transaction, then tries to keep, borrow, publish, compute on and spend every handle the transaction touched, and to make cUSDT do it with what the game lent cUSDT: refused on the fork of the live game [fork test test_C1_2_playerContractStartsDigsFinishesAndTriesEveryHandle]
 HELD as designed: the paid flag belongs to the player (C1.2) (fork test test_C1_2_playerRebuildsItsOwnPaidFlagInTheStartTransaction)

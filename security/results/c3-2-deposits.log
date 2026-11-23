@@ -1,9 +1,9 @@
 C3.2 the deposit counter rises only by cUSDT the game really received
-Run at 2026-11-16T07:09:55.624Z on Sepolia (11155111). Script: security/attacks/c3-2-deposits.ts
+Run at 2026-11-23T09:57:11.851Z on Sepolia (11155111). Script: security/attacks/c3-2-deposits.ts
 
 HELD cUSDT's underlying token is the mock USDT the game pulls deposits in
 HELD both tokens have 6 decimals and one mock USDT unit wraps into one cUSDT unit [decimals 6 and 6, rate 1]
-HELD one fund call is capped at 100,000 cUSDT, far below the token's 64-bit ceiling [cap 100000000000, ceiling 18446744073709551615, cUSDT wrapped so far 116156711412049]
+HELD one fund call is capped at 100,000 cUSDT, far below the token's 64-bit ceiling [cap 100000000000, ceiling 18446744073709551615, cUSDT wrapped so far 116160711412049]
 HELD depositsTotal equals the sum of the 11 Funded events, so nothing but fund has ever raised it [1100000000000]
 HELD in each of those 11 transactions cUSDT pulled exactly the counted amount of mock USDT from the game and minted exactly that to the game, once
   funders so far: 0xfc1087321b965ebd629771dab8e69dd59787d96b (the Outfitter is 0xfc1087321b965ebd629771dab8e69dd59787d96b)

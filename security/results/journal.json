@@ -124,6 +124,21 @@
           "gasLimit": "3816028",
           "calldataBytes": 36,
           "deferred": false
+        },
+        "reveal": {
+          "tx": "0x853b67fc26bb9602a04b2670cea67432889dfffef1d36fef6a20d8a2ae23cf72",
+          "block": "12194984",
+          "gasUsed": "178828",
+          "gasLimit": "400000",
+          "calldataBytes": 36
+        },
+        "confirm": {
+          "tx": "0xc1d71ff521a49c84c239841e17a1b302bd96357bf853c7f849bb588a50a8ba74",
+          "block": "12194987",
+          "gasUsed": "384162",
+          "gasLimit": "471115",
+          "calldataBytes": 644,
+          "treasure": 35
         }
       },
       "U6": {
@@ -398,6 +413,49 @@
           "block": "12145898",
           "gasUsed": "1053190",
           "gasLimit": "3816028",
+          "calldataBytes": 36,
+          "deferred": false
+        }
+      },
+      "S2": {
+        "kind": "S2",
+        "huntId": "25",
+        "fee": "5 cUSDT",
+        "start": {
+          "tx": "0xf7086b7275c449ff6554cf2776f0a68859bd1bb5f1a61805ff305b7ad25c9f85",
+          "block": "12194866",
+          "gasUsed": "3479495",
+          "gasLimit": "4256659",
+          "calldataBytes": 452,
+          "emptyProof": false
+        },
+        "balanceHandles": {
+          "before": "0xf1f8ae4297873b58993fdc7be24c8cd015b16ca8d7ff0000000000aa36a70500",
+          "afterStart": "0x0b289c50394038cd54f4be9b00ca5cc36887869441ff0000000000aa36a70500",
+          "afterFinish": "0xea8f06100cb35c68be0e830adc768afdd3fe604e32ff0000000000aa36a70500"
+        },
+        "digs": [
+          {
+            "tx": "0xf5cc26861f5d7426480e56a4cc8cd1d1faddce996febba4c640887aaf2cc7180",
+            "block": "12194868",
+            "gasUsed": "1682633",
+            "gasLimit": "2036584",
+            "calldataBytes": 388,
+            "index": 0,
+            "square": 44,
+            "squareHandle": "0xf96e73ebdb7bfa0e4fa551df6dc7078a9d637fc439000000000000aa36a70200",
+            "clueHandle": "0xc1f36c5926c8df46aa079d7abb212812e65b3438d2ff0000000000aa36a70200",
+            "clue": 0,
+            "replayedInput": false
+          }
+        ],
+        "starved": [],
+        "earlyReveal": [],
+        "finish": {
+          "tx": "0xd70c6089bd81f79d2756e80534888dd9a6e88ff11ddc1b343601778724fbf738",
+          "block": "12195001",
+          "gasUsed": "1056418",
+          "gasLimit": "3827454",
           "calldataBytes": 36,
           "deferred": false
         }

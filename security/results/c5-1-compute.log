@@ -1,5 +1,5 @@
 C5.1 start, dig and finish each use under half of Zama's compute limits
-Run at 2026-11-16T07:25:38.725Z on Sepolia (11155111). Script: security/attacks/c5-1-compute.ts
+Run at 2026-11-23T09:58:41.538Z on Sepolia (11155111). Script: security/attacks/c5-1-compute.ts
 
   Zama's live limits, read from the meter the game is wired to (0xa10998783c8CF88D886Bc30307e631D6686F0A22): 20000000 per transaction, 5000000 of depth
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
@@ -7,9 +7,9 @@ Local fork of Sepolia (nothing is sent to the chain): cd security && forge test 
 No files changed, compilation skipped
 
 Ran 1 test for contracts/C5_Liveness.t.sol:C5_Liveness
-[PASS] test_C5_1_everyActionUsesUnderHalfOfBothComputeLimits() (gas: 223723835)
+[PASS] test_C5_1_everyActionUsesUnderHalfOfBothComputeLimits() (gas: 224572570)
 Logs:
-  fork block: 12145833
+  fork block: 12194961
   live limit, total per transaction: 20000000
   live limit, depth per transaction: 5000000
   start (cUSDT's own work included), total: 1495160
@@ -19,9 +19,9 @@ Logs:
   finish (cUSDT's payment included), total: 586032
   finish, depth: 369000
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 21.42s (18.10s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 29.69s (25.88s CPU time)
 
-Ran 1 test suite in 21.43s (21.42s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 29.69s (29.69s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 
 HELD start, dig and finish each use under half of the live total and depth limits (the exact figures are in the forge output above) (fork test test_C5_1_everyActionUsesUnderHalfOfBothComputeLimits)
   not measured: publish, requestReveal and confirmReveal. They run no encrypted operation, only access-list and signature calls, which the meter does not count.

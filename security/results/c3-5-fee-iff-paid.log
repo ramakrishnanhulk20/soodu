@@ -1,5 +1,5 @@
 C3.5 the fee is kept if and only if the hunt is paid
-Run at 2026-11-16T06:32:25.820Z on Sepolia (11155111). Script: security/attacks/c3-5-fee-iff-paid.ts
+Run at 2026-11-23T09:38:02.164Z on Sepolia (11155111). Script: security/attacks/c3-5-fee-iff-paid.ts
 
 REFUSED keeping the fee of a start that sent nothing (zero handle, empty proof, no relayer request): the token refunded all of it, so an unpaid hunt costs the player nothing and earns the bank nothing [hunt 4, sent nothing (zero handle, empty proof, no relayer request): balance 100 before, 100 after the start; start https://sepolia.etherscan.io/tx/0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2]
 HELD hunt 4 (unpaid, 0 digs) finished and paid exactly zero [balance 100 after the finish; finish https://sepolia.etherscan.io/tx/0x722e7a1a0df5499aae054fee1ebf291eacbad26879b5b074d865fd8f09cfdc2e]
@@ -18,15 +18,5 @@ HELD hunt 7 (6 cUSDT): the start made exactly two token moves, wallet to game th
 HELD hunt 8 (5 cUSDT): the start made exactly two token moves, wallet to game then game to wallet, and the game itself sent nothing [2 ConfidentialTransfer events]
   what this does not cover: a start by an account whose balance is smaller than the amount it sends (the token then moves zero); the unit suite covers it on the mock token.
 
-Transactions sent by the security wallet in this run:
-  start U0: 0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2 block 12145570 success gas 3296031 of 4033012
-  finish U0: 0x722e7a1a0df5499aae054fee1ebf291eacbad26879b5b074d865fd8f09cfdc2e block 12145574 success gas 1053190 of 3816028
-  start U4: 0x4159bdde4de1a90ed51881d78d2bcad577c6882967f6a97cf47af6e5616805f6 block 12145577 success gas 3473009 of 4248757
-  finish U4: 0x9f2abcaab505e552f6589efda7293920f008d302b4c2020734f14e076ee1ea1f block 12145579 success gas 1053190 of 3816028
-  start UW: 0x758eb788e4fe1baf2add5881bc5635fea9c82d9d8f46b27010cbe8a84017ee56 block 12145582 success gas 3473009 of 4248757
-  finish UW: 0x09738751fe7d8496e7564c43942de3cc29f589e5a7788cc5063f3a7887a527b8 block 12145585 success gas 1053190 of 3816028
-  start U6: 0x9e9a44caccc042bbefbe3eebf8a716326ba65c26092428434ba65ff1a600a4f3 block 12145587 success gas 3472997 of 4248738
-  dig 1 of U6: 0xb4fec63d45240a1e698040aedd502b70b298205ba19056389428e736bc71809a block 12145590 success gas 1674230 of 2026422
-  finish U6: 0xb76f0199b9a7f37a59b4aee42cb221676c51345f9009926dc58923f3749c65c6 block 12145592 success gas 1053190 of 3816028
-  start P5: 0x4893b7166ba316acdfc805f1f461ef6807ee957e491c01669919f8131272ac7e block 12145594 success gas 3473009 of 4248757
+No transaction was sent in this run.
 RESULT C3.5: REFUSED as expected (4 attacks refused, 11 checks held)

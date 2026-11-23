@@ -1,7 +1,7 @@
 C1.6 the treasure is one unbounded random byte, drawn before the first dig
-Run at 2026-11-16T07:11:13.060Z on Sepolia (11155111). Script: security/attacks/c1-6-treasure-draw.ts
+Run at 2026-11-23T09:58:20.726Z on Sepolia (11155111). Script: security/attacks/c1-6-treasure-draw.ts
 
-  14 hunts started on this game so far, 54 digs, 6 reveals requested
+  25 hunts started on this game so far, 94 digs, 17 reveals requested
 HELD hunt 1: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 1, start tx 0x77e99d9954c7c20dae4a71a222b5f8fd810dbbf37c9c5483f5995f5d7dc52608]
 HELD hunt 1: the draw (block 12145117) is in an earlier transaction than the first dig (block 12145118)
 HELD hunt 2: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 2, start tx 0x7f959817aeb2b6409b5145cef1dd0631c07c800de072a49073525289588717b8]
@@ -27,10 +27,32 @@ HELD hunt 13: the start made exactly one random draw, unbounded, of type 8-bit (
 HELD hunt 13: the draw (block 12145746) is in an earlier transaction than the first dig (block 12145748)
 HELD hunt 14: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 14, start tx 0xead78e48e5534ebcca7a5538fa2abfe9d9e16560e2b64f82bc9c99edd85b6e76]
 HELD hunt 14: the draw (block 12145756) is in an earlier transaction than the first dig (block 12145758)
-HELD all 14 draws used different public seeds
-  11 hunts with digs had their treasure fixed before the first dig
-  treasures revealed so far: 0x7a, 0xe5, 0x43, 0x2d, 0x6d
-NOT TESTED that the 256 squares really are equally likely: 5 revealed treasures cannot show a distribution over 256 squares (a fair test needs thousands). The draw's fairness and unpredictability are Zama's generator, the threat model's assumption 1
+HELD hunt 15: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 15, start tx 0x6214ff74c96c9735c332386f53b5af97e39ec6272e02558cade07428da3a3aab]
+HELD hunt 15: the draw (block 12145770) is in an earlier transaction than the first dig (block 12145772)
+HELD hunt 16: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 16, start tx 0x347781482ed2ffd701783a4f81201cec1869436f9ee7a0bacf5305aa12eef557]
+HELD hunt 16: the draw (block 12145845) is in an earlier transaction than the first dig (block 12145847)
+HELD hunt 17: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 17, start tx 0x43ffa97fcd3c16be4f4138c82d86e8b2d94782c20ff1f6596f4b7673a20f7af5]
+HELD hunt 17: the draw (block 12153509) is in an earlier transaction than the first dig (block 12153512)
+HELD hunt 18: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 18, start tx 0xa1e79d96ce5a3dd27c1f6a5aa4ad7d748f641247a1b88de6bc3bbb252b9746ff]
+HELD hunt 18: the draw (block 12153524) is in an earlier transaction than the first dig (block 12153527)
+HELD hunt 19: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 19, start tx 0x3dbf74b86e9d2c4e1e473578034e67b469ad9682c8167d9c9d8c8ade2db8af35]
+HELD hunt 19: the draw (block 12153991) is in an earlier transaction than the first dig (block 12153994)
+HELD hunt 20: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 20, start tx 0x3c379982415c54a704bc47c16228b20571a1ebb09664e40d68a589c2e224c06c]
+HELD hunt 20: the draw (block 12154216) is in an earlier transaction than the first dig (block 12154220)
+HELD hunt 21: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 21, start tx 0xd76debf34714d5b5d01f2d8e3252939db906b7aa18788b8e0b2ed0b461d77bbe]
+HELD hunt 21: the draw (block 12154339) is in an earlier transaction than the first dig (block 12154342)
+HELD hunt 22: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 22, start tx 0x7b1b31ad0d38f0dc9639176124683bdd040a29967689f2306743e7a0fb247e4d]
+HELD hunt 22: the draw (block 12154382) is in an earlier transaction than the first dig (block 12154385)
+HELD hunt 23: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 23, start tx 0xcd7c69d66ac2e7ee9bc11d56b6b99a7edd3f5b87c0e8475ce3d14fe403f1205e]
+HELD hunt 23: the draw (block 12160391) is in an earlier transaction than the first dig (block 12160394)
+HELD hunt 24: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 24, start tx 0x393219d5e2d7426a7f1ad2e9ef524a85e79464eeead47048957544c2ea07fdbd]
+HELD hunt 24: the draw (block 12194840) is in an earlier transaction than the first dig (block 12194844)
+HELD hunt 25: the start made exactly one random draw, unbounded, of type 8-bit (256 equally likely values, no reduction step) [hunt 25, start tx 0xf7086b7275c449ff6554cf2776f0a68859bd1bb5f1a61805ff305b7ad25c9f85]
+HELD hunt 25: the draw (block 12194866) is in an earlier transaction than the first dig (block 12194868)
+HELD all 25 draws used different public seeds
+  22 hunts with digs had their treasure fixed before the first dig
+  treasures revealed so far: 0x7a, 0xe5, 0xb9, 0x74, 0xba, 0x11, 0x43, 0x2d, 0x6d, 0x23, 0x77, 0xed, 0x68, 0xf0, 0x04, 0xf8, 0x7e
+NOT TESTED that the 256 squares really are equally likely: 17 revealed treasures cannot show a distribution over 256 squares (a fair test needs thousands). The draw's fairness and unpredictability are Zama's generator, the threat model's assumption 1
 
 No transaction was sent in this run.
-RESULT C1.6: HELD as expected (0 attacks refused, 26 checks held); NOT TESTED: 1 (that the 256 squares really are equally likely)
+RESULT C1.6: HELD as expected (0 attacks refused, 48 checks held); NOT TESTED: 1 (that the 256 squares really are equally likely)

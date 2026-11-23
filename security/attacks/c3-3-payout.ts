@@ -78,7 +78,8 @@ async function main(): Promise<void> {
     attack.expectRevert(`a claimPayout by ${who} when nothing was deferred`, await chain.call(from, { address: scope.game, abi: gameAbi, functionName: "claimPayout", args: [huntId] }), ["NoPayoutPending"]);
   }
   const state = await huntOf(chain, huntId);
-  attack.check(state.stage === "Finished" && !state.payoutPending, "the hunt is finished with no payout pending");
+  // On a later run the same hunt has usually been revealed since, so any stage past Live counts as closed.
+  attack.check(state.stage !== "None" && state.stage !== "Live" && !state.payoutPending, `the hunt is closed (stage ${state.stage}) with no payout pending`);
 
   console.log("");
   await runFork(attack, c, "C3_3_Payout", {

@@ -16,7 +16,12 @@ The full output of the last run of each script is in `results/<script>.log`, and
 every verdict. Where a script was run more than once, an earlier run is kept beside it as
 `results/<script>.run1.log`. Each of those earlier runs ended `ATTACK SUCCEEDED` because of a wrong
 expectation in the script or its fork test, not because an attack worked: the call it flagged had reverted,
-or the test had tripped over itself. The script was corrected and run again.
+or the test had tripped over itself. The script was corrected and run again. The two from 23 November 2026 are
+of that kind: the shape check had compared gas across an upgrade of Zama's own compute meter (18 November, block
+12,160,240), which changed the cost of every encrypted operation for everyone, hit and miss alike, and had compared a finish
+sent by a hunt's player with one sent by someone else after the dig window, which runs one more check; and the payout
+check had expected a hunt reused from an earlier run to still be at its Finished stage, when it had since been
+revealed.
 
 ## What it attacks, and what it never touches
 
@@ -35,7 +40,7 @@ or the test had tripped over itself. The script was corrected and run again.
 
 You need Node 26, Foundry (`forge`), and a Sepolia wallet with a little test ETH (0.001 is plenty).
 
-1. Put these in the `.env` at the repository root (see `.env.example` here):
+1. Put these in the `.env` at the repository root (copy `.env.example` there to `.env`):
    `SECURITY_TESTNET_KEY`, `SECURITY_TESTNET_ADDRESS`, and optionally `SEPOLIA_RPC_URL`.
 2. `cd security && npm install`
 3. `npm run attack:all` runs every script in order. It waits out one reveal delay (96 blocks, about 20

@@ -1,5 +1,5 @@
 C3.4 the prize is set once, by the first hit, and only on a paid hunt
-Run at 2026-11-16T07:46:46.595Z on Sepolia (11155111). Script: security/attacks/c3-4-winnings-once.ts
+Run at 2026-11-23T10:05:44.896Z on Sepolia (11155111). Script: security/attacks/c3-4-winnings-once.ts
 
   prize table by dig of the first hit: 100, 25, 10, 6, 3, 1 cUSDT
 HELD hunt 2 (paid, treasure 0x7a (column 10, row 7), 6 digs, first hit on dig 2, hit again on digs 3, 4, 5, 6): public winnings 25 cUSDT, expected 25
@@ -22,11 +22,17 @@ HELD hunt 7 (unpaid, treasure 0xba (column 10, row 11), 1 digs, no dig hit): pub
 HELD hunt 7: the winnings are a prize-table value or zero
 HELD hunt 8 (paid, treasure 0x11 (column 1, row 1), 6 digs, first hit on dig 6): public winnings 1 cUSDT, expected 1
 HELD hunt 8: the winnings are a prize-table value or zero
-  8 published hunts read; 4 of them hit more than once
+HELD hunt 23 (paid, treasure 0xf8 (column 8, row 15), 6 digs, first hit on dig 5, hit again on dig 6): public winnings 3 cUSDT, expected 3
+HELD hunt 23: the winnings are a prize-table value or zero
+REFUSED hunt 23: a later hit replacing or adding to the first prize: it hit 2 times and was paid the prize for dig 5 only, 3 cUSDT (the later digs' prizes would have been 1)
+HELD hunt 24 (paid, treasure 0x7e (column 14, row 7), 6 digs, first hit on dig 4, hit again on digs 5, 6): public winnings 6 cUSDT, expected 6
+HELD hunt 24: the winnings are a prize-table value or zero
+REFUSED hunt 24: a later hit replacing or adding to the first prize: it hit 3 times and was paid the prize for dig 4 only, 6 cUSDT (the later digs' prizes would have been 3, 1)
+  10 published hunts read; 6 of them hit more than once
 HELD hunt 7 (U6): in each of its 1 dig(s) the winnings could change only if (hit AND the stored paid flag) AND NOT found, read from the executor's own log of the transaction [its paid flag, opened publicly, is false]
 REFUSED hunt 7: an unpaid hunt earning a prize, whatever square it digs: its proven paid flag is false and every dig's switch has that flag ANDed in, so a hit could not have set the winnings; they are 0
 HELD hunt 8 (P5): in each of its 6 dig(s) the winnings could change only if (hit AND the stored paid flag) AND NOT found, read from the executor's own log of the transaction [its paid flag, opened publicly, is true]
   what this does not cover: an unpaid dig that really lands on the treasure. That needs a known treasure, which only the mock chain's unit suite can arrange.
 
 No transaction was sent in this run.
-RESULT C3.4: REFUSED as expected (5 attacks refused, 18 checks held)
+RESULT C3.4: REFUSED as expected (7 attacks refused, 22 checks held)

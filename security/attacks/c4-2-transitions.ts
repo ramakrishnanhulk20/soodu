@@ -7,7 +7,7 @@
 // How it could fail: a call that works in a stage where the table says it must not. Live eth_calls at
 // hunts of the security wallet in each stage (live, finished, reveal requested) and at a revealed hunt of
 // another team wallet. The exact boundary blocks are tested on a local fork (C4_Transitions.t.sol).
-import { type Address, type Hex, decodeFunctionData, parseAbiItem, toHex } from "viem";
+import { type Address, type Hex, decodeFunctionData, toHex } from "viem";
 import { ensureHunt, ensureRevealRequested, liveHuntWithDigs, openCampaign } from "./lib/campaign.js";
 import { runFork } from "./lib/fork.js";
 import { huntOf } from "./lib/hunt.js";
@@ -95,13 +95,12 @@ async function main(): Promise<void> {
   }
 
   // Revealed: a hunt another team wallet played, with the genuine proof its confirmation used.
-  const revealedEvent = parseAbiItem("event TreasureRevealed(uint256 indexed huntId, uint8 square)");
-  const reveals = await chain.publicClient.getLogs({ address: scope.game, event: revealedEvent, fromBlock: scope.gameBlock, toBlock: head });
+  const reveals = await chain.gameLogs<{ transactionHash: Hex; args: { huntId: bigint } }>("event TreasureRevealed(uint256 indexed huntId, uint8 square)", head);
   const first = reveals[0];
   if (first === undefined) {
     attack.untested("the revealed stage", "no hunt has been revealed on this game yet");
   } else {
-    const revealedId = first.args.huntId as bigint;
+    const revealedId = first.args.huntId;
     const revealedState = await huntOf(chain, revealedId);
     const tx = await chain.publicClient.getTransaction({ hash: first.transactionHash });
     const decoded = decodeFunctionData({ abi: gameAbi, data: tx.input });

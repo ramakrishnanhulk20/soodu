@@ -1,5 +1,5 @@
 C2.2 no distance that is used can wrap
-Run at 2026-11-16T07:44:24.249Z on Sepolia (11155111). Script: security/attacks/c2-2-no-wrap.ts
+Run at 2026-11-23T10:05:02.820Z on Sepolia (11155111). Script: security/attacks/c2-2-no-wrap.ts
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
 Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C2_Clue -vv --match-test test_C2_everyPair
@@ -8,7 +8,7 @@ No files changed, compilation skipped
 Ran 1 test for contracts/C2_C6_Rules.t.sol:C2_Clue
 [PASS] test_C2_everyPairOfTreasureAndDigFollowsTheWrittenRule() (gas: 222349973)
 Logs:
-  fork block: 12145927
+  fork block: 12194993
   pairs checked: 65536
   pairs where one axis runs the other way (a plain subtraction would wrap): 47040
   pairs with clue 0: 31620
@@ -18,9 +18,9 @@ Logs:
   pairs with clue 4: 960
   pairs with clue 5: 256
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.48s (314.62ms CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.10s (629.00ms CPU time)
 
-Ran 1 test suite in 3.48s (3.48s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 4.11s (4.10s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 
 HELD the deployed plain rule is right for every pair, including every pair where one axis runs the other way and a plain subtraction would wrap (the count is in the forge output above) (fork test test_C2_everyPairOfTreasureAndDigFollowsTheWrittenRule)
 HELD hunt 2, treasure 0x7a (column 10, row 7): all 6 published clues equal the contract's clueOf and the written rule [dig 1 0x55 (column 5, row 5) clue 1; dig 2 0x7a (column 10, row 7) clue 5; dig 3 0x7a (column 10, row 7) clue 5; dig 4 0x7a (column 10, row 7) clue 5; dig 5 0x7a (column 10, row 7) clue 5; dig 6 0x7a (column 10, row 7) clue 5]
@@ -29,11 +29,13 @@ HELD hunt 9, treasure 0x43 (column 3, row 4): all 6 published clues equal the co
 HELD hunt 10, treasure 0x2d (column 13, row 2): all 6 published clues equal the contract's clueOf and the written rule [dig 1 0x55 (column 5, row 5) clue 0; dig 2 0xad (column 13, row 10) clue 1; dig 3 0xd8 (column 8, row 13) clue 0; dig 4 0x3f (column 15, row 3) clue 3; dig 5 0x1e (column 14, row 1) clue 3; dig 6 0x2d (column 13, row 2) clue 5]
 HELD hunt 11, treasure 0x6d (column 13, row 6): all 6 published clues equal the contract's clueOf and the written rule [dig 1 0x55 (column 5, row 5) clue 1; dig 2 0x7a (column 10, row 7) clue 2; dig 3 0x5e (column 14, row 5) clue 3; dig 4 0x4c (column 12, row 4) clue 3; dig 5 0x6d (column 13, row 6) clue 5; dig 6 0x6d (column 13, row 6) clue 5]
 HELD hunt 8 (the wallet's own), treasure 0x11 (column 1, row 1): all 6 published clues equal the contract's clueOf and the written rule [dig 1 0x55 (column 5, row 5) clue 1; dig 2 0x7a (column 10, row 7) clue 0; dig 3 0xb2 (column 2, row 11) clue 0; dig 4 0x02 (column 2, row 0) clue 3; dig 5 0x00 (column 0, row 0) clue 3; dig 6 0x11 (column 1, row 1) clue 5]
+HELD hunt 23, treasure 0xf8 (column 8, row 15): all 6 published clues equal the contract's clueOf and the written rule [dig 1 0xa5 (column 5, row 10) clue 1; dig 2 0x57 (column 7, row 5) clue 0; dig 3 0xeb (column 11, row 14) clue 2; dig 4 0xbc (column 12, row 11) clue 1; dig 5 0xf8 (column 8, row 15) clue 5; dig 6 0xf8 (column 8, row 15) clue 5]
+HELD hunt 24, treasure 0x7e (column 14, row 7): all 6 published clues equal the contract's clueOf and the written rule [dig 1 0x55 (column 5, row 5) clue 0; dig 2 0xad (column 13, row 10) clue 2; dig 3 0xfd (column 13, row 15) clue 1; dig 4 0x7e (column 14, row 7) clue 5; dig 5 0x7e (column 14, row 7) clue 5; dig 6 0x7e (column 14, row 7) clue 5]
 HELD the clues the wallet opened privately during its hunt are the ones made public afterwards, on the squares it chose
-  encrypted clues compared with the rule: 36, across 6 paid published hunts. That is a sample of the 65,536 pairs, not all of them.
-  which way the dig lay from the treasure. Columns: 8 below, 18 same, 10 above. Rows: 12 below, 15 same, 9 above.
+  encrypted clues compared with the rule: 48, across 8 paid published hunts. That is a sample of the 65,536 pairs, not all of them.
+  which way the dig lay from the treasure. Columns: 13 below, 23 same, 12 above. Rows: 17 below, 20 same, 11 above.
 HELD the live encrypted samples include digs on both sides of the treasure on both axes, and each got the right clue, so neither subtraction order produced a wrapped distance
   the encrypted rule computes both differences on each axis and keeps the one that does not wrap (lib/Clue.sol:55-57); the mock-chain sweep in packages/contracts covers more encrypted pairs than a live run can.
 
 No transaction was sent in this run.
-RESULT C2.2: HELD as expected (0 attacks refused, 9 checks held)
+RESULT C2.2: HELD as expected (0 attacks refused, 11 checks held)

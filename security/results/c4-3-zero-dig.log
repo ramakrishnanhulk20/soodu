@@ -1,5 +1,5 @@
 C4.3 a hunt with no digs still finishes, reveals and publishes
-Run at 2026-11-16T07:31:21.107Z on Sepolia (11155111). Script: security/attacks/c4-3-zero-dig.ts
+Run at 2026-11-23T10:04:05.748Z on Sepolia (11155111). Script: security/attacks/c4-3-zero-dig.ts
 
 HELD the hunt's stored handles were read from its record
 HELD the treasure of a hunt with no digs is set and the game is allowed on it [0x1162a426cbc75b4ef77b7444b1fb334d1b2b7d7190ff0000000000aa36a70200]
@@ -17,8 +17,5 @@ HELD its published paid flag opens to false and its winnings to 0, with key-hold
   hunt 5, started in block 12145577 (this one in block 12145570), holds different handles for its untouched found flag and winnings
   hunt 6, started in block 12145582 (this one in block 12145570), holds different handles for its untouched found flag and winnings
 
-Transactions sent by the security wallet in this run:
-  requestReveal U0: 0xc1bf4dd912294242625cd8a5144db16093b91e74fa3549572978539439eed538 block 12145863 success gas 178828 of 400000
-  confirmReveal U0: 0xa46ae5c50e489f9cdeaff0a92094629274c116d9a0ae6ea76da8a8656edce0c0 block 12145865 success gas 384174 of 471129
-  publish U0: 0x3fa2effc8a8c9740f1b7373f93c2b0b01739e7aaaf1820a0fcbec4042d47c081 block 12145867 success gas 296747 of 360322
+No transaction was sent in this run.
 RESULT C4.3: HELD as expected (0 attacks refused, 12 checks held)

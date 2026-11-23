@@ -1,5 +1,5 @@
 C3.7 the owner can pause new starts and return stray tokens, nothing else
-Run at 2026-11-16T07:44:42.929Z on Sepolia (11155111). Script: security/attacks/c3-7-owner.ts
+Run at 2026-11-23T09:50:18.098Z on Sepolia (11155111). Script: security/attacks/c3-7-owner.ts
 
 HELD the owner is the deployer address in the deployment record [0x1f6A4c6Cc6b50d58383d86aFbBa5DDE7D7d894e2]
 REFUSED the owner rescuing cUSDT (the bank) to itself: reverted CusdtNotRescuable
@@ -9,7 +9,7 @@ HELD the owner pointing the rescue at Zama's access list instead of a token gets
 HELD the owner pointing the rescue at the Outfitter gets a revert [no reason]
 REFUSED the owner rescuing to the zero address: reverted ZeroRecipient
 REFUSED the owner renouncing ownership: reverted RenounceDisabled
-  live hunt used: 15, of another player (0x21150Fb2cA7ad9BEE143d905325689709EeeeDD5)
+  live hunt used: 25, of the security wallet
 REFUSED the owner finishing a player's live hunt: reverted NotYetFinishable
 REFUSED the owner digging a player's live hunt: reverted NotPlayer
 REFUSED the owner publishing a player's hunt: reverted NotPlayer
@@ -29,13 +29,13 @@ Local fork of Sepolia (nothing is sent to the chain): cd security && forge test 
 No files changed, compilation skipped
 
 Ran 1 test for contracts/C3_Money.t.sol:C3_7_Owner
-[PASS] test_C3_7_pauseStopsOnlyNewStartsAndTheOwnerCannotTouchAHunt() (gas: 14736692)
+[PASS] test_C3_7_pauseStopsOnlyNewStartsAndTheOwnerCannotTouchAHunt() (gas: 14781128)
 Logs:
-  fork block: 12145929
+  fork block: 12194921
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 46.42s (43.15s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 64.69s (59.74s CPU time)
 
-Ran 1 test suite in 46.42s (46.42s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 64.71s (64.69s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 
 REFUSED the owner pausing and then trying to finish, dig, publish and claim on a player's hunt and to rescue cUSDT; while paused a dig, a top-up, a finish with its payout, a reveal request and a publish all still work, and only a new start is refused: refused on the fork of the live game [fork test test_C3_7_pauseStopsOnlyNewStartsAndTheOwnerCannotTouchAHunt]
 

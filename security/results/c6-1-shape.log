@@ -1,8 +1,9 @@
 C6.1 a transaction's public shape does not depend on any secret
-Run at 2026-11-16T07:36:46.100Z on Sepolia (11155111). Script: security/attacks/c6-1-shape.ts
+Run at 2026-11-23T10:18:32.918Z on Sepolia (11155111). Script: security/attacks/c6-1-shape.ts
 
+  upgrades of Zama's contracts since the game was deployed: hcuLimit at block 12160240. Gas is compared between upgrades, never across one
 
-start: 15 transactions sent straight to cUSDT (1 more went through a bundler and are left out: a bundle's gas covers more than the call)
+start: 17 transactions sent straight to cUSDT (8 more went through a bundler and are left out: a bundle's gas covers more than the call)
   hunt 2 played by 0x187Fd7, published: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0x7f959817aeb2b6409b5145cef1dd0631c07c800de072a49073525289588717b8
   hunt 3 played by 0x187Fd7, published: gas used 3473005, calldata 177 zero + 275 other bytes, execution 3446897, not first in block  0x999531d6521d6df1f4dee9e5c91a1aa6cde81cfa7580311786e60e07f61d967f
   hunt 4 U0, sent nothing (zero handle, empty proof, no relayer request): gas used 3296031, calldata 170 zero + 26 other bytes, execution 3273935, first in block  0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2
@@ -18,14 +19,18 @@ start: 15 transactions sent straight to cUSDT (1 more went through a bundler and
   hunt 14 another wallet's hunt: gas used 3473009, calldata 177 zero + 275 other bytes, execution 3446901, first in block  0xead78e48e5534ebcca7a5538fa2abfe9d9e16560e2b64f82bc9c99edd85b6e76
   hunt 15 another wallet's hunt: gas used 3472985, calldata 179 zero + 273 other bytes, execution 3446901, first in block  0x6214ff74c96c9735c332386f53b5af97e39ec6272e02558cade07428da3a3aab
   hunt 16 S1, sent 5 cUSDT: gas used 3472997, calldata 178 zero + 274 other bytes, execution 3446901, first in block  0x347781482ed2ffd701783a4f81201cec1869436f9ee7a0bacf5305aa12eef557
-HELD start (452 bytes of calldata): all 14 emitted the same sequence of events, same emitters, same topics, same data sizes (41 logs)
-HELD start (452 bytes of calldata), first metered encrypted-compute transaction in its block: all 12 used exactly the same execution gas, 3446901 [played by 0x187Fd7, published; U4, sent 4 cUSDT; UW, sent the whole balance, 100 cUSDT; U6, sent 6 cUSDT; P5, sent 5 cUSDT; played by 0xca058F, published; played by 0x21150F, published; another wallet's hunt; S1, sent 5 cUSDT]
-HELD start (452 bytes of calldata), not the first metered encrypted-compute transaction in its block: all 2 used exactly the same execution gas, 3446897 [played by 0x187Fd7, published; played by 0xc8BB66, published]
-HELD start: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+  hunt 24 played by 0x187Fd7, published: gas used 3479519, calldata 178 zero + 274 other bytes, execution 3453423, first in block  0x393219d5e2d7426a7f1ad2e9ef524a85e79464eeead47048957544c2ea07fdbd
+  hunt 25 S2, sent 5 cUSDT: gas used 3479495, calldata 180 zero + 272 other bytes, execution 3453423, first in block  0xf7086b7275c449ff6554cf2776f0a68859bd1bb5f1a61805ff305b7ad25c9f85
+HELD start (452 bytes of calldata): all 16 emitted the same sequence of events, same emitters, same topics, same data sizes (41 logs)
+HELD start (452 bytes of calldata), first metered encrypted-compute transaction in its block, before Zama's upgrade at block 12160240: all 12 used exactly the same execution gas, 3446901 [played by 0x187Fd7, published; U4, sent 4 cUSDT; UW, sent the whole balance, 100 cUSDT; U6, sent 6 cUSDT; P5, sent 5 cUSDT; played by 0xca058F, published; played by 0x21150F, published; another wallet's hunt; S1, sent 5 cUSDT]
+HELD start (452 bytes of calldata), not the first metered encrypted-compute transaction in its block, before Zama's upgrade at block 12160240: all 2 used exactly the same execution gas, 3446897 [played by 0x187Fd7, published; played by 0xc8BB66, published]
+HELD start, before Zama's upgrade at block 12160240: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+HELD start (452 bytes of calldata), first metered encrypted-compute transaction in its block, after Zama's upgrade at block 12160240: all 2 used exactly the same execution gas, 3453423 [played by 0x187Fd7, published; S2, sent 5 cUSDT]
+  start (452 bytes of calldata): execution gas by stretch, 3446901, before Zama's upgrade at block 12160240; 3453423, after Zama's upgrade at block 12160240. The change follows Zama's upgrade, not the hunt
 HELD start (196 bytes of calldata): all 1 emitted the same sequence of events, same emitters, same topics, same data sizes (41 logs)
-HELD start (196 bytes of calldata), first metered encrypted-compute transaction in its block: all 1 used exactly the same execution gas, 3273935 [U0, sent nothing (zero handle, empty proof, no relayer request)]
+HELD start (196 bytes of calldata), first metered encrypted-compute transaction in its block, before Zama's upgrade at block 12160240: all 1 used exactly the same execution gas, 3273935 [U0, sent nothing (zero handle, empty proof, no relayer request)]
 
-dig: 54 transactions sent straight to the game (6 more went through a bundler and are left out: a bundle's gas covers more than the call)
+dig: 61 transactions sent straight to the game (33 more went through a bundler and are left out: a bundle's gas covers more than the call)
   hunt 2 dig 1, miss (clue 1): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xa7af7ba5f83febbbf7af06eb683a177d8a98b3605878889a6bdff88dc1922f33
   hunt 2 dig 2, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0x934fb0037892836e152725e62af99e4ccf19f557ca61eefbec68cb70a3d16f88
   hunt 2 dig 3, HIT (clue 5): gas used 1674230, calldata 134 zero + 254 other bytes, execution 1648630, first in block  0xe4836c99cf640f922f59b3b96674527075485db75fd08f7a38f2a22b8e15746e
@@ -80,12 +85,23 @@ dig: 54 transactions sent straight to the game (6 more went through a bundler an
   hunt 15 dig 1, clue not known: gas used 1674206, calldata 136 zero + 252 other bytes, execution 1648630, first in block  0x49423d2f5f340812c145d94b02d2d456789ece36d01954a99a37dd491eb67b59
   hunt 15 dig 2, clue not known: gas used 1674226, calldata 134 zero + 254 other bytes, execution 1648626, not first in block  0x24cb133c2b0fdeafe163a0141be78dfb5fd5ab6f0d77437fe597c01886596d77
   hunt 16 dig 1, miss (clue 1): gas used 1674218, calldata 135 zero + 253 other bytes, execution 1648630, first in block  0xc14f07707343e7de66c9e2dc423c59171d64226eddde9d4303318b23e7600258
-HELD dig (388 bytes of calldata): all 54 emitted the same sequence of events, same emitters, same topics, same data sizes (42 logs)
-HELD dig (388 bytes of calldata), first metered encrypted-compute transaction in its block: all 44 used exactly the same execution gas, 1648630 [miss (clue 1); HIT (clue 5); miss (clue 0); miss (clue 2); unpaid (clue 7); miss (clue 3); miss (clue 4); clue not known]
-HELD dig (388 bytes of calldata), not the first metered encrypted-compute transaction in its block: all 10 used exactly the same execution gas, 1648626 [HIT (clue 5); miss (clue 1); miss (clue 3); miss (clue 0); clue not known]
-HELD dig: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+  hunt 24 dig 1, miss (clue 0): gas used 1682657, calldata 134 zero + 254 other bytes, execution 1657057, first in block  0x1fd97ce790650cd4ebc93657a83e594a677e007fa846423c599282305aab8dcd
+  hunt 24 dig 2, miss (clue 2): gas used 1682633, calldata 136 zero + 252 other bytes, execution 1657057, first in block  0xcc4d34117d86596dc7637ab9c4801b27227cc87b3448fd72ac75696b3401536e
+  hunt 24 dig 3, miss (clue 1): gas used 1682645, calldata 135 zero + 253 other bytes, execution 1657057, first in block  0x06c512d10e8f0dc9cf79e50bb13ddd5ccc3dd66e67470ebd4d88c868cc87e28f
+  hunt 24 dig 4, HIT (clue 5): gas used 1682641, calldata 135 zero + 253 other bytes, execution 1657053, not first in block  0xf7abd473b1fed8a3005211592d48104ff7cee32973d50ac8417d924994a06a56
+  hunt 24 dig 5, HIT (clue 5): gas used 1682657, calldata 134 zero + 254 other bytes, execution 1657057, first in block  0x86971161a6421d2a118ee8076bb50b7312ded7fed4fee7d79b4cea213028a04b
+  hunt 24 dig 6, HIT (clue 5): gas used 1682657, calldata 134 zero + 254 other bytes, execution 1657057, first in block  0x7d137295274e1dd6f84ffb16361bb228101fa8b5bee96805eb121bc9f2512309
+  hunt 25 dig 1, miss (clue 0): gas used 1682633, calldata 136 zero + 252 other bytes, execution 1657057, first in block  0xf5cc26861f5d7426480e56a4cc8cd1d1faddce996febba4c640887aaf2cc7180
+HELD dig (388 bytes of calldata): all 61 emitted the same sequence of events, same emitters, same topics, same data sizes (42 logs)
+HELD dig (388 bytes of calldata), first metered encrypted-compute transaction in its block, before Zama's upgrade at block 12160240: all 44 used exactly the same execution gas, 1648630 [miss (clue 1); HIT (clue 5); miss (clue 0); miss (clue 2); unpaid (clue 7); miss (clue 3); miss (clue 4); clue not known]
+HELD dig (388 bytes of calldata), not the first metered encrypted-compute transaction in its block, before Zama's upgrade at block 12160240: all 10 used exactly the same execution gas, 1648626 [HIT (clue 5); miss (clue 1); miss (clue 3); miss (clue 0); clue not known]
+HELD dig, before Zama's upgrade at block 12160240: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+HELD dig (388 bytes of calldata), first metered encrypted-compute transaction in its block, after Zama's upgrade at block 12160240: all 6 used exactly the same execution gas, 1657057 [miss (clue 0); miss (clue 2); miss (clue 1); HIT (clue 5)]
+HELD dig (388 bytes of calldata), not the first metered encrypted-compute transaction in its block, after Zama's upgrade at block 12160240: all 1 used exactly the same execution gas, 1657053 [HIT (clue 5)]
+HELD dig, after Zama's upgrade at block 12160240: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+  dig (388 bytes of calldata): execution gas by stretch, 1648630, before Zama's upgrade at block 12160240; 1657057, after Zama's upgrade at block 12160240. The change follows Zama's upgrade, not the hunt
 
-finish: 13 transactions sent straight to the game (1 more went through a bundler and are left out: a bundle's gas covers more than the call)
+finish: 19 transactions sent straight to the game (5 more went through a bundler and are left out: a bundle's gas covers more than the call)
   hunt 2 played by 0x187Fd7, published: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x20fbfd30bcd03c70e9aaaea5d18cbebaeb559312c931051d33824385b4681006
   hunt 3 played by 0x187Fd7, published: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x63b0f631e5463c00fa384e5b567521ab5f73b872de7ab58634e4173b1bde864d
   hunt 4 U0, sent nothing (zero handle, empty proof, no relayer request): gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x722e7a1a0df5499aae054fee1ebf291eacbad26879b5b074d865fd8f09cfdc2e
@@ -99,13 +115,27 @@ finish: 13 transactions sent straight to the game (1 more went through a bundler
   hunt 8 P5, sent 5 cUSDT: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x12b468768a02cc957b8d31384bf854c214cc897b8b256eaa24661400badff066
   hunt 13 another wallet's hunt: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x1241ec8893051c4187dff4099863c1829cc0773e9bc6c15e6168e73cdf8ebbb7
   hunt 14 another wallet's hunt: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0xf4f86cce1f730b7204377478359ef509dc67b504b24cb4bd18aa95227764e0dc
-HELD finish (36 bytes of calldata): all 13 emitted the same sequence of events, same emitters, same topics, same data sizes (15 logs)
-HELD finish (36 bytes of calldata), first metered encrypted-compute transaction in its block: all 11 used exactly the same execution gas, 1031986 [played by 0x187Fd7, published; U0, sent nothing (zero handle, empty proof, no relayer request); U4, sent 4 cUSDT; UW, sent the whole balance, 100 cUSDT; U6, sent 6 cUSDT; played by 0xca058F, published; another wallet's hunt; P5, sent 5 cUSDT]
-HELD finish (36 bytes of calldata), not the first metered encrypted-compute transaction in its block: all 2 used exactly the same execution gas, 1031982 [played by 0xc8BB66, published; played by 0x21150F, published]
-HELD finish: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
-  digs compared: 15 hits, 22 misses, 1 on an unpaid hunt, 16 with a clue this script could not learn
-  first in block: 12 hits and 17 misses, so the 4 gas step does not follow hit or miss
-  not first in block: 3 hits and 5 misses, so the 4 gas step does not follow hit or miss
+  hunt 16 S1, sent 5 cUSDT: gas used 1053190, calldata 31 zero + 5 other bytes, execution 1031986, first in block  0x90b885d6e04d319a48d263e235c7594664a8958d816dfd361bef8c00caa528ee
+  hunt 17 another wallet's hunt: gas used 1056639, calldata 31 zero + 5 other bytes, execution 1035435, first in block  0xadcd494ec12b9f4a0cf119b5eeae84b8ea750a51292e3e46ec99fd36eb40c58d
+  hunt 18 another wallet's hunt: gas used 1056639, calldata 31 zero + 5 other bytes, execution 1035435, first in block  0xb52a328c81bcbd36cf27085e9b7e4211bf4ef0e6386c51787d7f7fc9d5e7dac1
+  hunt 19 another wallet's hunt: gas used 1056639, calldata 31 zero + 5 other bytes, execution 1035435, first in block  0xbbcecdb391c4aac2db08c689a272b500ed7b110b35bfa2aac883e295244102a0
+  hunt 24 played by 0x187Fd7, published: gas used 1056414, calldata 31 zero + 5 other bytes, execution 1035210, not first in block  0x4685eb08eb201d771a3aa063e8135373338ccba31d128babf8263f32503326bf
+  hunt 25 S2, sent 5 cUSDT: gas used 1056418, calldata 31 zero + 5 other bytes, execution 1035214, first in block  0xd70c6089bd81f79d2756e80534888dd9a6e88ff11ddc1b343601778724fbf738
+HELD finish (36 bytes of calldata), sent by the hunt's player: all 16 emitted the same sequence of events, same emitters, same topics, same data sizes (15 logs)
+HELD finish (36 bytes of calldata), sent by the hunt's player, first metered encrypted-compute transaction in its block, before Zama's upgrade at block 12160240: all 12 used exactly the same execution gas, 1031986 [played by 0x187Fd7, published; U0, sent nothing (zero handle, empty proof, no relayer request); U4, sent 4 cUSDT; UW, sent the whole balance, 100 cUSDT; U6, sent 6 cUSDT; played by 0xca058F, published; another wallet's hunt; P5, sent 5 cUSDT; S1, sent 5 cUSDT]
+HELD finish (36 bytes of calldata), sent by the hunt's player, not the first metered encrypted-compute transaction in its block, before Zama's upgrade at block 12160240: all 2 used exactly the same execution gas, 1031982 [played by 0xc8BB66, published; played by 0x21150F, published]
+HELD finish, sent by the hunt's player, before Zama's upgrade at block 12160240: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+HELD finish (36 bytes of calldata), sent by the hunt's player, first metered encrypted-compute transaction in its block, after Zama's upgrade at block 12160240: all 1 used exactly the same execution gas, 1035214 [S2, sent 5 cUSDT]
+HELD finish (36 bytes of calldata), sent by the hunt's player, not the first metered encrypted-compute transaction in its block, after Zama's upgrade at block 12160240: all 1 used exactly the same execution gas, 1035210 [played by 0x187Fd7, published]
+HELD finish, sent by the hunt's player, after Zama's upgrade at block 12160240: the one gas difference there is, 4 gas, is between the first encrypted-compute transaction of a block and any later one [it follows the block, not the hunt]
+  finish (36 bytes of calldata), sent by the hunt's player: execution gas by stretch, 1031986, before Zama's upgrade at block 12160240; 1035214, after Zama's upgrade at block 12160240. The change follows Zama's upgrade, not the hunt
+HELD finish (36 bytes of calldata), sent by someone else after the dig window: all 3 emitted the same sequence of events, same emitters, same topics, same data sizes (15 logs)
+HELD finish (36 bytes of calldata), sent by someone else after the dig window, first metered encrypted-compute transaction in its block, after Zama's upgrade at block 12160240: all 3 used exactly the same execution gas, 1035435 [another wallet's hunt]
+  digs compared: 18 hits, 26 misses, 1 on an unpaid hunt, 16 with a clue this script could not learn
+  first in block: 14 hits and 21 misses, so the 4 gas step does not follow hit or miss
+  not first in block: 4 hits and 5 misses, so the 4 gas step does not follow hit or miss
+  digs, before Zama's upgrade at block 12160240: 15 hits and 22 misses compared with each other
+  digs, after Zama's upgrade at block 12160240: 3 hits and 4 misses compared with each other
   the wallet's paid hunt 8: dig 1 square 0x55 clue 1, dig 2 square 0x7a clue 0, dig 3 square 0xb2 clue 0, dig 4 square 0x02 clue 3, dig 5 square 0x00 clue 3, dig 6 square 0x11 clue 5
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
@@ -113,18 +143,18 @@ Local fork of Sepolia (nothing is sent to the chain): cd security && forge test 
 No files changed, compilation skipped
 
 Ran 1 test for contracts/C2_C6_Rules.t.sol:C6_Shape
-[PASS] test_C6_1_aDigWritesTheSameSlotsWhateverTheSecrets() (gas: 12575179)
+[PASS] test_C6_1_aDigWritesTheSameSlotsWhateverTheSecrets() (gas: 12617125)
 Logs:
-  fork block: 12145894
+  fork block: 12195067
   game slots written by each dig, all inside the hunt's own record: 5
   access list slots written by each dig: 5
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 28.68s (25.46s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 32.50s (29.10s CPU time)
 
-Ran 1 test suite in 28.68s (28.68s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 32.52s (32.50s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 
 HELD two digs in two hunts with different treasures and squares write the same slots of their own hunt record and the same number of access-list slots (fork test test_C6_1_aDigWritesTheSameSlotsWhateverTheSecrets)
   why gas cannot follow a secret: on chain, Zama's executor only derives handles from handles. No clear value ever reaches the EVM, so no instruction can branch on one.
 
 No transaction was sent in this run.
-RESULT C6.1: HELD as expected (0 attacks refused, 15 checks held)
+RESULT C6.1: HELD as expected (0 attacks refused, 24 checks held)

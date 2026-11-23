@@ -1,29 +1,30 @@
 C4.4 only the square the key holders signed for this hunt can be recorded, once
-Run at 2026-11-16T07:45:38.702Z on Sepolia (11155111). Script: security/attacks/c4-4-confirm-reveal.ts
+Run at 2026-11-23T10:03:05.263Z on Sepolia (11155111). Script: security/attacks/c4-4-confirm-reveal.ts
 
-  target: the wallet's own hunt 5, stage RevealRequested
-HELD the relayer's answer for the treasure, 0x74 (column 4, row 7), carries key-holder signatures Zama's KMSVerifier accepts for exactly this handle and value [KMSVerifier returned true]
-REFUSED the genuine proof beside the wrong square 0x75: reverted KMSInvalidSigner(0xb59AAFe5e09777a1c85F37b5937Df782ACFc3e42)
-REFUSED the genuine proof beside the wrong square 0x73: reverted KMSInvalidSigner(0xfAe5D384C721fAe7e45205136Ce56f66c5A5d14d)
-REFUSED the genuine proof beside the wrong square 0x64: reverted KMSInvalidSigner(0x85D89e67cb22c885Db07A10C52097385e82C1768)
-REFUSED the genuine proof beside the wrong square 0x00: reverted KMSInvalidSigner(0x0e11e6Be5055caAA8EdbCe8d6587585C4C52d3d3)
-REFUSED the genuine proof beside the wrong square 0xff: reverted KMSInvalidSigner(0x74b53B67F869e11e710F95Fb8E0D17f8FC9d2c29)
-REFUSED the right square with one bit of a signature flipped: reverted ECDSAInvalidSignature
+  target: the wallet's own hunt 6, stage RevealRequested
+HELD the relayer's answer for the treasure, 0x23 (column 3, row 2), carries key-holder signatures Zama's KMSVerifier accepts for exactly this handle and value [KMSVerifier returned true]
+REFUSED the genuine proof beside the wrong square 0x24: reverted KMSInvalidSigner(0xAB20Db312ca47761C3Fc0DCEF2c7289D2465C04b)
+REFUSED the genuine proof beside the wrong square 0x22: reverted KMSInvalidSigner(0x136B652A7782F61E2Ca147F6b3BdD28EA9EFcaf1)
+REFUSED the genuine proof beside the wrong square 0x33: reverted KMSInvalidSigner(0x8938A1684c6fC9CDDFdD192570AFCe4e24929225)
+REFUSED the genuine proof beside the wrong square 0x00: reverted KMSInvalidSigner(0x45AF9Da047580a4B0e6eF9B22c1bb4d120668960)
+REFUSED the genuine proof beside the wrong square 0xff: reverted KMSInvalidSigner(0x932fe6739122e95e499B0498DD88eb0C065b115C)
+REFUSED the right square with one bit of a signature flipped: reverted KMSInvalidSigner(0xE47AA7a6F79e5EAFca4C4C386bc0E769b0B6E0BE)
 REFUSED the right square with the proof cut in half: reverted DeserializingDecryptionProofFail
 REFUSED the right square with no proof: reverted EmptyDecryptionProof
-REFUSED a genuine proof for hunt 2's treasure (square 0x7a), sent for hunt 5 with that square: reverted KMSInvalidSigner(0xb6fd04189E54522c29c0A00A64E77e78Cc2F2D73) [proof from tx 0x18a99a4b7702490bb853a735be3909e168d4dd9df40755d029468602d34f5a03]
-REFUSED the same borrowed proof, sent for hunt 5 with hunt 5's real square: reverted KMSInvalidSigner(0xDAa7740B8e24d6E9B01b0068585E1D671750dB56)
-REFUSED a genuine proof for hunt 3's treasure (square 0xe5), sent for hunt 5 with that square: reverted KMSInvalidSigner(0xB3Bb85E3a68588C4fB22e9DefEEDD73a57ef4F28) [proof from tx 0x9bd545d2a61229bc15ea73f8516752852feb83a628f18aaf12c2330d63f3b6f9]
-REFUSED the same borrowed proof, sent for hunt 5 with hunt 5's real square: reverted KMSInvalidSigner(0x12CEd7A1aAe49eEB4bd424A85C056b62ea9A2C5d)
-REFUSED a genuine proof for hunt 9's treasure (square 0x43), sent for hunt 5 with that square: reverted KMSInvalidSigner(0xf5b41a3C1038Fed2e58b1692412aA1b4EFF75Fc7) [proof from tx 0xe7291bca5b0a495516ac9c18790f380556dcb18c15327ba01c7a5b6c296fcea8]
-REFUSED the same borrowed proof, sent for hunt 5 with hunt 5's real square: reverted KMSInvalidSigner(0x56f511EB320B69d6aAbCb244b09875B3738E297a)
+REFUSED a genuine proof for hunt 2's treasure (square 0x7a), sent for hunt 6 with that square: reverted KMSInvalidSigner(0x4a288faA7B1b9634086b7c6eC209E67cCbc2aeCc) [proof from tx 0x18a99a4b7702490bb853a735be3909e168d4dd9df40755d029468602d34f5a03]
+REFUSED the same borrowed proof, sent for hunt 6 with hunt 6's real square: reverted KMSInvalidSigner(0x038211E681674e1C7294eD82d73415A9a7B40E08)
+REFUSED a genuine proof for hunt 3's treasure (square 0xe5), sent for hunt 6 with that square: reverted KMSInvalidSigner(0x13276247A33d49A352A8C1297A8DeF380d346ed6) [proof from tx 0x9bd545d2a61229bc15ea73f8516752852feb83a628f18aaf12c2330d63f3b6f9]
+REFUSED the same borrowed proof, sent for hunt 6 with hunt 6's real square: reverted KMSInvalidSigner(0xFEC05396c7d1C61b36036d6a891893A095e0CE3C)
+REFUSED a genuine proof for hunt 9's treasure (square 0x43), sent for hunt 6 with that square: reverted KMSInvalidSigner(0xa3ba0F851cf34250847Ad731dEAeD80A1a903992) [proof from tx 0xe7291bca5b0a495516ac9c18790f380556dcb18c15327ba01c7a5b6c296fcea8]
+REFUSED the same borrowed proof, sent for hunt 6 with hunt 6's real square: reverted KMSInvalidSigner(0x25fC3ADE2C6E896c63f75E4E40d60bBEb91EA1B0)
   the wallet has no second hunt waiting for its confirmation right now, so this hunt's own proof could not be pointed at a sibling; proofs borrowed from other hunts are tried above
 HELD control: the genuine square and proof would be accepted, from any caller (eth_call by a stranger)
-HELD the confirmation recorded exactly the checked value: emitted 0x74 (column 4, row 7), stored 0x74 (column 4, row 7) [confirmReveal https://sepolia.etherscan.io/tx/0x56bdd470cfc16f605c704d3c9c32f8f85178f4ede95e204eb15adff9d394276f]
+HELD the confirmation recorded exactly the checked value: emitted 0x23 (column 3, row 2), stored 0x23 (column 3, row 2) [confirmReveal https://sepolia.etherscan.io/tx/0xc1d71ff521a49c84c239841e17a1b302bd96357bf853c7f849bb588a50a8ba74]
 REFUSED the genuine confirmation sent a second time: reverted NotRevealRequested
 REFUSED a second confirmation with a different square: reverted NotRevealRequested
-HELD the stored treasure is unchanged after the second tries [0x74 (column 4, row 7)]
+HELD the stored treasure is unchanged after the second tries [0x23 (column 3, row 2)]
 
 Transactions sent by the security wallet in this run:
-  confirmReveal U4: 0x56bdd470cfc16f605c704d3c9c32f8f85178f4ede95e204eb15adff9d394276f block 12145936 success gas 384174 of 471129
+  requestReveal UW: 0x853b67fc26bb9602a04b2670cea67432889dfffef1d36fef6a20d8a2ae23cf72 block 12194984 success gas 178828 of 400000
+  confirmReveal UW: 0xc1d71ff521a49c84c239841e17a1b302bd96357bf853c7f849bb588a50a8ba74 block 12194987 success gas 384162 of 471115
 RESULT C4.4: REFUSED as expected (16 attacks refused, 4 checks held)

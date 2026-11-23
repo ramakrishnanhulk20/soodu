@@ -4,7 +4,7 @@
 // code size would lock out every sponsored wallet. Three kinds of evidence, all read from the chain: the
 // live bytecode has no ORIGIN instruction; a hunt whose transactions were sent by a bundler was credited
 // to the player, not the sender; and that player's address had code. Sends nothing.
-import { type Address, type Hex, isAddressEqual, parseAbiItem } from "viem";
+import { type Address, type Hex, isAddressEqual } from "viem";
 import { openChain } from "./lib/chain.js";
 import { huntOf } from "./lib/hunt.js";
 import { Attack } from "./lib/report.js";
@@ -36,12 +36,7 @@ async function main(): Promise<void> {
   // A hunt played through a bundler: the transaction's sender is not the player.
   const head = await chain.head();
   type Log = { transactionHash: Hex; args: { huntId: bigint; player: Address } };
-  const starts = (await chain.publicClient.getLogs({
-    address: scope.game,
-    event: parseAbiItem("event HuntStarted(uint256 indexed huntId, address indexed player)"),
-    fromBlock: scope.gameBlock,
-    toBlock: head,
-  })) as unknown as Log[];
+  const starts = await chain.gameLogs<Log>("event HuntStarted(uint256 indexed huntId, address indexed player)", head);
   let sponsored: { huntId: bigint; player: Address; sender: Address; tx: Hex } | undefined;
   for (const log of starts) {
     const tx = await chain.publicClient.getTransaction({ hash: log.transactionHash });
@@ -66,13 +61,11 @@ async function main(): Promise<void> {
       `that player's address has code (${hasCode ? (playerCode!.length - 2) / 2 : 0} bytes) and its hunt was dug ${state.digs} times and finished, so having code locks nobody out`,
       `stage ${state.stage}`,
     );
-    const finishes = (await chain.publicClient.getLogs({
-      address: scope.game,
-      event: parseAbiItem("event HuntFinished(uint256 indexed huntId, address indexed player, bool payoutDeferred)"),
-      args: { huntId: sponsored.huntId },
-      fromBlock: scope.gameBlock,
-      toBlock: head,
-    })) as unknown as { args: { player: Address } }[];
+    const finishes = await chain.gameLogs<{ args: { player: Address } }>(
+      "event HuntFinished(uint256 indexed huntId, address indexed player, bool payoutDeferred)",
+      head,
+      { huntId: sponsored.huntId },
+    );
     attack.check(finishes.length === 1 && isAddressEqual(finishes[0]!.args.player, sponsored.player), "its finish named the player as the one paid, not the bundler");
   }
   attack.note("the fork test for C1.2 has a contract as the player: it starts, digs and finishes like any other.");

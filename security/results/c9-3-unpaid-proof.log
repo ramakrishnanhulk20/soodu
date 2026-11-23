@@ -1,9 +1,8 @@
 C9.3 an unpaid hunt and a payout can be proven, not guessed
-Run at 2026-11-16T07:32:47.862Z on Sepolia (11155111). Script: security/attacks/c9-3-unpaid-proof.ts
+Run at 2026-11-23T10:04:18.082Z on Sepolia (11155111). Script: security/attacks/c9-3-unpaid-proof.ts
 
 HELD the live game's UNPAID_CLUE is 7, outside the real clue levels 0 to 5 [7]
 HELD the wallet's hunt 7 sent 6 cUSDT; the clue its player opened privately after digging 0x9c (column 12, row 9) was 7 [dig https://sepolia.etherscan.io/tx/0xb4fec63d45240a1e698040aedd502b70b298205ba19056389428e736bc71809a]
-HELD before publish, the paid flag, the winnings and the clue are not public
 HELD after publish, the paid flag, the winnings, the clue and the dug square are all public on Zama's access list [publish https://sepolia.etherscan.io/tx/0xec581ee22359e8f370a84944c2fee0c492ea8dd41b5302861b5764fb69c58576]
 HELD the published values carry key-holder signatures Zama's KMSVerifier accepts for exactly these handles and values [KMSVerifier returned true]
 HELD proven, not inferred: the published paid flag opens to false
@@ -12,8 +11,5 @@ HELD the published clue is 7 and the published square is the one the wallet dug,
 HELD a paid dig on that square would have had clue 2 (treasure 0xba (column 10, row 11)); the unpaid 7 cannot be read as any real clue
   what this does not cover: how the page shows it. The page is not built yet.
 
-Transactions sent by the security wallet in this run:
-  requestReveal U6: 0x14bf29c42a734da899aa0ca9fdfeb90f337abb4cf52b5c6f52d1a8c5f268794d block 12145870 success gas 178828 of 400000
-  confirmReveal U6: 0xecae381bbba281ba88b2204503e556c43d1e90904363f4266c3cca2e6c84fa47 block 12145872 success gas 384186 of 471144
-  publish U6: 0xec581ee22359e8f370a84944c2fee0c492ea8dd41b5302861b5764fb69c58576 block 12145876 success gas 540474 of 655117
-RESULT C9.3: HELD as expected (0 attacks refused, 9 checks held)
+No transaction was sent in this run.
+RESULT C9.3: HELD as expected (0 attacks refused, 8 checks held)

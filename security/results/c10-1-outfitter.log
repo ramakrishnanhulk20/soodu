@@ -1,5 +1,5 @@
 C10.1 the Outfitter keeps nothing, pays fixed amounts, and reaches only its two tokens and the game
-Run at 2026-11-16T06:30:42.135Z on Sepolia (11155111). Script: security/attacks/c10-1-outfitter.ts
+Run at 2026-11-23T09:37:49.912Z on Sepolia (11155111). Script: security/attacks/c10-1-outfitter.ts
 
 HELD the Outfitter's three fixed addresses are the mock USDT, cUSDT and the game in the deployment record
 HELD the amounts are constants: 100 cUSDT per outfit, 100,000 cUSDT per fundBank [100000000, 100000000000]
@@ -7,17 +7,15 @@ HELD after outfit the Outfitter holds what it held before: no mock USDT gained, 
 HELD outfit moved mock USDT exactly twice: 100 minted to the Outfitter, the same 100 pulled by cUSDT [2 mock USDT transfers in the receipt]
 HELD every log of the outfit came from the mock USDT, cUSDT, the Outfitter or a Zama host contract [strangers: []]
 HELD outfit minted cUSDT to the caller and to nobody else [1 confidential mint to the wallet]
-HELD the wallet's decrypted cUSDT balance rose by exactly 100 (opened by the wallet through the SDK) [0 to 100000000]
-HELD fundBank raised depositsTotal by exactly 100,000 cUSDT [1000000000000 to 1100000000000; capacityLeft 9997 to 10997]
+  the outfit was sent in an earlier run; the balance rise was checked then (see the saved log of that run)
+  fundBank was sent in an earlier run; its receipt is checked again below
 HELD after fundBank the Outfitter again holds nothing new and has no allowance left [mock USDT 0, allowances 0 and 0; fundBank https://sepolia.etherscan.io/tx/0x4b5b67dbb8a630f29d0fd70a1f71316a3308a93bdab514acb5843d21895aeec5]
 HELD fundBank moved mock USDT exactly three times, 100,000 each: minted to the Outfitter, pulled by the game, pulled by cUSDT [3 mock USDT transfers in the receipt]
 HELD the game logged one Funded event for exactly 100,000 cUSDT from the Outfitter
 HELD the only cUSDT minted by fundBank went to the game
 HELD every log of the fundBank came from the tokens, the game, the Outfitter or a Zama host contract [strangers: []]
-HELD outfit is open to anyone: a fresh address's call would succeed (eth_call, nothing sent) [0x0a243800AE815a9F4A586e83929B7eee4167E88A]
+HELD outfit is open to anyone: a fresh address's call would succeed (eth_call, nothing sent) [0xC8194b92096b3A587dFBa10cb1798dE6F56AB8c5]
   not covered here: a donation. Anyone can send mock USDT or cUSDT straight to the Outfitter, and it would sit there for good (no rescue). That breaks no call and moves nobody's money.
 
-Transactions sent by the security wallet in this run:
-  outfit: 0xa1d344b2e2de73a96b674ba1941efb0b25985ff43266c749e2af355f4a3581dd block 12145561 success gas 950626 of 1207594
-  fundBank: 0x4b5b67dbb8a630f29d0fd70a1f71316a3308a93bdab514acb5843d21895aeec5 block 12145563 success gas 874334 of 1159641
-RESULT C10.1: HELD as expected (0 attacks refused, 14 checks held)
+No transaction was sent in this run.
+RESULT C10.1: HELD as expected (0 attacks refused, 12 checks held)

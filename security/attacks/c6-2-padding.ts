@@ -3,7 +3,7 @@
 // How it could fail, on the contract's side: a re-dig of a square that looks different on chain from a
 // first dig, or that changes the winnings. Read from the chain, as a stranger would: the published hunts
 // that dug the same square more than once. The site itself is not built yet, so its half is not tested.
-import { type Hex, parseAbiItem } from "viem";
+import { type Hex } from "viem";
 import { openCampaign } from "./lib/campaign.js";
 import { squareName } from "./lib/hunt.js";
 import { allPublished } from "./lib/published.js";
@@ -17,12 +17,7 @@ async function main(): Promise<void> {
   const { scope, gameAbi } = chain;
   const head = await chain.head();
   type Log = { transactionHash: Hex; args: { huntId: bigint; digIndex: number } };
-  const dugLogs = (await chain.publicClient.getLogs({
-    address: scope.game,
-    event: parseAbiItem("event Dug(uint256 indexed huntId, uint8 digIndex, bytes32 clue)"),
-    fromBlock: scope.gameBlock,
-    toBlock: head,
-  })) as unknown as Log[];
+  const dugLogs = await chain.gameLogs<Log>("event Dug(uint256 indexed huntId, uint8 digIndex, bytes32 clue)", head);
   const table = await Promise.all([0n, 1n, 2n, 3n, 4n, 5n].map((index) => chain.read<bigint>(scope.game, gameAbi, "prizeForDig", [index])));
 
   const hunts = await allPublished(c);

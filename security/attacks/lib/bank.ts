@@ -1,5 +1,5 @@
 // The bank's public history, rebuilt from the game's own events and the receipts of every deposit.
-import { type Address, type Hex, decodeEventLog, isAddressEqual, parseAbi, parseAbiItem, toEventSelector } from "viem";
+import { type Address, type Hex, decodeEventLog, isAddressEqual, parseAbi, toEventSelector } from "viem";
 import { type Chain, cusdtAbi } from "./chain.js";
 
 const transferAbi = parseAbi(["event Transfer(address indexed from, address indexed to, uint256 value)"]);
@@ -27,8 +27,7 @@ export async function bankHistory(chain: Chain): Promise<BankHistory> {
   const { scope } = chain;
   const head = await chain.head();
   type Log = { transactionHash: Hex; blockNumber: bigint; logIndex: number; args: Record<string, unknown> };
-  const logs = (event: string) =>
-    chain.publicClient.getLogs({ address: scope.game, event: parseAbiItem(event) as never, fromBlock: scope.gameBlock, toBlock: head }) as unknown as Promise<Log[]>;
+  const logs = (event: string) => chain.gameLogs<Log>(event, head);
   const [funded, started, finished] = await Promise.all([
     logs("event Funded(address indexed funder, uint256 amount)"),
     logs("event HuntStarted(uint256 indexed huntId, address indexed player)"),
