@@ -16,7 +16,7 @@ against two limits, and a transaction that goes over either one reverts:
   each other can run side by side.
 
 Source: `npm run measure:gas` in `packages/contracts` (script `packages/contracts/scripts/live-gas.ts`)
-finds HCULimit v0.4.0 on Sepolia at `0xa10998783c8CF88D886Bc30307e631D6686F0A22` through the deployed
+finds HCULimit on Sepolia at `0xa10998783c8CF88D886Bc30307e631D6686F0A22` through the deployed
 game's own Zama settings, and reads it at block 12,145,342 and at the latest block. `getMaxHCUPerTx`
 returns 20,000,000 and `getMaxHCUDepthPerTx` returns 5,000,000.
 `getGlobalHCUCapPerBlock` returns 281,474,976,710,655, the largest value it can hold, so no per-block
@@ -108,6 +108,17 @@ rules: the same live cUSDT transfer to a new holder uses 1,114,130 gas under Ams
 Cancun, about 2.8 times (checked 15 November 2026, recorded at `SEPOLIA_RULES` in
 `packages/contracts-forge/test/Fork.t.sol`). Gas measured on a local Hardhat chain is therefore far below
 Sepolia's, and every gas number on this page comes from a Sepolia receipt.
+
+## After Zama's upgrade of 18 November 2026
+
+The table above is hunt 2, played on 16 November. Two days later Zama upgraded its compute meter on Sepolia
+(HCULimit, block 12,160,240), and every call that asks for encrypted math has cost a little more since, for every
+contract on Sepolia. Hunt 24, played on 23 November by `npm run prove-it`: `start` used 3,479,519 gas
+([tx](https://sepolia.etherscan.io/tx/0x393219d5e2d7426a7f1ad2e9ef524a85e79464eeead47048957544c2ea07fdbd)), each dig 1,682,633 to 1,682,657 ([first dig](https://sepolia.etherscan.io/tx/0x1fd97ce790650cd4ebc93657a83e594a677e007fa846423c599282305aab8dcd)) and `finish` 1,056,414
+([tx](https://sepolia.etherscan.io/tx/0x4685eb08eb201d771a3aa063e8135373338ccba31d128babf8263f32503326bf)). That is 0.2% to 0.5% more than hunt 2. A hit and a miss still cost exactly the same:
+in hunt 24, digs 1 to 3 missed and dig 4 hit, and all four ran the same execution gas. The reveal steps ask for no
+encrypted math and did not change. Source: the receipts linked here, and the comparison in
+`security/results/c6-1-shape.log`, which lists every start, dig and finish on both sides of the upgrade.
 
 ## Why finish asks for a 3.14M to 3.18M gas limit and pays for 1.05M
 

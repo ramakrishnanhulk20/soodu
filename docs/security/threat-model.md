@@ -407,14 +407,19 @@ Each line is an outcome the code must uphold, and names how it will be shown.
   job report. Shown by: a grep of the built pages and payloads, and an error path that returns a
   fixed message.
 * C7.4 Secrets exist only in the production environment. Preview and pull-request builds get none.
-* C7.5 The scheduled job runs only on an authenticated trigger and holds testnet funds only.
+* C7.5 The one scheduled job is a daily read-only check of the live game, run from the repository
+  (`.github/workflows/watch.yml`, `npm run watch:live`). It holds no key, sends no transaction and
+  never asks the relayer. A job that plays a hunt, if one is ever added, runs only on an authenticated
+  trigger and holds testnet funds only.
 
 ### C8. The web origin as a signing authority
 
 * C8.1 No text from outside our code is rendered as markup or run: relayer and RPC errors, revert
-  reasons, Privy profiles, URLs. A strict content security policy backs this up: no inline script
-  without a nonce, no third-party script origins except Privy's and Cloudflare's challenge, and
-  `frame-ancestors 'none'`. Shown by: an injection payload in a display name and in a stubbed
+  reasons, Privy profiles, URLs. On every screen that loads the wallet (the game, the check page and the
+  peek page) a strict content security policy backs this up: no inline script without a nonce, no
+  third-party script origins except Privy's and Cloudflare's challenge, and `frame-ancestors 'none'`.
+  The landing page and the docs load no wallet; they are sent `X-Frame-Options: DENY` like every other
+  page, so no page of the site can be framed. Shown by: an injection payload in a display name and in a stubbed
   relayer error renders as plain text.
 * C8.2 All signing goes through one module that signs only two kinds of thing: transactions on chain
   11155111 to the game, the Outfitter or cUSDT at addresses fixed at build time, one per explicit
@@ -423,8 +428,15 @@ Each line is an outcome the code must uphold, and names how it will be shown.
   Shown by: a test that the module refuses everything else.
 * C8.3 Privy's allowed origins and redirect URLs are exact production origins, with no wildcards.
 * C8.4 Every write is refused when the wallet's chain is not Sepolia.
-* C8.5 Dependencies are pinned by a lockfile, `npm audit` shows nothing high or critical, and each
-  dependency has a stated reason to be there.
+* C8.5 Dependencies are pinned by a lockfile, each has a stated reason to be there, and `npm audit`
+  shows nothing critical. In the site's package it lists 17 high entries, and all 17 are one package
+  and the packages that depend on it:
+  * Still standing: decode-uri-component 0.2.2 (high, GHSA-qr28-fpjm-wq7f), which query-string 7.1.3
+    loads inside WalletConnect's utils under wagmi's connectors, all pulled in by Privy. It cannot be
+    patched today: the only fixed release, 0.5.1, is ESM-only, and query-string 7.1.3 loads it with
+    require() and calls it as a function, so forcing it would break that package. Soodu never reaches
+    it: the site offers no WalletConnect or external-wallet login, and the code is in none of the
+    built client or server chunks.
 * C8.6 Opened values are kept per chain, contract, player, hunt and handle, used only while the
   handle matches the one on chain, and dropped when the account or chain changes.
 * C8.7 The app never treats a sponsored send as successful because its transaction succeeded: the
@@ -443,7 +455,8 @@ Each line is an outcome the code must uphold, and names how it will be shown.
 * C9.3 The unpaid constant clue lies outside 0 to 5, and `publish` includes the paid flag and the
   winnings, so the page can prove an unpaid or a payout instead of inferring it.
 * C9.4 "Try to peek" shows what it attempted and the refusal. If an attempt on a live hunt ever
-  succeeds, the page shows a security failure and the daily job reports it, except on the paid
+  succeeds, the page shows a security failure, and the daily check (C7.5) fails if any sealed value of
+  the newest 40 hunts is marked publicly decryptable on the access list, except on the paid
   flag, which the player may have made public themselves (C1.2). Until a hunt's first
   dig, its found flag and winnings are plain encryptions of false and zero. Their handles depend
   only on the value, the type, the chain and the block, so another contract that encrypts the same
@@ -522,6 +535,12 @@ Each line is an outcome the code must uphold, and names how it will be shown.
   one payment past the per-transaction compute or depth cap (today it uses 586,032 of 20,000,000):
   every finish would then revert PayoutOutOfCompute, hunts would stay live, and nothing could be
   revealed. Zama's token and protocol upgrades are outside our control (above).
+* An allowlist on Zama's compute meter. On 18 November 2026 Zama upgraded HCULimit on Sepolia (block
+  12,160,240) to a version that can limit encrypted compute to listed contracts. The list is switched
+  off and nobody is on it. Switched on without the game and cUSDT listed, it would make every start
+  and dig revert until Zama listed them, and a game that cannot be upgraded has no way to adapt on its
+  own. The daily check (C7.5) fails the day that happens. After that upgrade a dig uses 1,657,057
+  execution gas, up from 1,648,630, still the same for a hit and a miss.
 * Many wallets and bots. One person can play from many addresses and a script can play well. Over
   all 256 treasures a perfect player gets back exactly 94.69% of what it puts in (an exact solver
   over every adaptive strategy), so the house edge is at least 5.3% against any strategy; a greedy

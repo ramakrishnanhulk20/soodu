@@ -6,6 +6,8 @@ node_modules/
 # builds
 .next/
 .next-verify/
+.next-play/
+.source/
 out/
 build/
 dist/
@@ -14,6 +16,8 @@ cache/
 types/
 typechain-types/
 fhevmTemp/
+tools/odds/solve
+tools/odds/solve.exe
 coverage/
 coverage.json
 *.tsbuildinfo
@@ -22,6 +26,8 @@ coverage.json
 .env
 .env.*
 !.env.example
+# a test wallet made for npm run prove-it
+player.json
 
 # editors and os
 .DS_Store
