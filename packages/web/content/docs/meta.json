@@ -1,0 +1,24 @@
+{
+  "title": "Soodu docs",
+  "pages": [
+    "index",
+    "getting-started",
+    "---Concepts---",
+    "how-it-works",
+    "what-stays-locked",
+    "fairness",
+    "why-zama",
+    "---Guides---",
+    "check-a-hunt",
+    "try-to-peek",
+    "your-wallet",
+    "---Developers---",
+    "architecture",
+    "contracts",
+    "run-it",
+    "---Security---",
+    "security",
+    "---Help---",
+    "faq"
+  ]
+}

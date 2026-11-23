@@ -1,0 +1,48 @@
+---
+title: Why this needs Zama
+description: What breaks if you try to build this game without computing on encrypted data.
+---
+
+Soodu is a game about one hidden number. Every design for hiding a number on a public chain, short of computing on it while it stays encrypted, breaks this game somewhere.
+
+## The alternatives, and where each one fails
+
+| Approach | How it would work | Why it fails here |
+| --- | --- | --- |
+| Store the treasure in the contract | A private variable | Nothing in contract storage is private. Anyone reads the slot and wins on the first dig. |
+| Commit and reveal | The house posts a hash of the treasure, answers each dig off chain, and reveals at the end | The house knows the treasure all along and gives the clues itself. You are trusting an operator, and a dishonest one can simply never reveal a hunt it lost. |
+| A trusted server | The game runs on our machines | The same trust problem, without even a hash. |
+| Zero-knowledge proofs | The house proves each clue is consistent with a committed treasure | The proofs keep the house honest about clues, but someone still has to know the treasure to make them. That someone can play, or leak. |
+| A hardware enclave | The treasure lives inside secure hardware | It moves the trust to a chip maker, and the game logic leaves the chain. |
+
+In every row, some party holds the treasure in the clear while the hunt runs. In Soodu nobody does.
+
+## What the Zama Protocol changes
+
+Zama's protocol lets a contract do arithmetic on encrypted numbers. Soodu uses that for the whole game, not for one feature:
+
+| Part of the game | What the protocol does |
+| --- | --- |
+| Drawing the treasure | `FHE.randEuint8()` returns a random number that is already encrypted. No party picks it and no party sees it. |
+| Answering a dig | The contract subtracts, compares and selects on two ciphertexts, your square and the treasure, and gets a ciphertext clue. It runs the same steps for a hit and a miss. |
+| Paying the prize | Winnings are an encrypted number, set by an encrypted condition, and paid in cUSDT, a token whose transfer amounts are encrypted too. |
+| Deciding who may read | Each encrypted value carries a list of addresses allowed to use it. The clue lists you. The treasure lists the contract and nobody else, until the reveal. |
+| Proving the ending | When the treasure is finally decrypted, Zama's key holders sign the result and the contract checks those signatures on chain. |
+
+Take any one of these away and the game stops being playable: a visible treasure ends it, a visible clue lets a watcher solve your hunt, a visible prize says who won.
+
+## What it costs
+
+Computing on ciphertexts is heavier than plain arithmetic, and the numbers are worth knowing before you build on it.
+
+| Action | Gas on Sepolia | Share of Zama's per-transaction compute limit |
+| --- | ---: | ---: |
+| Start a hunt | 3,473,009 | 7% |
+| One dig | 1,674,206 to 1,674,230 | 8% |
+| Finish and pay | 1,053,190 | 3% |
+
+Players pay none of it: fees are sponsored. In a browser, encrypting one square takes about 12 seconds and opening one clue about 4. The play screen shows each of those waits with its real name instead of a spinner.
+
+## What Soodu adds on top
+
+The protocol hides values. It does not hide patterns, and a game leaks through patterns: how many digs you used, when you stopped. Soodu's own part is the design that removes those tells, described in [What stays locked](/docs/what-stays-locked), and the two pages that let a stranger test the whole thing, [Check a hunt](/hunt) and [Try to peek](/peek).

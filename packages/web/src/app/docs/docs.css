@@ -1,0 +1,229 @@
+/* The /docs route's own stylesheet. Fumadocs' preset changes default border, text and background colours, so it is
+   loaded here and not in globals.css: the landing page and the game screens never see it. */
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+@theme inline {
+  --font-sans: var(--f-body), system-ui, sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, monospace;
+}
+
+/* Soodu's dusk palette in Fumadocs' slots. The same values for both modes: the docs are dark only, like the product. */
+:root,
+.dark {
+  --color-fd-background: #160f24;
+  --color-fd-foreground: #fff3e3;
+  --color-fd-muted: #241a38;
+  --color-fd-muted-foreground: #b9a8d6;
+  --color-fd-popover: #241a38;
+  --color-fd-popover-foreground: #fff3e3;
+  --color-fd-card: #1e1531;
+  --color-fd-card-foreground: #fff3e3;
+  --color-fd-border: #3a2c55;
+  --color-fd-primary: #ffc94d;
+  --color-fd-primary-foreground: #160f24;
+  --color-fd-secondary: #2b2042;
+  --color-fd-secondary-foreground: #fff3e3;
+  --color-fd-accent: #2f2348;
+  --color-fd-accent-foreground: #fff3e3;
+  --color-fd-ring: #ffc94d;
+  --fd-layout-width: 1360px;
+}
+
+.dark #nd-sidebar {
+  --color-fd-muted: #241a38;
+  --color-fd-secondary: #2b2042;
+  --color-fd-muted-foreground: #b9a8d6;
+}
+
+.docs-root {
+  background: var(--color-dusk);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+}
+
+/* ---------- the brand and the links back to the product ---------- */
+
+.docs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-cream);
+  text-decoration: none;
+}
+
+.docs-brand-tag {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.docs-out {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-mauve);
+  text-decoration: none;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.docs-out::after {
+  content: "→";
+  color: var(--color-coral);
+  transition: transform 150ms ease-out;
+}
+
+.docs-out:hover {
+  color: var(--color-cream);
+  background: color-mix(in srgb, var(--color-cream) 6%, transparent);
+}
+
+.docs-out:hover::after {
+  transform: translateX(3px);
+}
+
+/* ---------- the page ---------- */
+
+/* The page title wears the product's display face; everything under it stays in the reading face. */
+.docs-root #nd-page h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  color: var(--color-cream);
+}
+
+.docs-root .prose {
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.docs-root .prose :where(h2, h3, h4) {
+  font-weight: 800;
+  color: var(--color-cream);
+}
+
+/* Section titles carry the gold; the sub-headings under them stay cream. */
+.docs-root .prose :where(h2) {
+  color: var(--color-gold);
+}
+
+.docs-root .prose :where(a):not([data-card], .not-prose, .not-prose *) {
+  color: var(--color-gold);
+  font-weight: 700;
+  text-decoration-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+.docs-root .prose :where(a):not([data-card], .not-prose, .not-prose *):hover {
+  text-decoration-color: var(--color-coral);
+}
+
+.docs-root .prose :where(strong) {
+  color: var(--color-cream);
+}
+
+.docs-root .prose :where(code):not(pre code) {
+  border-color: var(--line);
+  background: var(--color-dusk-2);
+  color: var(--color-sand);
+}
+
+.docs-root .prose :where(table) {
+  font-size: 15px;
+}
+
+.docs-root .prose :where(th) {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-mauve);
+}
+
+.docs-root .prose :where(blockquote) {
+  border-inline-start-color: var(--color-gold);
+  color: var(--color-cream);
+  font-style: normal;
+}
+
+/* A card is a link too, but it reads as a panel: quiet text, and the border warms on hover. Fumadocs marks heading
+   links with an empty data-card, so the value matters here. */
+.docs-root .prose a[data-card="true"] {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--color-dusk-2) 70%, transparent);
+  transition:
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.docs-root .prose a[data-card="true"]:hover {
+  border-color: var(--color-gold);
+  background: var(--color-dusk-2);
+  transform: translateY(-2px);
+}
+
+.docs-root .prose a[data-card="true"] p {
+  color: var(--color-mauve);
+  font-weight: 400;
+}
+
+/* ---------- diagrams ---------- */
+
+.docs-mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0;
+  padding: 20px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-dusk-2) 55%, transparent);
+}
+
+.docs-mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.docs-mermaid-wait {
+  min-height: 220px;
+}
+
+/* On a phone a wide diagram would shrink until nobody could read it. It keeps a readable width and scrolls sideways. */
+@media (max-width: 767px) {
+  .docs-mermaid {
+    justify-content: flex-start;
+  }
+
+  .docs-mermaid svg {
+    min-width: 680px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-out:hover::after,
+  .docs-root .prose a[data-card="true"]:hover {
+    transform: none;
+  }
+}

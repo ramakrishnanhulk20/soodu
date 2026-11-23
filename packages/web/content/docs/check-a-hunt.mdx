@@ -1,0 +1,63 @@
+---
+title: Check a hunt
+description: Let your own browser verify a finished hunt, reveal a treasure, or publish your own hunt.
+---
+
+[Check a hunt](/hunt) takes a hunt number and verifies it in front of you. It needs no account and no wallet. Nothing on the page comes from our servers: your browser reads Sepolia and Zama's services directly.
+
+The landing page's [hunt log](/#verify) lists the newest hunts with a **Check** link beside each one that can be checked.
+
+## What you see
+
+The island on the left replays the hunt. The list on the right ticks one line at a time, each only when that piece of work has really finished, with the seconds it took:
+
+1. **Read the hunt from Sepolia.** The player, the number of digs and the block the page read.
+2. **Treasure revealed by Zama's key holders.** The square, stored by the contract only after it checked their signatures.
+3. **Opened every dig in your browser.** The published squares, clues, paid flag and prize, decrypted through Zama.
+4. **Signed by Zama's key holders.** Zama's `KMSVerifier` contract confirms the key holders signed exactly those values.
+5. **Each dig.** The clue the player got, next to what the contract's own rule says for that square. Each line links to the dig's transaction.
+6. **Prize.** The amount paid, next to what the prize table says for the dig that found it.
+
+If all of it agrees, the page says **Fair.**
+
+A live check of [hunt 23](/hunt/23) took about 11 seconds: 1.9 to read Sepolia, 8.5 to open the values, under a second each for the signature check and the rules.
+
+## What a hunt can show, by stage
+
+| Stage | What the page shows |
+| --- | --- |
+| Still open | "Still being played." Nothing is public yet. |
+| Finished, reveal not due | A countdown in blocks and minutes. The page re-reads the chain every minute. |
+| Finished, reveal due | A **Reveal the treasure** button, for anyone. |
+| Revealed, not published | The treasure's square. The digs and clues stay sealed unless the player publishes. |
+| Published | The full check, ending in "Fair." or "Not fair." |
+
+## Reveal a treasure
+
+Once a hunt has been finished for 96 blocks, about 19 minutes, anyone may reveal it. Press **Reveal the treasure**. If you are not signed in, the page makes you a guest wallet first, and the fee is paid for you. Then, in about 20 to 30 seconds:
+
+1. the page asks the game to make the treasure public;
+2. Zama's key holders decrypt it and sign the answer;
+3. the page checks those signatures with Zama's verifier before it does anything else;
+4. the page hands the square and the signatures to the game, which checks them again on chain and stores the square.
+
+If the signatures do not check out, nothing is sent and the page says so.
+
+## Publish your own hunt
+
+Only the wallet that played a hunt sees **Publish my hunt**. It makes every square you dug, every clue and your prize public, so anyone can run the full check. The page asks "Publish for good?" first, because it cannot be undone.
+
+You do not have to publish. An unpublished hunt still shows its treasure after the reveal, and its digs stay yours.
+
+<Callout title="Guest wallets">
+  A guest wallet lives in one browser. To publish a hunt later from another device, keep the wallet first: on the play screen, press **Keep my wallet** and sign in with Google or email. On the other device, sign in on the play screen, then open the hunt's check page.
+</Callout>
+
+## When it cannot finish
+
+| Message | What it means |
+| --- | --- |
+| No such hunt. | The number is not a hunt the game has. |
+| Sepolia did not answer. Try again. | The public Sepolia endpoint failed. Nothing was decided. |
+| Zama's relayer did not open the values. Try again in a minute. | Zama's service was slow or down. Nothing is marked as checked. |
+| Not fair. | A value was not signed, a clue did not match the rule, or the prize did not match the table. |

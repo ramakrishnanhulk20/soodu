@@ -1,0 +1,81 @@
+---
+title: Security
+description: What Soodu promises, how each promise was attacked, and what it does not defend against.
+---
+
+Soodu has not been audited by a third party. What it has is a written threat model, a set of standards drawn from it before any contract code existed, and scripts that attack each standard on the live deployment. All three are in the repository: the threat model at `docs/security/threat-model.md`, the scripts in `security/`.
+
+<Callout type="warn" title="Test money only">
+  This project is not audited, endorsed or operated by Zama. Use at your own risk. It runs on Sepolia with a test token that has no value.
+</Callout>
+
+## The standards
+
+Each standard is a sentence that can be shown false by one test. This is the short form.
+
+| Area | The promise |
+| --- | --- |
+| The treasure stays sealed | Until a hunt is finished and the reveal delay has passed, no address but the game can open the treasure or anything computed from it. The one exception is each clue, for its player. The treasure is written once and never reassigned. |
+| One definition of a clue | The encrypted clue equals one written rule, no distance can wrap around, and every possible byte is a valid square. |
+| Money | The bank always covers what it could owe. A hunt pays at most once, always to its stored player. The fee is kept only if the hunt is marked paid. A hunt starts only inside a genuine cUSDT transfer. The owner cannot touch a started hunt or the bank. |
+| The state machine | One table lists every allowed move and everything else reverts. A hunt that was never created reverts everywhere. The reveal opens the treasure and nothing else. |
+| Liveness | Every function fits Zama's compute limits with room to spare. There is no unbounded loop. Running out of bank cover gives a named error, and cover can always be replaced. |
+| The shape of a transaction | For a given function and stage, whether it succeeds, what it emits and what it costs do not depend on any secret. The site plays out unused shovels so a hunt's trace does not show how it went. |
+| The site as a signer | No text from outside the site's own code is rendered. The site signs only game transactions on Sepolia and the decryption permit. Dependencies are pinned. A write counts as done only on the game's own event. |
+| Honest checking | The check page marks a value as verified only from contract storage written after a signature check, or from Zama's verifier returning true. The peek page shows what it tried and the refusal, and reports any success as a failure. |
+
+## How they were attacked
+
+The attack scripts run against the two deployed contracts on Sepolia, and where an attacker contract is needed, on a local fork of Sepolia that changes nothing on the chain. The last full run produced 32 verdicts and no successful attack. Some examples of what they try:
+
+- a stranger, the owner and the player each try to open a live hunt's treasure, privately and publicly;
+- a contract tries to borrow a hunt's encrypted values inside the start transaction;
+- a second finish, a second payout, a reveal before the delay, a reveal with another hunt's proof;
+- a dig with an input encrypted for a different contract or a different player;
+- two hunts with different outcomes are compared for any difference in gas, events or calls.
+
+Earlier runs of a few scripts ended in "ATTACK SUCCEEDED". Each time the fault was in the script's own expectation, not in the contract, and both runs are kept side by side in `security/results/` so the correction can be read.
+
+## What it does not defend against
+
+A threat model that lists no limits is not finished. These are Soodu's.
+
+### Zama's protocol
+
+Thirteen key holders, two thirds of whom can decrypt. Coprocessors that must be mostly honest. A relayer that can be down. A randomness generator assumed to be unpredictable. Soodu relies on all of it as given, and any protocol operator can pause decryption.
+
+### An allowlist Zama could switch on
+
+On 18 November 2026 Zama upgraded its compute meter on Sepolia to a version that can limit encrypted computation to listed contracts. The list is switched off today and nobody is on it. If it were switched on without Soodu and cUSDT listed, every start and dig would be refused until Zama listed them, and a game that cannot be upgraded has no way to adapt by itself. A daily read-only check in the repository fails the day that happens.
+
+### Zama's control of cUSDT
+
+It is their token: they can pause it, block addresses and upgrade it, and its observers can open balances and transfer amounts. An upgrade that changed how a transfer reports its result could make every finish revert.
+
+### Public metadata
+
+Who plays, when, and whether a hunt was published are visible. The six-dig padding removes the dig count and the stopping point as tells, for players who use the site.
+
+### Test money
+
+The test dollar mints freely, so the bank and the prizes are play money. Starting hunts without paying costs an attacker only gas and uses up bank cover, which anyone can refill for free. This would delay players, not rob them.
+
+### Silent signing
+
+With wallet popups off, the site effectively holds custody of every embedded wallet it serves. A compromise of the site, its dependencies or its deploy account could sign for visitors. The limits on what the site signs reduce this; they do not remove it. The wallets hold test funds only.
+
+### Bots and many wallets
+
+A script can play perfectly. Against perfect play the bank still keeps 5.3% (see [Fairness](/docs/fairness)).
+
+### Short chain reorganisations
+
+A dig could be dropped seconds after its clue was opened, leaving the player with knowledge and a spare shovel. The site waits two blocks before opening a clue, so honest players never see a clue vanish.
+
+### A lying RPC
+
+The site shows what its Sepolia endpoint tells it. The chain's record is still correct for anyone who asks a different endpoint, and the check page works with any.
+
+## Reporting a problem
+
+If you find a way to open a sealed value, or to make the check page tick something false, the peek and check pages are the fastest way to show it: both report what they see on screen. Open an issue in [the repository](https://github.com/ramakrishnanhulk20/soodu/issues) with the hunt number and what you did.

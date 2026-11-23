@@ -1,0 +1,868 @@
+{
+  "savedAt": "2026-11-18T09:32:56.860Z",
+  "huntCount": "23",
+  "sources": [
+    "run-verify-2026-11-18T08-42-56-930Z.json",
+    "run-reveal-2026-11-18T08-43-59-457Z.json",
+    "run-fresh-2026-11-18T08-49-57-456Z.json"
+  ],
+  "checks": {
+    "2": {
+      "chain": {
+        "huntId": "2",
+        "player": "0x187Fd7bF90833d865A8833944b84Fa96dC808858",
+        "stage": 4,
+        "digs": 6,
+        "finishBlock": "12145166",
+        "published": true,
+        "clearTreasure": 122,
+        "handles": {
+          "treasure": "0xfdb5126d2cf1f196699aed2868da06a1696beaa1c8ff0000000000aa36a70200",
+          "paid": "0x9d4db406cf72341ce663d77e95858377feaf63be34ff0000000000aa36a70000",
+          "winnings": "0x69d70ab1ea6a24ce39092cfe958707aa21bea7df13ff0000000000aa36a70500",
+          "squares": [
+            "0x735572b681bd6dbe5e31bab137b6787c2fe688d92f000000000000aa36a70200",
+            "0x9fbd0239cfe7121e69d5e6d4063234b39c98955405000000000000aa36a70200",
+            "0x4d0a7ca0e75bc5a5843c49963fe9a02b909056a967000000000000aa36a70200",
+            "0x540813383c282d0287e2de434e61a88c288d69069b000000000000aa36a70200",
+            "0xa79e9ae3992a0dd32f0e091db2af5112f119bde4c6000000000000aa36a70200",
+            "0xdbf8b321f0c04529e3eea788bcebfd0341b87d3806000000000000aa36a70200"
+          ],
+          "clues": [
+            "0x2823e81eb069b6e79e2caa764ea088c9de298d40b5ff0000000000aa36a70200",
+            "0xb8078797704d5fadeb9618f25fd5175aecb8d5e7bbff0000000000aa36a70200",
+            "0xb48d018a2003089be80f55c94170ff65e95eaeb359ff0000000000aa36a70200",
+            "0x0e0b79eb6d0f4534d0afba44b1e677f3404b4e0609ff0000000000aa36a70200",
+            "0x61d20fe74b96bb0393ea7790723cc490470be5dbb9ff0000000000aa36a70200",
+            "0x0063b9f5bfaf3d84adaee038b846ea48595d99f564ff0000000000aa36a70200"
+          ]
+        },
+        "readAt": "12160354",
+        "revealAt": "12145262",
+        "dugTxs": [
+          {
+            "digIndex": 0,
+            "hash": "0xa7af7ba5f83febbbf7af06eb683a177d8a98b3605878889a6bdff88dc1922f33",
+            "block": "12145158"
+          },
+          {
+            "digIndex": 1,
+            "hash": "0x934fb0037892836e152725e62af99e4ccf19f557ca61eefbec68cb70a3d16f88",
+            "block": "12145159"
+          },
+          {
+            "digIndex": 2,
+            "hash": "0xe4836c99cf640f922f59b3b96674527075485db75fd08f7a38f2a22b8e15746e",
+            "block": "12145160"
+          },
+          {
+            "digIndex": 3,
+            "hash": "0x500bff843a3e616304a790815147882ec423b0476ad734d905af06805d91fb9d",
+            "block": "12145163"
+          },
+          {
+            "digIndex": 4,
+            "hash": "0xa71aac3bec41f22016e42037a560fd09d84621a48f5dcfb3d8dd28900dc1802b",
+            "block": "12145164"
+          },
+          {
+            "digIndex": 5,
+            "hash": "0xacbf73327376131a0cd7044fe711de19e2bff0ea04bb5e2b57bd2f1794e1df03",
+            "block": "12145165"
+          }
+        ]
+      },
+      "treasure": {
+        "value": 122,
+        "verified": true
+      },
+      "digs": [
+        {
+          "index": 0,
+          "square": {
+            "value": 85,
+            "verified": true
+          },
+          "clue": {
+            "value": 1,
+            "verified": true
+          },
+          "clueByRule": 1,
+          "fair": true,
+          "tx": "0xa7af7ba5f83febbbf7af06eb683a177d8a98b3605878889a6bdff88dc1922f33"
+        },
+        {
+          "index": 1,
+          "square": {
+            "value": 122,
+            "verified": true
+          },
+          "clue": {
+            "value": 5,
+            "verified": true
+          },
+          "clueByRule": 5,
+          "fair": true,
+          "tx": "0x934fb0037892836e152725e62af99e4ccf19f557ca61eefbec68cb70a3d16f88"
+        },
+        {
+          "index": 2,
+          "square": {
+            "value": 122,
+            "verified": true
+          },
+          "clue": {
+            "value": 5,
+            "verified": true
+          },
+          "clueByRule": 5,
+          "fair": true,
+          "tx": "0xe4836c99cf640f922f59b3b96674527075485db75fd08f7a38f2a22b8e15746e"
+        },
+        {
+          "index": 3,
+          "square": {
+            "value": 122,
+            "verified": true
+          },
+          "clue": {
+            "value": 5,
+            "verified": true
+          },
+          "clueByRule": 5,
+          "fair": true,
+          "tx": "0x500bff843a3e616304a790815147882ec423b0476ad734d905af06805d91fb9d"
+        },
+        {
+          "index": 4,
+          "square": {
+            "value": 122,
+            "verified": true
+          },
+          "clue": {
+            "value": 5,
+            "verified": true
+          },
+          "clueByRule": 5,
+          "fair": true,
+          "tx": "0xa71aac3bec41f22016e42037a560fd09d84621a48f5dcfb3d8dd28900dc1802b"
+        },
+        {
+          "index": 5,
+          "square": {
+            "value": 122,
+            "verified": true
+          },
+          "clue": {
+            "value": 5,
+            "verified": true
+          },
+          "clueByRule": 5,
+          "fair": true,
+          "tx": "0xacbf73327376131a0cd7044fe711de19e2bff0ea04bb5e2b57bd2f1794e1df03"
+        }
+      ],
+      "paid": {
+        "value": true,
+        "verified": true
+      },
+      "winnings": {
+        "value": "25000000",
+        "verified": true
+      },
+      "winningsByRule": "25000000",
+      "fair": true
+    },
+    "4": {
+      "chain": {
+        "huntId": "4",
+        "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+        "stage": 4,
+        "digs": 0,
+        "finishBlock": "12145574",
+        "published": true,
+        "clearTreasure": 185,
+        "handles": {
+          "treasure": "0x1162a426cbc75b4ef77b7444b1fb334d1b2b7d7190ff0000000000aa36a70200",
+          "paid": "0xb638a25f45f54feaaa2ebf57b899ae186e17267bf2ff0000000000aa36a70000",
+          "winnings": "0x02a9ce58c090476fc67d6d6296c6c4decb88e5fe1fff0000000000aa36a70500",
+          "squares": [],
+          "clues": []
+        },
+        "readAt": "12160355",
+        "revealAt": "12145670",
+        "dugTxs": []
+      },
+      "treasure": {
+        "value": 185,
+        "verified": true
+      },
+      "digs": [],
+      "paid": {
+        "value": false,
+        "verified": true
+      },
+      "winnings": {
+        "value": "0",
+        "verified": true
+      },
+      "winningsByRule": "0",
+      "fair": true
+    },
+    "7": {
+      "chain": {
+        "huntId": "7",
+        "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+        "stage": 4,
+        "digs": 1,
+        "finishBlock": "12145592",
+        "published": true,
+        "clearTreasure": 186,
+        "handles": {
+          "treasure": "0xfc7df037fed3c3a23ec01bdcf27437f98ee8797744ff0000000000aa36a70200",
+          "paid": "0x86efcc09c1a023b65f53887cb865d36a7f802b1beaff0000000000aa36a70000",
+          "winnings": "0x999620501c5b607892b2ec4251389cee7be249cb3cff0000000000aa36a70500",
+          "squares": [
+            "0x521c2ada344c52cd3f2e0d4420fcd16740b01bc313000000000000aa36a70200"
+          ],
+          "clues": [
+            "0x28d9eb49da45931ebc4141fb78f2859d9c558f4ac1ff0000000000aa36a70200"
+          ]
+        },
+        "readAt": "12160356",
+        "revealAt": "12145688",
+        "dugTxs": [
+          {
+            "digIndex": 0,
+            "hash": "0xb4fec63d45240a1e698040aedd502b70b298205ba19056389428e736bc71809a",
+            "block": "12145590"
+          }
+        ]
+      },
+      "treasure": {
+        "value": 186,
+        "verified": true
+      },
+      "digs": [
+        {
+          "index": 0,
+          "square": {
+            "value": 156,
+            "verified": true
+          },
+          "clue": {
+            "value": 7,
+            "verified": true
+          },
+          "clueByRule": 7,
+          "fair": true,
+          "tx": "0xb4fec63d45240a1e698040aedd502b70b298205ba19056389428e736bc71809a"
+        }
+      ],
+      "paid": {
+        "value": false,
+        "verified": true
+      },
+      "winnings": {
+        "value": "0",
+        "verified": true
+      },
+      "winningsByRule": "0",
+      "fair": true
+    },
+    "8": {
+      "chain": {
+        "huntId": "8",
+        "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+        "stage": 4,
+        "digs": 6,
+        "finishBlock": "12145742",
+        "published": true,
+        "clearTreasure": 17,
+        "handles": {
+          "treasure": "0xea6e26981a8b6c5cee602c79e797cbab7fafc9cd6bff0000000000aa36a70200",
+          "paid": "0x5200656faac5700256b2987cdfbae4a39b52faa885ff0000000000aa36a70000",
+          "winnings": "0xa370194fc007415219e0fa6cfb624071a44e798bf3ff0000000000aa36a70500",
+          "squares": [
+            "0xd93e289df0e876fe47672b4fd278fd304a2c205a38000000000000aa36a70200",
+            "0xc341faf435217104fcf64de3c5836204e35f198f8f000000000000aa36a70200",
+            "0x68e29970bef1bc320a81a32b5095549a1af3ffd15d000000000000aa36a70200",
+            "0x6df828bff191cab712c044377fb6c84152d8ab830c000000000000aa36a70200",
+            "0x6a6dcb0cc9a4251111ed6f57c9a3a9e63284121582000000000000aa36a70200",
+            "0x96dfe16d5109b951a1da7b49079c58f558541ed777000000000000aa36a70200"
+          ],
+          "clues": [
+            "0x0a24833e9c21228651b33a1be7d181047f7d1c4a51ff0000000000aa36a70200",
+            "0x989678d4418918397fef0ec3189274ea2c8f05d09cff0000000000aa36a70200",
+            "0x047a65fa7c1a2736a0d40ea74d5c2475afc6884253ff0000000000aa36a70200",
+            "0x815a9385e94ca3a3814f0746067777c993c45f2b8eff0000000000aa36a70200",
+            "0x020833a7f8a0759817770fe08e5f1e04b4d70b3758ff0000000000aa36a70200",
+            "0x311271a7658f8f6e60e477924d42052fc5f455151aff0000000000aa36a70200"
+          ]
+        },
+        "readAt": "12160353",
+        "revealAt": "12145838",
+        "dugTxs": [
+          {
+            "digIndex": 0,
+            "hash": "0x85726ac28a1d602e105a2ddede04ed9d23ccd26dba95e67c72fe2c7394ef3181",
+            "block": "12145612"
+          },
+          {
+            "digIndex": 1,
+            "hash": "0x669420ee78f0381d142c7e2ae75179c270e60aa72989c4ce3b86c61f7667c96c",
+            "block": "12145636"
+          },
+          {
+            "digIndex": 2,
+            "hash": "0x445ccd633e32a6259109098d985953cca786f77bfa6810d6c4e16853f3761323",
+            "block": "12145638"
+          },
+          {
+            "digIndex": 3,
+            "hash": "0x8306a5be9f901b443aa27f8adf2a7e1144604305e1c0c54f6d4f4d02e974abe3",
+            "block": "12145640"
+          },
+          {
+            "digIndex": 4,
+            "hash": "0x2cef12ef1787526f10d843000bbe0498f52b9a2ec7b415592b6fc9a449555677",
+            "block": "12145644"
+          },
+          {
+            "digIndex": 5,
+            "hash": "0x92ded3d75d0c4fa8b46a61d46c7673ff70123d348351aa086b51eb143c7a9b26",
+            "block": "12145648"
+          }
+        ]
+      },
+      "treasure": {
+        "value": 17,
+        "verified": true
+      },
+      "digs": [
+        {
+          "index": 0,
+          "square": {
+            "value": 85,
+            "verified": true
+          },
+          "clue": {
+            "value": 1,
+            "verified": true
+          },
+          "clueByRule": 1,
+          "fair": true,
+          "tx": "0x85726ac28a1d602e105a2ddede04ed9d23ccd26dba95e67c72fe2c7394ef3181"
+        },
+        {
+          "index": 1,
+          "square": {
+            "value": 122,
+            "verified": true
+          },
+          "clue": {
+            "value": 0,
+            "verified": true
+          },
+          "clueByRule": 0,
+          "fair": true,
+          "tx": "0x669420ee78f0381d142c7e2ae75179c270e60aa72989c4ce3b86c61f7667c96c"
+        },
+        {
+          "index": 2,
+          "square": {
+            "value": 178,
+            "verified": true
+          },
+          "clue": {
+            "value": 0,
+            "verified": true
+          },
+          "clueByRule": 0,
+          "fair": true,
+          "tx": "0x445ccd633e32a6259109098d985953cca786f77bfa6810d6c4e16853f3761323"
+        },
+        {
+          "index": 3,
+          "square": {
+            "value": 2,
+            "verified": true
+          },
+          "clue": {
+            "value": 3,
+            "verified": true
+          },
+          "clueByRule": 3,
+          "fair": true,
+          "tx": "0x8306a5be9f901b443aa27f8adf2a7e1144604305e1c0c54f6d4f4d02e974abe3"
+        },
+        {
+          "index": 4,
+          "square": {
+            "value": 0,
+            "verified": true
+          },
+          "clue": {
+            "value": 3,
+            "verified": true
+          },
+          "clueByRule": 3,
+          "fair": true,
+          "tx": "0x2cef12ef1787526f10d843000bbe0498f52b9a2ec7b415592b6fc9a449555677"
+        },
+        {
+          "index": 5,
+          "square": {
+            "value": 17,
+            "verified": true
+          },
+          "clue": {
+            "value": 5,
+            "verified": true
+          },
+          "clueByRule": 5,
+          "fair": true,
+          "tx": "0x92ded3d75d0c4fa8b46a61d46c7673ff70123d348351aa086b51eb143c7a9b26"
+        }
+      ],
+      "paid": {
+        "value": true,
+        "verified": true
+      },
+      "winnings": {
+        "value": "1000000",
+        "verified": true
+      },
+      "winningsByRule": "1000000",
+      "fair": true
+    },
+    "17": {
+      "chain": {
+        "huntId": "17",
+        "player": "0xf27f9304ae9c23b11cC202Bd6b059FC33681E4d3",
+        "stage": 1,
+        "digs": 1,
+        "finishBlock": "0",
+        "published": false,
+        "clearTreasure": null,
+        "handles": {
+          "treasure": "0xc6a8315ceeaed5f931c03e52add4b02ce606baa2a1ff0000000000aa36a70200",
+          "paid": "0x3e265093ca636c9d485c24a180df4a6749bd70a9c1ff0000000000aa36a70000",
+          "winnings": "0x8a1018d1ebd2f42b38d9a07f3126b8578de8c11664ff0000000000aa36a70500",
+          "squares": [
+            "0xff425cefc663fe95963315e9ca5a9ecfa471021648000000000000aa36a70200"
+          ],
+          "clues": [
+            "0x8af32cd19788ba8ed1508c907a1b524134679a2e5dff0000000000aa36a70200"
+          ]
+        },
+        "readAt": "12160600",
+        "revealAt": null,
+        "dugTxs": [
+          {
+            "digIndex": 0,
+            "hash": "0x265deadff1df2972f7f988f0536dc461f13b332531fe4c55aca46532b462adac",
+            "block": "12153512"
+          }
+        ]
+      },
+      "treasure": null,
+      "digs": [],
+      "paid": null,
+      "winnings": null,
+      "winningsByRule": null,
+      "fair": null
+    },
+    "20": {
+      "chain": {
+        "huntId": "20",
+        "player": "0xe9c75D7692395F5d5eF05464490D3B1176BBA712",
+        "stage": 4,
+        "digs": 6,
+        "finishBlock": "12154241",
+        "published": false,
+        "clearTreasure": 104,
+        "handles": {
+          "treasure": "0x3bf3563b6581fd9f179391c2e613ccac1686b682a1ff0000000000aa36a70200",
+          "paid": "0xb02ffb8c90fe09ef9348100e883f4261f532b4fe47ff0000000000aa36a70000",
+          "winnings": "0x0510e3b35cb78e1122cccacd784d4f730f778de9a6ff0000000000aa36a70500",
+          "squares": [
+            "0xcbbdcd6b08ccf1f7c6a62df7805fa04fa81cd5c121000000000000aa36a70200",
+            "0xc815401af672ee059668175198d9657a96106658a6000000000000aa36a70200",
+            "0xefb32ba56cf3dd70a36070bc8a30a58918e0d66b3a000000000000aa36a70200",
+            "0xf40a156f058fd56c99a3726a8e46ae43764145b3c5000000000000aa36a70200",
+            "0x26db478a6294f0eca1133fabbc0f4285cc635543c0000000000000aa36a70200",
+            "0x07f2fba2e9bb26004af9cd2bff92924de30b6298d9000000000000aa36a70200"
+          ],
+          "clues": [
+            "0x2edf6f38cf9a09245c047a7d42fe4d70704c77fffcff0000000000aa36a70200",
+            "0xe75c8dcf527cd2aa41528ff0714d3873b6af8049a9ff0000000000aa36a70200",
+            "0xd773082528027662cb3c0bce15ed6a7af3e457b87bff0000000000aa36a70200",
+            "0xd97f14e08d2b143d240d66dc0e9362918e011c3cd8ff0000000000aa36a70200",
+            "0x296e2207a2bd8c50454d6dabd2a75ee3090ff4c95cff0000000000aa36a70200",
+            "0x9085a3981a903b541f8f59b77653b7b3afc4815f08ff0000000000aa36a70200"
+          ]
+        },
+        "readAt": "12160360",
+        "revealAt": "12154337",
+        "dugTxs": [
+          {
+            "digIndex": 0,
+            "hash": "0xe913e2a1c8cb43341b6779fda92328ade61a0a7b279e7ea38311bf53fda78f25",
+            "block": "12154220"
+          },
+          {
+            "digIndex": 1,
+            "hash": "0x26f74607c89b0d492a9a909cc1d75d13a322b4dff51c5ad00f5afe7ecc526fe1",
+            "block": "12154224"
+          },
+          {
+            "digIndex": 2,
+            "hash": "0x350dbd3049313c20e15638b7967388984acaf836b6802e8f76707f301d210901",
+            "block": "12154227"
+          },
+          {
+            "digIndex": 3,
+            "hash": "0xf4a2c88d8a54df1b33a0983aed5bf7b00e6c34a94a709c54f3a93996b2ab8a4c",
+            "block": "12154231"
+          },
+          {
+            "digIndex": 4,
+            "hash": "0x727b492e4b2423179ac05082c7f18d9000a5f0be65242a35592461a46abb9180",
+            "block": "12154235"
+          },
+          {
+            "digIndex": 5,
+            "hash": "0x23a01eb31c0bf693ccae92c801129ff9cd9a677ecabf7f7d771f849757ef01ec",
+            "block": "12154239"
+          }
+        ]
+      },
+      "treasure": {
+        "value": 104,
+        "verified": true
+      },
+      "digs": [],
+      "paid": null,
+      "winnings": null,
+      "winningsByRule": null,
+      "fair": null
+    },
+    "21": {
+      "chain": {
+        "huntId": "21",
+        "player": "0x84c861DC99c6Bc4b366e10C90C1180410F1FCE02",
+        "stage": 4,
+        "digs": 6,
+        "finishBlock": "12154362",
+        "published": false,
+        "clearTreasure": 240,
+        "handles": {
+          "treasure": "0xc8c3bcb812559d3d610ce027aa370ad01684527875ff0000000000aa36a70200",
+          "paid": "0xadd0908056fa60fa942d9e71b98c4cbc8c3819441dff0000000000aa36a70000",
+          "winnings": "0x4dfce5bed93fe7f1ca361a8bcfb250ee37710cdf4dff0000000000aa36a70500",
+          "squares": [
+            "0x0ce08d64c18855ea150c8576904b93b784cca6f837000000000000aa36a70200",
+            "0xe5b32ed48b6994d63b6aac5f40f7b0da883333bc94000000000000aa36a70200",
+            "0x5bb01b16c71d74395232ebb5f68812397ce6391c62000000000000aa36a70200",
+            "0xb657994682d23dd9714f9cc82c2c3667fba2021fdb000000000000aa36a70200",
+            "0x6db41d600030b3856ad6312dd755941f8e55cb02da000000000000aa36a70200",
+            "0x82d8d29a8068501d48ad491c335bab705be18592dd000000000000aa36a70200"
+          ],
+          "clues": [
+            "0xa1df9e35d255fb4d250806b04b688762b9268dcff6ff0000000000aa36a70200",
+            "0x830146cfb47b3d78c6030ca17c110c54b9372690e9ff0000000000aa36a70200",
+            "0x4aeb94d105ed469657e3b2d0051fd7caa85cfa6482ff0000000000aa36a70200",
+            "0xbc2378ac9ec3dee4dc32d0539319ba3e56ba0b3985ff0000000000aa36a70200",
+            "0xd2f87a23dd7f127ba8660d021a2dbbb26c098ed7c0ff0000000000aa36a70200",
+            "0x05c74eef35ccb00f22fdd92991841ead0490eba2d2ff0000000000aa36a70200"
+          ]
+        },
+        "readAt": "12160363",
+        "revealAt": "12154458",
+        "dugTxs": [
+          {
+            "digIndex": 0,
+            "hash": "0x6ed25748224ae318bd688ad616e11f9338e5af1044c35667095d3619bb028d3b",
+            "block": "12154342"
+          },
+          {
+            "digIndex": 1,
+            "hash": "0x3a713a219e12c449b8b62b665ab94c4d5cd58b35dc1180bcee90cd167055a475",
+            "block": "12154346"
+          },
+          {
+            "digIndex": 2,
+            "hash": "0xfdfea23b474d537503f0e5a8c91d4fb4fff27b706db275c4d9a2d61e002b03d5",
+            "block": "12154350"
+          },
+          {
+            "digIndex": 3,
+            "hash": "0x79e2ff82549780b720e338d0fb6869e781427aa52fe21fcf8977b33ac9c636c0",
+            "block": "12154353"
+          },
+          {
+            "digIndex": 4,
+            "hash": "0xf81b5ddff43ab612f804c42d24f2f4a2ce2ca78f7823c8754cdbf0a44f150e5e",
+            "block": "12154357"
+          },
+          {
+            "digIndex": 5,
+            "hash": "0xf1f336f72c9b02c603e1f4ed7c0d62b92b003cf39c78acc0b872f17d9956f4eb",
+            "block": "12154360"
+          }
+        ]
+      },
+      "treasure": {
+        "value": 240,
+        "verified": true
+      },
+      "digs": [],
+      "paid": null,
+      "winnings": null,
+      "winningsByRule": null,
+      "fair": null
+    },
+    "22": {
+      "chain": {
+        "huntId": "22",
+        "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+        "stage": 4,
+        "digs": 6,
+        "finishBlock": "12154406",
+        "published": false,
+        "clearTreasure": 4,
+        "handles": {
+          "treasure": "0xf5c4adae7830ee5d7a5a97321349b5282978b849bfff0000000000aa36a70200",
+          "paid": "0xfcf0c8e4a90e7102901e941ae88499b44e62e39121ff0000000000aa36a70000",
+          "winnings": "0x7f6aa239843238a01d30f9a8bcb93f2f34d1232ccaff0000000000aa36a70500",
+          "squares": [
+            "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+            "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+            "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+            "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+            "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+            "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200"
+          ],
+          "clues": [
+            "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+            "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+            "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+            "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+            "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+            "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200"
+          ]
+        },
+        "readAt": "12160366",
+        "revealAt": "12154502",
+        "dugTxs": [
+          {
+            "digIndex": 0,
+            "hash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e",
+            "block": "12154385"
+          },
+          {
+            "digIndex": 1,
+            "hash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c",
+            "block": "12154389"
+          },
+          {
+            "digIndex": 2,
+            "hash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3",
+            "block": "12154393"
+          },
+          {
+            "digIndex": 3,
+            "hash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5",
+            "block": "12154397"
+          },
+          {
+            "digIndex": 4,
+            "hash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a",
+            "block": "12154400"
+          },
+          {
+            "digIndex": 5,
+            "hash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c",
+            "block": "12154404"
+          }
+        ]
+      },
+      "treasure": {
+        "value": 4,
+        "verified": true
+      },
+      "digs": [],
+      "paid": null,
+      "winnings": null,
+      "winningsByRule": null,
+      "fair": null
+    },
+    "23": {
+      "chain": {
+        "huntId": "23",
+        "player": "0x6C9B61633E7b1445861361aD7Cb86461cE7C6e18",
+        "stage": 4,
+        "digs": 6,
+        "finishBlock": "12160412",
+        "published": true,
+        "clearTreasure": 248,
+        "handles": {
+          "treasure": "0x7b90e13662597aa5d64a5fe2ba3eadbc10e21a88aeff0000000000aa36a70200",
+          "paid": "0x20f170a7ce8e93debfe43dfd4c6ca93091ae4fe2b8ff0000000000aa36a70000",
+          "winnings": "0xd25d45ccefbde7b0211b8713c5b4a36d3c3eea5ad6ff0000000000aa36a70500",
+          "squares": [
+            "0xb16740cf051efee866409d9f3caa3998292a7ec36c000000000000aa36a70200",
+            "0x47190620889bff3ee337a2fd804599ac15931b7186000000000000aa36a70200",
+            "0xfe0089da2b748e65d2584838e1fdd8488c537d0e86000000000000aa36a70200",
+            "0xf1e2c0b7750e038f1fd79eee735fb030f32d88ad52000000000000aa36a70200",
+            "0x311d2cc4b5c186527a2258b0b7e041dd0ff88d89a4000000000000aa36a70200",
+            "0x76a04ee7cde7e74c0b0bff46d03902826455a8a036000000000000aa36a70200"
+          ],
+          "clues": [
+            "0x244a86b0ff2e70fca387184c7e26f3fa180749f7faff0000000000aa36a70200",
+            "0xb058e8e6701f6fe42b279c52068fa7270a825d8875ff0000000000aa36a70200",
+            "0x64f187011abe0b42dc67792ff0c8dfd20d16540e45ff0000000000aa36a70200",
+            "0xed1b224cd187385272a98e214a35941d955027becfff0000000000aa36a70200",
+            "0x8d9db9d3a1746b15334f17a003f47e74761c5894ccff0000000000aa36a70200",
+            "0xe1f9d01fcf2c900aca2cdbf81163a6f878e8e4d5ccff0000000000aa36a70200"
+          ]
+        },
+        "readAt": "12160513",
+        "revealAt": "12160508",
+        "dugTxs": [
+          {
+            "digIndex": 0,
+            "hash": "0xe33087ad1648dc2734ba612b57eb47f0bbf854b20a47951a06f3af7a8c5c28a0",
+            "block": "12160394"
+          },
+          {
+            "digIndex": 1,
+            "hash": "0x7612c4a2532b62fa83e960d05f11d1c7d5676fb95bcd3740c03f6cfafe9c0e9e",
+            "block": "12160397"
+          },
+          {
+            "digIndex": 2,
+            "hash": "0x0b25f0d19d277842fa9e087fe56d2c5fbb4dc0945c6a03087238a1fdc6b35b5e",
+            "block": "12160400"
+          },
+          {
+            "digIndex": 3,
+            "hash": "0x70d0d20f51489fddd1a1289edfe648e1bdfedf601d2aabee4c960b5f92dd37b8",
+            "block": "12160403"
+          },
+          {
+            "digIndex": 4,
+            "hash": "0xeba115b25fad7d74b4d536d1836fc2295a1b49d15664ba650530303f6352fc03",
+            "block": "12160406"
+          },
+          {
+            "digIndex": 5,
+            "hash": "0x8341a29189b5386a3e93fd9ce1308072c6bda6e03667da70e6eb8de4681daa86",
+            "block": "12160410"
+          }
+        ]
+      },
+      "treasure": {
+        "value": 248,
+        "verified": true
+      },
+      "digs": [
+        {
+          "index": 0,
+          "square": {
+            "value": 165,
+            "verified": true
+          },
+          "clue": {
+            "value": 1,
+            "verified": true
+          },
+          "clueByRule": 1,
+          "fair": true,
+          "tx": "0xe33087ad1648dc2734ba612b57eb47f0bbf854b20a47951a06f3af7a8c5c28a0"
+        },
+        {
+          "index": 1,
+          "square": {
+            "value": 87,
+            "verified": true
+          },
+          "clue": {
+            "value": 0,
+            "verified": true
+          },
+          "clueByRule": 0,
+          "fair": true,
+          "tx": "0x7612c4a2532b62fa83e960d05f11d1c7d5676fb95bcd3740c03f6cfafe9c0e9e"
+        },
+        {
+          "index": 2,
+          "square": {
+            "value": 235,
+            "verified": true
+          },
+          "clue": {
+            "value": 2,
+            "verified": true
+          },
+          "clueByRule": 2,
+          "fair": true,
+          "tx": "0x0b25f0d19d277842fa9e087fe56d2c5fbb4dc0945c6a03087238a1fdc6b35b5e"
+        },
+        {
+          "index": 3,
+          "square": {
+            "value": 188,
+            "verified": true
+          },
+          "clue": {
+            "value": 1,
+            "verified": true
+          },
+          "clueByRule": 1,
+          "fair": true,
+          "tx": "0x70d0d20f51489fddd1a1289edfe648e1bdfedf601d2aabee4c960b5f92dd37b8"
+        },
+        {
+          "index": 4,
+          "square": {
+            "value": 248,
+            "verified": true
+          },
+          "clue": {
+            "value": 5,
+            "verified": true
+          },
+          "clueByRule": 5,
+          "fair": true,
+          "tx": "0xeba115b25fad7d74b4d536d1836fc2295a1b49d15664ba650530303f6352fc03"
+        },
+        {
+          "index": 5,
+          "square": {
+            "value": 248,
+            "verified": true
+          },
+          "clue": {
+            "value": 5,
+            "verified": true
+          },
+          "clueByRule": 5,
+          "fair": true,
+          "tx": "0x8341a29189b5386a3e93fd9ce1308072c6bda6e03667da70e6eb8de4681daa86"
+        }
+      ],
+      "paid": {
+        "value": true,
+        "verified": true
+      },
+      "winnings": {
+        "value": "3000000",
+        "verified": true
+      },
+      "winningsByRule": "3000000",
+      "fair": true
+    }
+  }
+}

@@ -1,0 +1,64 @@
+---
+title: What stays locked
+description: Every value in a hunt, who can read it and when, and what the chain still shows.
+---
+
+Soodu's rule is simple to say: the only thing you ever learn about the treasure is what your own clues tell you, and nobody else learns even that.
+
+## Who can read what
+
+| Value | While the hunt runs | After it is revealed | After the player publishes |
+| --- | --- | --- | --- |
+| The treasure's square | Nobody. Not the player, not us, not Zama's individual operators | Everyone | Everyone |
+| The squares you dug | Nobody but you, and only because you chose them | Nobody but you | Everyone |
+| Your clues | You alone | You alone | Everyone |
+| Whether you paid the fee | Nobody | Nobody | Everyone |
+| Your prize | You (and Zama's token observers, see below) | The same | Everyone |
+| Your cUSDT balance | You (and Zama's token observers) | The same | The same |
+
+"Nobody" is enforced by Zama's access list, a public contract on Sepolia that names, for every encrypted value, the addresses allowed to use it. For a hunt's treasure the list names one address: the game contract. The contract's code can compute with the treasure but has no line that hands it to anyone before the reveal.
+
+You do not have to take that from us. [Try to peek](/peek) asks the access list in front of you, and tries to open the values anyway.
+
+## What the chain does show
+
+Encryption hides values. It does not hide that something happened. Anyone can see:
+
+- which address started a hunt, and when;
+- that a dig was made, and when;
+- that a hunt finished, was revealed or was published.
+
+These could give a hunt away. Someone who stops after three digs probably found the treasure on the third. So the site closes that gap on purpose.
+
+### Every hunt has six digs
+
+When you find the treasure early or press **Stop digging**, the site spends your remaining shovels on a square you already dug. Each of those digs:
+
+- is encrypted afresh in your browser, so the chain sees a new random-looking value;
+- goes out in its own transaction, after a short random pause;
+- runs the same contract code and costs the same gas as a real dig.
+
+A finished hunt therefore always shows six digs and one finish. A win on the first dig and a loss on the sixth look the same from outside.
+
+### The same payout every time
+
+The finish pays your winnings on every hunt, even when the amount is zero. The amount is encrypted, so "paid 100" and "paid 0" are the same transaction to an observer.
+
+### Free money by a fixed rule
+
+The top-up of test money is a public call. If the site sent it whenever your balance ran low, the call itself would reveal your balance. It is sent on a fixed rule instead: once every 20 starts, whatever your balance.
+
+## See it yourself
+
+On the play screen, the switch under the Soodu logo has two sides. **You see** shows your squares, your clues and the island narrowing down. **Chain sees** shows what Sepolia holds about the same hunt: a blank island, and for each dig two random-looking numbers with a link to its transaction.
+
+## What this does not hide
+
+Being exact about limits matters more than sounding safe.
+
+- Zama's protocol is trusted. Thirteen key holders can decrypt together when two thirds agree, and Soodu relies on that network as it is.
+- Zama controls cUSDT. It is their test token, and its operators can open balances and transfer amounts, prizes included. "Nobody can see your prize" means nobody outside that group.
+- Who plays and when is public. Padding hides how a hunt went, not that it happened.
+- You can give your own secrets away, by publishing a hunt or by unwrapping cUSDT into a public token.
+
+The full list is in the [threat model](/docs/security).

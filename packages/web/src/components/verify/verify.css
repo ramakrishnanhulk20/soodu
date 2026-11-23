@@ -1,0 +1,474 @@
+/* The landing page's Verify section: a pitch on the left, the live hunt log on the right. Under 1024px they stack. */
+
+.vf-root {
+  /* Frost is the colour of a passed check, as on the check screen. */
+  --color-frost: #8fd8cf;
+  position: relative;
+  padding: 88px 16px 72px;
+  background: var(--color-dusk);
+  border-top: 1px solid var(--line);
+  color: var(--color-cream);
+}
+
+/* Two soft lights, one warm behind the pitch and one gold behind the log, so the section is not a flat slab. */
+.vf-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 8% 92%, rgba(255, 107, 61, 0.13), transparent 70%),
+    radial-gradient(50% 50% at 88% 18%, rgba(255, 201, 77, 0.08), transparent 70%);
+}
+
+.vf-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ---------- the pitch ---------- */
+
+.vf-title {
+  margin-top: 20px;
+  font-size: clamp(3rem, 13vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--color-cream);
+}
+
+/* Three short lines, stacked like a poster title, at every width. */
+.vf-title-line {
+  display: block;
+}
+
+.vf-title-gold {
+  color: var(--color-gold);
+}
+
+.vf-body {
+  margin-top: 22px;
+  max-width: 42ch;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-mauve);
+}
+
+.vf-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.vf-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 30px;
+  list-style: none;
+}
+
+.vf-sources a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-mauve);
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+.vf-source-name {
+  font-weight: 700;
+  color: var(--color-cream);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-cream) 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+.vf-sources a:hover {
+  color: var(--color-cream);
+}
+
+.vf-sources a:hover .vf-source-name {
+  text-decoration-color: var(--color-coral);
+}
+
+/* ---------- the log ---------- */
+
+.vf-log {
+  padding: 22px 16px 18px;
+  background: color-mix(in srgb, var(--color-dusk-2) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(10, 6, 20, 0.5);
+}
+
+.vf-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.vf-count {
+  display: flex;
+  flex-direction: column;
+}
+
+.vf-count-number {
+  display: block;
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  line-height: 1;
+  color: var(--color-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.vf-count dt {
+  margin-top: 8px;
+  max-width: 16ch;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-mauve);
+}
+
+.vf-rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  list-style: none;
+}
+
+.vf-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 64px;
+  padding: 10px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  border-radius: 10px;
+  transition: background-color 150ms ease-out;
+}
+
+.vf-row:last-child {
+  border-bottom: 0;
+}
+
+.vf-row:hover {
+  background: color-mix(in srgb, var(--color-cream) 5%, transparent);
+}
+
+.vf-id {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-cream);
+}
+
+.vf-what {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-cream);
+}
+
+.vf-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-mauve);
+}
+
+.vf-chip[data-status="published"] .vf-dot {
+  background: var(--color-frost);
+}
+
+.vf-chip[data-status="revealed"] .vf-dot {
+  background: var(--color-gold);
+}
+
+.vf-chip[data-status="open"] .vf-dot {
+  background: var(--color-coral);
+  animation: chip-pulse 1.6s ease-in-out infinite;
+}
+
+.vf-meta {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-mauve);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vf-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* Under 640px a row shows the short status word and leaves out the player's address. */
+.vf-wide {
+  display: none;
+}
+
+.vf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-gold);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.vf-link::after {
+  display: inline-block;
+  transition: transform 150ms ease-out;
+}
+
+.vf-link[data-kind="peek"] {
+  color: var(--color-cream);
+}
+
+.vf-link:hover {
+  background: color-mix(in srgb, var(--color-cream) 9%, transparent);
+}
+
+.vf-link:hover::after {
+  transform: translateX(4px);
+}
+
+.vf-outside {
+  padding: 16px 8px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-mauve);
+}
+
+.vf-outside strong {
+  margin-right: 2px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-gold);
+}
+
+.vf-outside a {
+  padding-block: 14px;
+  color: var(--color-cream);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-cream) 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+.vf-outside a:hover {
+  text-decoration-color: var(--color-coral);
+}
+
+.vf-empty,
+.vf-failed p {
+  padding: 28px 8px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-cream);
+}
+
+.vf-failed {
+  padding-bottom: 16px;
+}
+
+.vf-failed .btn {
+  margin-left: 8px;
+}
+
+.vf-foot {
+  margin-top: 14px;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-mauve);
+}
+
+.vf-foot a {
+  color: var(--color-cream);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-cream) 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+.vf-foot a:hover {
+  text-decoration-color: var(--color-coral);
+}
+
+/* An inline link in a sentence: padding widens what a finger can hit without moving the line. */
+.vf-foot a {
+  padding-block: 14px;
+}
+
+.vf-again {
+  /* A button's padding makes its line taller, so the margin takes the same amount back. */
+  margin: -14px 0;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-gold);
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+.vf-again:hover {
+  text-decoration-color: var(--color-coral);
+}
+
+.vf-again[disabled] {
+  color: var(--color-mauve);
+  cursor: default;
+  text-decoration-color: transparent;
+}
+
+/* ---------- loading bones ---------- */
+
+.vf-skeleton:hover {
+  background: none;
+}
+
+.vf-bone {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--color-mauve) 30%, var(--line)) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  animation: vf-shimmer 1.4s linear infinite;
+}
+
+.vf-bone-id {
+  width: 36px;
+  height: 20px;
+}
+
+.vf-bone-wide {
+  width: min(220px, 80%);
+}
+
+.vf-bone-link {
+  width: 56px;
+}
+
+@keyframes vf-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .vf-log {
+    padding: 28px 28px 22px;
+  }
+
+  .vf-wide {
+    display: inline;
+  }
+
+  .vf-narrow {
+    display: none;
+  }
+
+  .vf-link::after {
+    content: "→";
+  }
+
+  .vf-row {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    padding: 10px 12px;
+  }
+
+  .vf-what {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .vf-chip {
+    flex: none;
+    width: 168px;
+  }
+
+  .vf-id {
+    font-size: 26px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vf-root {
+    padding: 140px 6vw 128px;
+  }
+
+  .vf-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 72px;
+  }
+
+  .vf-title {
+    font-size: clamp(4rem, 6.4vw, 6.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-chip[data-status="open"] .vf-dot,
+  .vf-bone {
+    animation: none;
+  }
+
+  .vf-link:hover::after {
+    transform: none;
+  }
+}

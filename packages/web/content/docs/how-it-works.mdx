@@ -1,0 +1,94 @@
+---
+title: How it works
+description: One hunt from start to public check, and what the contract does at each step without ever seeing the treasure.
+---
+
+Three contracts on Sepolia run the game. **SoloHunt** holds every hunt and the prize bank. **cUSDT** is Zama's confidential test dollar, an ERC-7984 token whose balances and transfer amounts are encrypted. **Outfitter** hands out free test cUSDT. SoloHunt and Outfitter are ours and cannot be upgraded; cUSDT belongs to Zama. Once a hunt has started, the game's owner has no power over it.
+
+## A hunt, step by step
+
+<Mermaid
+  chart={`sequenceDiagram
+  autonumber
+  actor P as Player's browser
+  participant T as cUSDT
+  participant G as SoloHunt
+  participant Z as Zama (coprocessors, key holders)
+  P->>T: encrypted 5 cUSDT, transfer and call
+  T->>G: fee arrived
+  G->>Z: draw a random square, encrypted
+  Note over G: treasure stored as ciphertext
+  loop up to six digs
+    P->>G: dig(encrypted square)
+    G->>Z: distance and clue, computed on ciphertexts
+    G-->>P: only the player may open this clue
+    P->>Z: open my clue (signed permit)
+    Z-->>P: Warm
+  end
+  P->>G: finish
+  G->>T: pay the encrypted winnings
+  Note over G,Z: 96 blocks later
+  P->>G: request reveal
+  Z-->>P: treasure square and signatures
+  P->>G: confirm reveal, signatures checked on chain`}
+/>
+
+### Start
+
+You send 5 cUSDT to the game in one call, with the amount encrypted in your browser. When the fee arrives, the contract asks Zama's protocol for a random number from 0 to 255 that is encrypted from the moment it exists. That number is the treasure's square. It is written to the hunt once and never changed.
+
+The contract also works out, still under encryption, whether you really paid the full fee. A hunt that did not pay is still created, but every clue it gets is a fixed value that says nothing, and it can never win. The chain cannot tell a paid hunt from an unpaid one.
+
+### Dig
+
+Your browser encrypts the square you chose and sends it. The contract computes the distance between two numbers it cannot read, turns the distance into one of six clue levels, and stores the clue with a single permission: only your address may open it.
+
+On the first dig that hits, the contract sets your winnings to that dig's prize. It does this with an encrypted "if", so a hit and a miss run exactly the same operations and cost exactly the same gas. On Sepolia a dig uses 1,674,206 to 1,674,230 gas whatever its square.
+
+### Opening a clue
+
+You sign one permit, valid for a day, that lets your browser ask Zama's key holders to open values meant for you. They check Zama's access list on Sepolia, see that the clue names your address, and return it encrypted to a key that only your browser holds.
+
+### Finish
+
+Finishing closes the hunt and pays the winnings to the player, on every hunt, whether the amount is 100 or 0. The amount is encrypted, so the payment looks the same either way.
+
+If you stopped early or found the treasure before your sixth dig, the site first uses up the remaining shovels on a square you already dug. Each of those digs is encrypted afresh and sent separately, exactly like a played dig.
+
+### Reveal
+
+96 blocks after the finish, about 19 minutes, anyone may ask the contract to make the treasure public. Zama's key holders then decrypt it and sign the result. Anyone may hand that signed result back to the contract, which checks the signatures itself before it writes the square down.
+
+The wait matters. It makes sure the finish is final before the treasure becomes readable, so nobody can learn the treasure and still act on it.
+
+### Publish
+
+The reveal opens the treasure only. Your squares, your clues and your prize stay encrypted for good unless you choose to publish the hunt. Publishing is the player's call alone and cannot be undone.
+
+## The clue rule
+
+The contract has one rule and one public function that states it, `clueOf(treasure, square)`. Distance is the column gap plus the row gap.
+
+| Distance | Clue level | Word on screen |
+| --- | --- | --- |
+| 0 | 5 | Found |
+| 1 | 4 | Burning |
+| 2 to 3 | 3 | Hot |
+| 4 to 6 | 2 | Warm |
+| 7 to 10 | 1 | Cool |
+| 11 to 30 | 0 | Cold |
+
+The plain rule is tested against a written reference for all 65,536 pairs of treasure and square. The encrypted computation is tested against the plain rule on 323 sampled pairs, covering every distance from 0 to 30 and the cases where a subtraction could wrap around.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Entry fee | 5 cUSDT |
+| Shovels per hunt | 6 |
+| Time to use them | 300 blocks from the start, about 60 minutes |
+| Wait before the reveal | 96 blocks after the finish, about 19 minutes |
+| Live hunts per player | 1 |
+| Largest prize | 100 cUSDT |
+
+Each hunt reserves one largest prize of cover from the bank's deposits, for good. A new hunt starts only while the deposits cover every hunt so far plus this one. Otherwise the start is refused, and anyone may top the bank up.

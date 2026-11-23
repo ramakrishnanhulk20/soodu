@@ -1,0 +1,52 @@
+---
+title: Try to peek
+description: A page that attacks a hunt's secrets from your own browser and shows you every refusal.
+---
+
+Saying "it is encrypted" is cheap. [Try to peek](/peek) lets you try to break it.
+
+The page picks a hunt that still has something sealed, makes a brand-new wallet inside your browser, and uses both to try to read the hunt's secrets from the live contract. You press one button, **Try everything**, and watch.
+
+## What it attacks
+
+| Target | What it is | When it is offered |
+| --- | --- | --- |
+| The treasure | The one square that wins | Until the hunt is revealed |
+| Where they dug | Each square the player chose | Until the player publishes |
+| What they were told | Each clue | Until the player publishes |
+| What it paid | The paid flag, the found flag and the winnings | Until the player publishes |
+
+A revealed treasure and a published hunt are public by design, so the page leaves them out and says so.
+
+## Three attempts on each
+
+1. **Open it the way anyone could.** The page asks Zama for a public decryption. Zama's software first reads the access list on Sepolia, sees the value is not marked public, and refuses.
+2. **Open it with a wallet made in your browser just now.** The page signs a real decryption permit with that new wallet and asks again. The access list does not name the wallet, so this is refused too.
+3. **So who can open it?** The page asks the access list directly about five parties: the public, your new wallet, the hunt's own player, the game's owner (us), and the game contract.
+
+For a treasure, the access list's answer is the game contract and nobody else. Not the player. Not us. For a clue it adds one name: the player who dug it.
+
+When every attempt is refused, the padlock over the island glows and the page says **Sealed.**
+
+## Why you can believe the refusals
+
+They do not come from this site.
+
+- The access list is a public Zama contract on Sepolia. The page links to it on Etherscan. Paste any value the page shows into its `isAllowedForDecryption` or `persistAllowed` function and you get the same answer the page got.
+- The attempts go through Zama's own software, which reads that list on chain before it will contact Zama's key holders at all. A refused attempt never reaches them.
+- The wallet is created in your browser's memory when the page loads. It holds nothing, signs only the one permit, and is gone when you close the tab.
+
+There is no sign-in on this page and it loads no wallet service.
+
+## If something ever opens
+
+If any sealed value opens, the page turns the row coral, names who got in, and reports a security failure. There are two exceptions it treats as normal:
+
+- **The paid flag** belongs to the player, who is able to share it. If it is open, the page says it is the player's own choice.
+- **Before a hunt's first dig**, its winnings and found flag are fixed public values (zero and false) that every hunt shares, so the page does not count them as secrets until a dig replaces them.
+
+## What this page does not test
+
+It does not send hand-made requests straight to Zama's relayer, skipping Zama's software. That path is tested separately by the repository's `prove-it` script, which plays a real hunt on Sepolia and then sends those raw requests after a positive control. See [Run it yourself](/docs/run-it).
+
+It also cannot test Zama's key holders themselves. That trust is listed in the [threat model](/docs/security).

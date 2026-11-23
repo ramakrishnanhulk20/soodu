@@ -1,0 +1,108 @@
+---
+title: Architecture
+description: The parts of Soodu, how a browser talks to the chain and to Zama, and the life of a hunt.
+---
+
+Soodu has no backend of its own. A browser, three contracts on Sepolia, Zama's services and Privy are the whole system. There is no database and no server holding game state.
+
+## The system
+
+<Mermaid
+  chart={`flowchart LR
+  subgraph Browser
+    UI["Soodu site"]
+    ZSDK["Zama SDK: encrypt, permit, decrypt"]
+    PW["Privy embedded wallet"]
+  end
+  subgraph Sepolia
+    EP["EntryPoint 0.7"]
+    KER["Player address, smart account"]
+    GAME["SoloHunt"]
+    OUT["Outfitter"]
+    TOKEN["cUSDT, ERC-7984"]
+    HOST["Zama host contracts: access list, executor, verifiers"]
+  end
+  UI --> ZSDK
+  UI -->|"one call, sponsored"| PW
+  PW -->|"user operation"| BUN["Privy bundler"]
+  BUN --> EP
+  EP --> KER
+  KER -->|"dig, finish, reveal, publish"| GAME
+  KER -->|"entry fee, transfer and call"| TOKEN
+  KER -->|"outfit"| OUT
+  TOKEN -->|"start callback"| GAME
+  GAME -->|"prize"| TOKEN
+  OUT -->|"mint and wrap"| TOKEN
+  GAME --> HOST
+  TOKEN --> HOST
+  ZSDK -->|"input proofs, decryption"| REL["Zama relayer"]
+  REL --> KMS["Zama key holders and coprocessors"]
+  KMS -.->|"read the access list"| HOST
+  UI -->|"reads and logs"| RPC["Sepolia RPC"]`}
+/>
+
+### The browser
+
+- **The site** encodes every contract call itself and decides nothing about the game. All rules are in the contracts.
+- **The Zama SDK** does the cryptography: it encrypts the entry fee and each square into inputs bound to the receiving contract and the player, signs one decryption permit, and opens clues, balances and public values.
+- **The Privy wallet** signs, and Privy's bundler submits each call and pays its gas. The contract sees the player's own address as the caller.
+
+### Sepolia
+
+- **SoloHunt** holds every hunt and the prize bank.
+- **cUSDT** carries the fee in and the prize out, with encrypted amounts. A hunt starts inside cUSDT's transfer callback, so paying and starting are one step.
+- **Outfitter** mints Zama's test dollar, wraps it into cUSDT and hands a fixed amount to the caller. It holds nothing between calls.
+- **Zama's host contracts** run the encrypted arithmetic, keep the access list that says who may use each encrypted value, and verify the key holders' signatures.
+
+### Zama's services
+
+The relayer takes encrypted inputs and decryption requests from the browser. The coprocessors do the encrypted computation the contracts ask for. The key holders decrypt, and only what the access list allows.
+
+## The life of a hunt
+
+<Mermaid
+  chart={`stateDiagram-v2
+  [*] --> Live: start, fee arrives and the treasure is drawn
+  Live --> Live: dig, up to six
+  Live --> Finished: finish, by the player or by anyone after the dig window
+  Finished --> RevealRequested: requestReveal, by anyone, 96 blocks after the finish
+  RevealRequested --> Revealed: confirmReveal, by anyone, with the key holders' signatures
+  RevealRequested --> RevealRequested: publish, by the player only
+  Revealed --> Revealed: publish, by the player only
+  Revealed --> [*]`}
+/>
+
+Every move not on this diagram reverts. A hunt number that was never created reverts on every function. The owner can pause new starts and nothing else: digs, finishes, payouts, reveals and publishing all keep working while paused.
+
+The third diagram, one hunt as a sequence of messages, is on [How it works](/docs/how-it-works).
+
+## How the site drives a hunt
+
+The game's rules for the browser live in one pure function, a reducer with no network code, covered by its own tests. It decides the next action from the chain's state in a fixed order: load the hunt, sign the permit if needed, open any clue that has landed, finish when due, send the player's dig, then the padding digs. The screen only renders what that function reports.
+
+Three rules in it exist for privacy, not for gameplay:
+
+- one contract call per transaction, never batched, so the shape of a hunt is the same for everyone;
+- every dig is encrypted afresh, including the padding ones;
+- the finish always goes alone.
+
+A write counts as done only when the game's own event is seen and the operation's success flag is true. The transaction being mined is not enough, because a sponsored bundle can succeed while the call inside it failed.
+
+## What runs where
+
+| Concern | Where it lives |
+| --- | --- |
+| Game rules, randomness, clue, prize | SoloHunt, on chain |
+| Money | cUSDT, on chain, amounts encrypted |
+| Who may decrypt what | Zama's access list, on chain |
+| Encrypting inputs, opening values | The browser, with Zama's SDK |
+| Keys for the player's wallet | Privy's secure hardware |
+| Fees | Privy's sponsorship |
+| Verifying a finished hunt | The visitor's browser, against the chain |
+| Game state on our servers | None |
+
+## Browser limits worth knowing
+
+- Encrypting in a browser runs on one thread: about 12 seconds for a square. The faster multi-threaded mode needs a browser setting that breaks Privy's wallet frame, so it is off.
+- The first hunt downloads Zama's public parameters, 4.6 MB, in about 3 seconds.
+- The game screens send a strict content security policy with a fresh nonce on every request. The landing page loads no wallet or chain code until its hunt log scrolls into view.

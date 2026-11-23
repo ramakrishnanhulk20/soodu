@@ -1,0 +1,7115 @@
+[
+  {
+    "t": 16,
+    "phase": "loading",
+    "status": null,
+    "error": null,
+    "player": null,
+    "isGuest": false,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": []
+  },
+  {
+    "t": 2360,
+    "phase": "signed-out",
+    "status": null,
+    "error": null,
+    "player": null,
+    "isGuest": false,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": []
+  },
+  {
+    "t": 2364,
+    "phase": "signing-in",
+    "status": null,
+    "error": null,
+    "player": null,
+    "isGuest": false,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": []
+  },
+  {
+    "t": 4039,
+    "phase": "loading",
+    "status": null,
+    "error": null,
+    "player": null,
+    "isGuest": false,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": []
+  },
+  {
+    "t": 4055,
+    "phase": "signing-in",
+    "status": null,
+    "error": null,
+    "player": null,
+    "isGuest": false,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      }
+    ]
+  },
+  {
+    "t": 4059,
+    "phase": "loading",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      }
+    ]
+  },
+  {
+    "t": 4067,
+    "phase": "loading",
+    "status": "Reading your game",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      }
+    ]
+  },
+  {
+    "t": 6596,
+    "phase": "ready",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      }
+    ]
+  },
+  {
+    "t": 6597,
+    "phase": "starting",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      }
+    ]
+  },
+  {
+    "t": 6600,
+    "phase": "starting",
+    "status": "Minting 100 test cUSDT",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      }
+    ]
+  },
+  {
+    "t": 22029,
+    "phase": "starting",
+    "status": "100 test cUSDT added",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      }
+    ]
+  },
+  {
+    "t": 22030,
+    "phase": "starting",
+    "status": "Sealing your entry fee",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      }
+    ]
+  },
+  {
+    "t": 44666,
+    "phase": "starting",
+    "status": "Starting your hunt",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      }
+    ]
+  },
+  {
+    "t": 56996,
+    "phase": "starting",
+    "status": "Hunt 22 started",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": false,
+    "balance": null,
+    "hunt": null,
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      }
+    ]
+  },
+  {
+    "t": 74157,
+    "phase": "digging",
+    "status": "Hunt 22 started",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 300,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 0
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      }
+    ]
+  },
+  {
+    "t": 74162,
+    "phase": "busy",
+    "status": "Sealing your square",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": null,
+          "status": "sealing",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 300,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 0
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      }
+    ]
+  },
+  {
+    "t": 82568,
+    "phase": "busy",
+    "status": "Digging",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": null,
+          "status": "sending",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 300,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 0
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      }
+    ]
+  },
+  {
+    "t": 94265,
+    "phase": "busy",
+    "status": "Waiting for the dig to settle",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": null,
+          "status": "settling",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 298,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 0
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      }
+    ]
+  },
+  {
+    "t": 105822,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 297,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 1
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      }
+    ]
+  },
+  {
+    "t": 105827,
+    "phase": "busy",
+    "status": "Reading your clue",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 297,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 1
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      }
+    ]
+  },
+  {
+    "t": 109712,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 297,
+      "canStop": true,
+      "hitIndex": null,
+      "shovel": 1
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      }
+    ]
+  },
+  {
+    "t": 109726,
+    "phase": "busy",
+    "status": "Sealing your square",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": null,
+          "status": "sealing",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 297,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 1
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      }
+    ]
+  },
+  {
+    "t": 126003,
+    "phase": "busy",
+    "status": "Digging",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": null,
+          "status": "sending",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 295,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 1
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      }
+    ]
+  },
+  {
+    "t": 141484,
+    "phase": "busy",
+    "status": "Waiting for the dig to settle",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": null,
+          "status": "settling",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 294,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 1
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      }
+    ]
+  },
+  {
+    "t": 152947,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 293,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 2
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      }
+    ]
+  },
+  {
+    "t": 152952,
+    "phase": "busy",
+    "status": "Reading your clue",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 293,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 2
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      }
+    ]
+  },
+  {
+    "t": 156884,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 293,
+      "canStop": true,
+      "hitIndex": null,
+      "shovel": 2
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      }
+    ]
+  },
+  {
+    "t": 156898,
+    "phase": "busy",
+    "status": "Sealing your square",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": null,
+          "status": "sealing",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 293,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 2
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      }
+    ]
+  },
+  {
+    "t": 173600,
+    "phase": "busy",
+    "status": "Digging",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": null,
+          "status": "sending",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 291,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 2
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      }
+    ]
+  },
+  {
+    "t": 189141,
+    "phase": "busy",
+    "status": "Waiting for the dig to settle",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": null,
+          "status": "settling",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 290,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 2
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      }
+    ]
+  },
+  {
+    "t": 200546,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 289,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 3
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      }
+    ]
+  },
+  {
+    "t": 200548,
+    "phase": "busy",
+    "status": "Reading your clue",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 289,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 3
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      }
+    ]
+  },
+  {
+    "t": 204483,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 289,
+      "canStop": true,
+      "hitIndex": null,
+      "shovel": 3
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      }
+    ]
+  },
+  {
+    "t": 204489,
+    "phase": "busy",
+    "status": "Sealing your square",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": null,
+          "status": "sealing",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 289,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 3
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      }
+    ]
+  },
+  {
+    "t": 221409,
+    "phase": "busy",
+    "status": "Digging",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": null,
+          "status": "sending",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 287,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 3
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      }
+    ]
+  },
+  {
+    "t": 237149,
+    "phase": "busy",
+    "status": "Waiting for the dig to settle",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": null,
+          "status": "settling",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 286,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 3
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      }
+    ]
+  },
+  {
+    "t": 250799,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 285,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 4
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      }
+    ]
+  },
+  {
+    "t": 250809,
+    "phase": "busy",
+    "status": "Reading your clue",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 285,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 4
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      }
+    ]
+  },
+  {
+    "t": 254705,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 284,
+      "canStop": true,
+      "hitIndex": null,
+      "shovel": 4
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      }
+    ]
+  },
+  {
+    "t": 254714,
+    "phase": "busy",
+    "status": "Sealing your square",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": null,
+          "status": "sealing",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 284,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 4
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      }
+    ]
+  },
+  {
+    "t": 263905,
+    "phase": "busy",
+    "status": "Digging",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": null,
+          "status": "sending",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 284,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 4
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      }
+    ]
+  },
+  {
+    "t": 272901,
+    "phase": "busy",
+    "status": "Waiting for the dig to settle",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": null,
+          "status": "settling",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 283,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 4
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      }
+    ]
+  },
+  {
+    "t": 284217,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 282,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 5
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      }
+    ]
+  },
+  {
+    "t": 284218,
+    "phase": "busy",
+    "status": "Reading your clue",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 282,
+      "canStop": false,
+      "hitIndex": null,
+      "shovel": 5
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      }
+    ]
+  },
+  {
+    "t": 288001,
+    "phase": "padding",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 282,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 5
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      }
+    ]
+  },
+  {
+    "t": 288001,
+    "phase": "padding",
+    "status": "Sealing your hunt: shovel 6 of 6",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 282,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 5
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      }
+    ]
+  },
+  {
+    "t": 298919,
+    "phase": "padding",
+    "status": "Sealing your hunt: shovel 6 of 6",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": null,
+          "status": "sealing",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 281,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 5
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      }
+    ]
+  },
+  {
+    "t": 307788,
+    "phase": "padding",
+    "status": "Sealing your hunt: shovel 6 of 6",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": null,
+          "status": "sending",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 280,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 5
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      }
+    ]
+  },
+  {
+    "t": 321003,
+    "phase": "padding",
+    "status": "Sealing your hunt: shovel 6 of 6",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": null,
+          "status": "settling",
+          "squareHandle": null,
+          "clueHandle": null,
+          "txHash": null
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 279,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 5
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      }
+    ]
+  },
+  {
+    "t": 334607,
+    "phase": "digging",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 278,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      }
+    ]
+  },
+  {
+    "t": 334610,
+    "phase": "busy",
+    "status": "Reading your clue",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": null,
+          "status": "opening",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 278,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      }
+    ]
+  },
+  {
+    "t": 338624,
+    "phase": "finishing",
+    "status": null,
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 277,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      },
+      {
+        "label": "open the clue",
+        "ms": 4016,
+        "at": 1794918591208
+      }
+    ]
+  },
+  {
+    "t": 338625,
+    "phase": "finishing",
+    "status": "Closing your hunt",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 277,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": null,
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      },
+      {
+        "label": "open the clue",
+        "ms": 4016,
+        "at": 1794918591208
+      }
+    ]
+  },
+  {
+    "t": 345321,
+    "phase": "finished",
+    "status": "You found it: 3 cUSDT is in your wallet",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 277,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": {
+      "huntId": "22",
+      "paid": true,
+      "prize": "3000000",
+      "payout": null
+    },
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      },
+      {
+        "label": "open the clue",
+        "ms": 4016,
+        "at": 1794918591208
+      },
+      {
+        "label": "SoloHunt.finish: send to mined",
+        "ms": 6128,
+        "at": 1794918595793
+      }
+    ]
+  },
+  {
+    "t": 345327,
+    "phase": "finished",
+    "status": "Opening your payout",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 277,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": {
+      "huntId": "22",
+      "paid": true,
+      "prize": "3000000",
+      "payout": null
+    },
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      },
+      {
+        "label": "open the clue",
+        "ms": 4016,
+        "at": 1794918591208
+      },
+      {
+        "label": "SoloHunt.finish: send to mined",
+        "ms": 6128,
+        "at": 1794918595793
+      }
+    ]
+  },
+  {
+    "t": 360281,
+    "phase": "finished",
+    "status": "You found it: 3 cUSDT is in your wallet",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 277,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": {
+      "huntId": "22",
+      "paid": true,
+      "prize": "3000000",
+      "payout": "3000000"
+    },
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      },
+      {
+        "label": "open the clue",
+        "ms": 4016,
+        "at": 1794918591208
+      },
+      {
+        "label": "SoloHunt.finish: send to mined",
+        "ms": 6128,
+        "at": 1794918595793
+      },
+      {
+        "label": "open the payout",
+        "ms": 3852,
+        "at": 1794918613029
+      }
+    ]
+  },
+  {
+    "t": 360281,
+    "phase": "finished",
+    "status": "Opening your balance",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": null,
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 277,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": {
+      "huntId": "22",
+      "paid": true,
+      "prize": "3000000",
+      "payout": "3000000"
+    },
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      },
+      {
+        "label": "open the clue",
+        "ms": 4016,
+        "at": 1794918591208
+      },
+      {
+        "label": "SoloHunt.finish: send to mined",
+        "ms": 6128,
+        "at": 1794918595793
+      },
+      {
+        "label": "open the payout",
+        "ms": 3852,
+        "at": 1794918613029
+      }
+    ]
+  },
+  {
+    "t": 364453,
+    "phase": "finished",
+    "status": "You found it: 3 cUSDT is in your wallet",
+    "error": null,
+    "player": "0xBB4A503bD14C8143f37B5B2C31a49368782Ad77A",
+    "isGuest": true,
+    "hasPermit": true,
+    "balance": "98000000",
+    "hunt": {
+      "id": "22",
+      "paid": true,
+      "digs": [
+        {
+          "index": 0,
+          "square": 70,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x351216e92e8eca0c0acbe83f39527931783f23df3b000000000000aa36a70200",
+          "clueHandle": "0xfbe4e8e386eb02d73c40f357c67339411e1e72fa85ff0000000000aa36a70200",
+          "txHash": "0xc65c9dd49a91e6ac5a8f3da0adb6dbd4c7843bff25dbb3f158976b5ba789219e"
+        },
+        {
+          "index": 1,
+          "square": 25,
+          "clue": 2,
+          "status": "done",
+          "squareHandle": "0x6c99f06c2640c3b4e33f4a792315b25bafd72a54a2000000000000aa36a70200",
+          "clueHandle": "0x4877fe4d620aafa7a009c7f73de633f9e233a1f541ff0000000000aa36a70200",
+          "txHash": "0x56e6e3181111944e71367606b08fd6d24c8d07069c924e14b6b6e5012b98280c"
+        },
+        {
+          "index": 2,
+          "square": 76,
+          "clue": 0,
+          "status": "done",
+          "squareHandle": "0x1b50f7f00b8adf9c462af848ffb103a53fc8a4588c000000000000aa36a70200",
+          "clueHandle": "0xcb8406a4be50842ee1248e0bf3a78379e69fe6a51bff0000000000aa36a70200",
+          "txHash": "0x456399c60cdcdb7706529e8b11d9dea9d21d6fe64853ba8383ff8b519d68c4c3"
+        },
+        {
+          "index": 3,
+          "square": 5,
+          "clue": 4,
+          "status": "done",
+          "squareHandle": "0x28f6dad634b1b99a600ace1d35ce1842b13ef064da000000000000aa36a70200",
+          "clueHandle": "0x16533a46ce80d4ab41ac0a2717f822bd2cf4acff93ff0000000000aa36a70200",
+          "txHash": "0xbeaf3a2e2cda42d80948377026f572196a4cf7837fe61e2d56a58c144e0b91e5"
+        },
+        {
+          "index": 4,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0x5e13f64dfe1c3c38ad36574dbd9efa63ca76c41c63000000000000aa36a70200",
+          "clueHandle": "0x1e0fcefaafaf566d4fc8e323ee16ee14a2bc48c144ff0000000000aa36a70200",
+          "txHash": "0x9c24aac5213d47afdf6beb1eeed125e4796d7064b4e0489efb24451fd042b09a"
+        },
+        {
+          "index": 5,
+          "square": 4,
+          "clue": 5,
+          "status": "done",
+          "squareHandle": "0xca484e491cf4c2c9a7b9d31c0f470d39ef3821d9d1000000000000aa36a70200",
+          "clueHandle": "0x784b8f9b3596cbf954bf33a1e94ab49433a49a420eff0000000000aa36a70200",
+          "txHash": "0x3849ab25db5331990e0e01b4d8de04662729034c16fc0c6220fb3a644dd3b61c"
+        }
+      ],
+      "deadlineBlock": "12154682",
+      "blocksLeft": 277,
+      "canStop": false,
+      "hitIndex": 4,
+      "shovel": 6
+    },
+    "result": {
+      "huntId": "22",
+      "paid": true,
+      "prize": "3000000",
+      "payout": "3000000"
+    },
+    "pendingClaims": [],
+    "timings": [
+      {
+        "label": "guest account",
+        "ms": 1684,
+        "at": 1794918258961
+      },
+      {
+        "label": "guest wallet and Zama SDK ready",
+        "ms": 1698,
+        "at": 1794918258961
+      },
+      {
+        "label": "Outfitter.outfit: send to mined",
+        "ms": 14855,
+        "at": 1794918263773
+      },
+      {
+        "label": "permit signature",
+        "ms": 895,
+        "at": 1794918279185
+      },
+      {
+        "label": "open balance",
+        "ms": 5021,
+        "at": 1794918280450
+      },
+      {
+        "label": "encrypt the fee (euint64)",
+        "ms": 15794,
+        "at": 1794918285471
+      },
+      {
+        "label": "cUSDT.confidentialTransferAndCall: send to mined",
+        "ms": 11760,
+        "at": 1794918301833
+      },
+      {
+        "label": "open the paid amount",
+        "ms": 3793,
+        "at": 1794918326964
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 7849,
+        "at": 1794918331319
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 11122,
+        "at": 1794918339743
+      },
+      {
+        "label": "open the clue",
+        "ms": 3888,
+        "at": 1794918362423
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 15719,
+        "at": 1794918366883
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14886,
+        "at": 1794918383197
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918409548
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16130,
+        "at": 1794918414070
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 14790,
+        "at": 1794918430951
+      },
+      {
+        "label": "open the clue",
+        "ms": 3936,
+        "at": 1794918457147
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 16338,
+        "at": 1794918461668
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 15036,
+        "at": 1794918478713
+      },
+      {
+        "label": "open the clue",
+        "ms": 3906,
+        "at": 1794918507400
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8640,
+        "at": 1794918511865
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 8428,
+        "at": 1794918521073
+      },
+      {
+        "label": "open the clue",
+        "ms": 3783,
+        "at": 1794918540818
+      },
+      {
+        "label": "padding wait",
+        "ms": 10916,
+        "at": 1794918544602
+      },
+      {
+        "label": "encrypt the square (euint8)",
+        "ms": 8286,
+        "at": 1794918556102
+      },
+      {
+        "label": "SoloHunt.dig: send to mined",
+        "ms": 12624,
+        "at": 1794918564979
+      },
+      {
+        "label": "open the clue",
+        "ms": 4016,
+        "at": 1794918591208
+      },
+      {
+        "label": "SoloHunt.finish: send to mined",
+        "ms": 6128,
+        "at": 1794918595793
+      },
+      {
+        "label": "open the payout",
+        "ms": 3852,
+        "at": 1794918613029
+      },
+      {
+        "label": "open balance",
+        "ms": 3820,
+        "at": 1794918617233
+      }
+    ]
+  }
+]

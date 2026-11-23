@@ -1,0 +1,70 @@
+---
+title: FAQ
+description: Short answers to what people ask first.
+---
+
+## Playing
+
+### Do I need a wallet or any crypto?
+
+No. **Play as guest** makes a wallet for you in a few seconds, your first hunt comes with 100 test cUSDT, and every network fee is paid for you.
+
+### Is the money real?
+
+No. Soodu runs on Sepolia, a test network. cUSDT there is a test token with no value.
+
+### Why does a dig take 40 seconds?
+
+Four things happen, and the ring on the square shows each one: your browser encrypts the square (about 10 seconds), the dig is mined on Sepolia (about 12), the site waits two blocks so the clue cannot be lost to a chain hiccup (about 12), and Zama's key holders open the clue for you (about 4).
+
+### Why does the game keep digging after I found the treasure?
+
+So nobody can tell that you found it. Every hunt ends with six digs. The extra ones go on a square you already dug and change nothing about your prize. See [What stays locked](/docs/what-stays-locked).
+
+### I closed the tab in the middle of a hunt. Is it lost?
+
+No. Open the game again in the same browser and it resumes. You have about 60 minutes from the start to use your shovels. After that anyone can close the hunt, and a prize you had already won is still paid to you.
+
+### Can I dig a square the island has darkened?
+
+Yes. A dark square cannot hold the treasure, but its clue still narrows things down. The screen reminds you before you spend the shovel.
+
+### What are the odds?
+
+The best possible play gets back 94.69% of what it puts in over many hunts. The bank's edge is at least 5.3% and it is the same for everyone. The numbers come from a solver, not an estimate. See [Fairness](/docs/fairness).
+
+## Trust
+
+### Can the team see where my treasure is?
+
+No. Zama's access list names the game contract as the only address that may use a hunt's treasure, and the contract has no code that reveals it early. We are not on that list. [Try to peek](/peek) checks this in front of you, including for the game owner's address.
+
+### Can the team change a treasure or a clue after the fact?
+
+No. The treasure is written once when the hunt starts. The contract cannot be upgraded. After the hunt, the treasure is published with Zama's signatures, and [Check a hunt](/hunt) recomputes every clue with the contract's own public rule.
+
+### How do I know a hunt was fair?
+
+Open it on [Check a hunt](/hunt). The page reads the chain and Zama's services from your browser, not from our servers, and ticks only what it has verified. If the player has not published the hunt, you can still check the treasure, and the digs stay private.
+
+### What can other people see about my hunt?
+
+That your address started a hunt, made six digs and finished, and when. Not where you dug, not what you were told, not whether you won. If you publish the hunt later, all of it becomes public, by your choice.
+
+### Who do I have to trust, then?
+
+Zama's protocol: its thirteen key holders, two thirds of whom can decrypt together, and its coprocessors. Zama, as the issuer of cUSDT, whose operators can open token balances. And Privy, which holds your wallet's key. The [Security](/docs/security) page lists every such assumption.
+
+## The project
+
+### Is Soodu audited?
+
+No. It has a written threat model and scripted attacks run by the team, and both are public. This project is not audited, endorsed or operated by Zama. Use at your own risk.
+
+### What does Soodu mean?
+
+It is Tamil for heat. The game is the children's game of hot and cold, played against a contract that cannot see the answer either.
+
+### Can I build my own client?
+
+Yes. The contracts are verified on Sepolia, and [Contracts and addresses](/docs/contracts) lists every function and event. A hunt needs nothing from this site.

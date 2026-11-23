@@ -1,0 +1,678 @@
+{
+  "chainId": 11155111,
+  "game": "0x99c4de5428523De28A268669B50BB8a431D7AD81",
+  "exportedAt": "2026-11-16T11:02:20.139Z",
+  "exportedAtBlock": 12146898,
+  "hunts": [
+    {
+      "id": 2,
+      "player": "0x187Fd7bF90833d865A8833944b84Fa96dC808858",
+      "startBlock": 12145155,
+      "finishBlock": 12145166,
+      "treasure": 122,
+      "treasureHandle": "0xfdb5126d2cf1f196699aed2868da06a1696beaa1c8ff0000000000aa36a70200",
+      "paid": true,
+      "paidHandle": "0x9d4db406cf72341ce663d77e95858377feaf63be34ff0000000000aa36a70000",
+      "winnings": 25000000,
+      "winningsHandle": "0x69d70ab1ea6a24ce39092cfe958707aa21bea7df13ff0000000000aa36a70500",
+      "firstHitIndex": 1,
+      "digs": [
+        {
+          "index": 0,
+          "square": 85,
+          "clue": 1,
+          "squareHandle": "0x735572b681bd6dbe5e31bab137b6787c2fe688d92f000000000000aa36a70200",
+          "clueHandle": "0x2823e81eb069b6e79e2caa764ea088c9de298d40b5ff0000000000aa36a70200",
+          "txHash": "0xa7af7ba5f83febbbf7af06eb683a177d8a98b3605878889a6bdff88dc1922f33",
+          "block": 12145158
+        },
+        {
+          "index": 1,
+          "square": 122,
+          "clue": 5,
+          "squareHandle": "0x9fbd0239cfe7121e69d5e6d4063234b39c98955405000000000000aa36a70200",
+          "clueHandle": "0xb8078797704d5fadeb9618f25fd5175aecb8d5e7bbff0000000000aa36a70200",
+          "txHash": "0x934fb0037892836e152725e62af99e4ccf19f557ca61eefbec68cb70a3d16f88",
+          "block": 12145159
+        },
+        {
+          "index": 2,
+          "square": 122,
+          "clue": 5,
+          "squareHandle": "0x4d0a7ca0e75bc5a5843c49963fe9a02b909056a967000000000000aa36a70200",
+          "clueHandle": "0xb48d018a2003089be80f55c94170ff65e95eaeb359ff0000000000aa36a70200",
+          "txHash": "0xe4836c99cf640f922f59b3b96674527075485db75fd08f7a38f2a22b8e15746e",
+          "block": 12145160
+        },
+        {
+          "index": 3,
+          "square": 122,
+          "clue": 5,
+          "squareHandle": "0x540813383c282d0287e2de434e61a88c288d69069b000000000000aa36a70200",
+          "clueHandle": "0x0e0b79eb6d0f4534d0afba44b1e677f3404b4e0609ff0000000000aa36a70200",
+          "txHash": "0x500bff843a3e616304a790815147882ec423b0476ad734d905af06805d91fb9d",
+          "block": 12145163
+        },
+        {
+          "index": 4,
+          "square": 122,
+          "clue": 5,
+          "squareHandle": "0xa79e9ae3992a0dd32f0e091db2af5112f119bde4c6000000000000aa36a70200",
+          "clueHandle": "0x61d20fe74b96bb0393ea7790723cc490470be5dbb9ff0000000000aa36a70200",
+          "txHash": "0xa71aac3bec41f22016e42037a560fd09d84621a48f5dcfb3d8dd28900dc1802b",
+          "block": 12145164
+        },
+        {
+          "index": 5,
+          "square": 122,
+          "clue": 5,
+          "squareHandle": "0xdbf8b321f0c04529e3eea788bcebfd0341b87d3806000000000000aa36a70200",
+          "clueHandle": "0x0063b9f5bfaf3d84adaee038b846ea48595d99f564ff0000000000aa36a70200",
+          "txHash": "0xacbf73327376131a0cd7044fe711de19e2bff0ea04bb5e2b57bd2f1794e1df03",
+          "block": 12145165
+        }
+      ],
+      "txs": {
+        "start": "0x7f959817aeb2b6409b5145cef1dd0631c07c800de072a49073525289588717b8",
+        "finish": "0x20fbfd30bcd03c70e9aaaea5d18cbebaeb559312c931051d33824385b4681006",
+        "requestReveal": "0xe09ef3ae99e6c60aa786f3fcf7310484e4ddf93c511cdbb9098a4629338518bf",
+        "confirmReveal": "0x18a99a4b7702490bb853a735be3909e168d4dd9df40755d029468602d34f5a03",
+        "publish": "0xf56cacc3086804a88f6e4fa0b6a636fb81d67ea6ed0f70ffc6d7d25275a2a661"
+      },
+      "proofHandles": [
+        "0xfdb5126d2cf1f196699aed2868da06a1696beaa1c8ff0000000000aa36a70200",
+        "0x735572b681bd6dbe5e31bab137b6787c2fe688d92f000000000000aa36a70200",
+        "0x9fbd0239cfe7121e69d5e6d4063234b39c98955405000000000000aa36a70200",
+        "0x4d0a7ca0e75bc5a5843c49963fe9a02b909056a967000000000000aa36a70200",
+        "0x540813383c282d0287e2de434e61a88c288d69069b000000000000aa36a70200",
+        "0xa79e9ae3992a0dd32f0e091db2af5112f119bde4c6000000000000aa36a70200",
+        "0xdbf8b321f0c04529e3eea788bcebfd0341b87d3806000000000000aa36a70200",
+        "0x2823e81eb069b6e79e2caa764ea088c9de298d40b5ff0000000000aa36a70200",
+        "0xb8078797704d5fadeb9618f25fd5175aecb8d5e7bbff0000000000aa36a70200",
+        "0xb48d018a2003089be80f55c94170ff65e95eaeb359ff0000000000aa36a70200",
+        "0x0e0b79eb6d0f4534d0afba44b1e677f3404b4e0609ff0000000000aa36a70200",
+        "0x61d20fe74b96bb0393ea7790723cc490470be5dbb9ff0000000000aa36a70200",
+        "0x0063b9f5bfaf3d84adaee038b846ea48595d99f564ff0000000000aa36a70200",
+        "0x9d4db406cf72341ce663d77e95858377feaf63be34ff0000000000aa36a70000",
+        "0x69d70ab1ea6a24ce39092cfe958707aa21bea7df13ff0000000000aa36a70500"
+      ],
+      "decryptionProof": "0x077a6f429894cd0e0aae40fc6dd56a3c5c56936189f433d88e264e3fda921f028f0a1c9660d07eb114e25571336b79fb316f57346c0bbe0ef12b7fd1f4a15595981b049c58c89b9fa01234d492cb7cbcf771f1e3abe3a4dace641536d42d38e67e7308f57cf8cbcf5417a5d64e65b0a86649a37af6d0b76d7df402cfaa633ca732e31c2b8ae8aee7d8ba1084a34ec4525cbfeaaf5d2df265c39192cbd280a9f65cb90142ced56aa7ad2d1d4bcbba4009c5d82d432872485e0986e8d61d0078d50a8fb61b72a33a6da9d9d89ecea0e427c49d19bebe57489c8450fac212b33c93ef1643f8297aaad4bf7d606db2b35e9a22c2abbd808a5ca25bf3ff2cf56a9806c608acae1bf49fae377f5894645b5232e0ca9c0ac38756cc0ad513beaa03979985f796bf405f5a66459e6292a8615728f9184017206c9422fb7446b32aea064725a58b91221c45f19a199ae230ecddde910ccee0112f5016b8ed162413c26aa5289844fea5f36ed980416097b8c5344631e36c74d7bd59653fdc195acb967b7d25bf09c7f6971b85d3fe99f4d9a3782adbd99a5eb139fe8fd4c130cd8fac902969d9cb84849fe945f6bf5a353e48ba017c72cd0581a972410e8fe4484eb3a33734c2f9140fcc751b010700000000000000000000000000000000000000000000000000000000000001",
+      "proof": {
+        "verifiedOnChain": true,
+        "kmsVerifier": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+        "atBlock": 12146901
+      }
+    },
+    {
+      "id": 3,
+      "player": "0x187Fd7bF90833d865A8833944b84Fa96dC808858",
+      "startBlock": 12145384,
+      "finishBlock": 12145395,
+      "treasure": 229,
+      "treasureHandle": "0xf8878503af3cc12f43a01dcf029c8f33da1d883fa1ff0000000000aa36a70200",
+      "paid": true,
+      "paidHandle": "0x3f3e5cda6f3da81fbb30daacf9ef51d6e87c1b28dbff0000000000aa36a70000",
+      "winnings": 6000000,
+      "winningsHandle": "0xd0d836e22e870870f4d5190ba1808e0d349c1b04dfff0000000000aa36a70500",
+      "firstHitIndex": 3,
+      "digs": [
+        {
+          "index": 0,
+          "square": 85,
+          "clue": 1,
+          "squareHandle": "0x6bb6a14d77a50a134d634e1963ca27511b4b95d9e1000000000000aa36a70200",
+          "clueHandle": "0xea12001fc6bec8d8e04654c69c50617150d71aff7bff0000000000aa36a70200",
+          "txHash": "0x003d6128ee44ce67206409488a083c21444f901a0f3aca85c7dbcdf4088c06d5",
+          "block": 12145387
+        },
+        {
+          "index": 1,
+          "square": 122,
+          "clue": 0,
+          "squareHandle": "0xcdafb3877191d944de978261dbfa1d9dbc96089557000000000000aa36a70200",
+          "clueHandle": "0x3571bfbb27dd7a142f7008d10a39e7e5d3a87ac5f1ff0000000000aa36a70200",
+          "txHash": "0xecc9d0b21c3e80ac2df6e1174a130c8cefd9c110aceb271a9be0998343396fcc",
+          "block": 12145389
+        },
+        {
+          "index": 2,
+          "square": 178,
+          "clue": 2,
+          "squareHandle": "0xa7656ae16006687a401f7172662bd88fca6cece5f2000000000000aa36a70200",
+          "clueHandle": "0x8bd5bfa332b20e9bbb83c6073e3222dd28df74364aff0000000000aa36a70200",
+          "txHash": "0x24694675630763c72565d17861b865eaab3778f40f5ea76dd6c5071bd0170bde",
+          "block": 12145391
+        },
+        {
+          "index": 3,
+          "square": 229,
+          "clue": 5,
+          "squareHandle": "0xce2bfe0ea4c8b8585ba4d53601969c84400e781496000000000000aa36a70200",
+          "clueHandle": "0xae55ebd0f5b8248aee8f8ab8995a54c921b37c56efff0000000000aa36a70200",
+          "txHash": "0x648b9df47ad514249e8aa278a00e702129c572ed3a4d55c2552b4a235c0bd4aa",
+          "block": 12145392
+        },
+        {
+          "index": 4,
+          "square": 229,
+          "clue": 5,
+          "squareHandle": "0x431a2f615544402bad1c391143e245d20a6a7e4556000000000000aa36a70200",
+          "clueHandle": "0xc25cdc38977b6a1410d39d715b10d02fb5659bd506ff0000000000aa36a70200",
+          "txHash": "0xaf9233dfe0c578acac9912b46c5e3a7cabcceee812643e852c048ee43b04b46a",
+          "block": 12145393
+        },
+        {
+          "index": 5,
+          "square": 229,
+          "clue": 5,
+          "squareHandle": "0x97ce8b9c08fcf5bc347a7181e7c603f3614be0dda5000000000000aa36a70200",
+          "clueHandle": "0xb28476063ffbacbfa7358dabbc57500957d44b6309ff0000000000aa36a70200",
+          "txHash": "0x219e76831e385735b371f9c7c12f7819a4a093b65695bd39bebec5f7953cf84a",
+          "block": 12145394
+        }
+      ],
+      "txs": {
+        "start": "0x999531d6521d6df1f4dee9e5c91a1aa6cde81cfa7580311786e60e07f61d967f",
+        "finish": "0x63b0f631e5463c00fa384e5b567521ab5f73b872de7ab58634e4173b1bde864d",
+        "requestReveal": "0xa48038219fe0c8a389bac4d0a0f4806204f44b4feb8afea1b3c08e6e780c094b",
+        "confirmReveal": "0x9bd545d2a61229bc15ea73f8516752852feb83a628f18aaf12c2330d63f3b6f9",
+        "publish": "0xfb210b79697840ad5d427b3b2140cc948bdd44cc5023556d9ac42b7486601b9f"
+      },
+      "proofHandles": [
+        "0xf8878503af3cc12f43a01dcf029c8f33da1d883fa1ff0000000000aa36a70200",
+        "0x6bb6a14d77a50a134d634e1963ca27511b4b95d9e1000000000000aa36a70200",
+        "0xcdafb3877191d944de978261dbfa1d9dbc96089557000000000000aa36a70200",
+        "0xa7656ae16006687a401f7172662bd88fca6cece5f2000000000000aa36a70200",
+        "0xce2bfe0ea4c8b8585ba4d53601969c84400e781496000000000000aa36a70200",
+        "0x431a2f615544402bad1c391143e245d20a6a7e4556000000000000aa36a70200",
+        "0x97ce8b9c08fcf5bc347a7181e7c603f3614be0dda5000000000000aa36a70200",
+        "0xea12001fc6bec8d8e04654c69c50617150d71aff7bff0000000000aa36a70200",
+        "0x3571bfbb27dd7a142f7008d10a39e7e5d3a87ac5f1ff0000000000aa36a70200",
+        "0x8bd5bfa332b20e9bbb83c6073e3222dd28df74364aff0000000000aa36a70200",
+        "0xae55ebd0f5b8248aee8f8ab8995a54c921b37c56efff0000000000aa36a70200",
+        "0xc25cdc38977b6a1410d39d715b10d02fb5659bd506ff0000000000aa36a70200",
+        "0xb28476063ffbacbfa7358dabbc57500957d44b6309ff0000000000aa36a70200",
+        "0x3f3e5cda6f3da81fbb30daacf9ef51d6e87c1b28dbff0000000000aa36a70000",
+        "0xd0d836e22e870870f4d5190ba1808e0d349c1b04dfff0000000000aa36a70500"
+      ],
+      "decryptionProof": "0x07188cdad3a33acb549772c4406f738b23b4c339a42c7c57024b069c3e9442931974951e7263bfd8917161d9d45ebbef1410dd262b52fc81067fb7281add91d0961c3729b670c9c07bd3b64d04cee646ab9cb8ad2812c4c733931b7eca4b0cc638002f921813925c9cd0f1af3fc28cf45d65f70336efd7626784934f9fe87f20e4391bfbd8952cce42975394326bef2f407cc84e9d9ad02758d28a498f9850311690eb010edd0a964d9798b6802d6ec38c3091a9a5a495b2579fa0c5d357fb36ac316e1b26e88dc84c2bb54b1bb31dced2298c50b8c9cae5c826956afa59ca14f165b30f61bee71378c9f023781077cec8eec549b6738d8cc99280a8eff2fe612df9ba881c5ab084f3c5444b28bef11ed1fb0e1c2daf0ec31c59fb4e8ba2751f4475f1231c7a9bdd21b012e026c7208114a424bd1496db463e73bf01f2ce515581645db4951b41190b04c65dd5cdda59a5765807d08fc6461751b5d143731fc086339369baa07df267baba033b70e23004bd92ed15c2fa07b7455a197b1ee54be8db9228f00d1cb6a9c5a29d1eede19b098b91fb04941dd3eafa8cc2536426ab1b2b6589954ac7210e27e31916a65fb56f58ad38ab85f538a8907f54daccc187ceccfea7315a651b010700000000000000000000000000000000000000000000000000000000000001",
+      "proof": {
+        "verifiedOnChain": true,
+        "kmsVerifier": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+        "atBlock": 12146901
+      }
+    },
+    {
+      "id": 4,
+      "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+      "startBlock": 12145570,
+      "finishBlock": 12145574,
+      "treasure": 185,
+      "treasureHandle": "0x1162a426cbc75b4ef77b7444b1fb334d1b2b7d7190ff0000000000aa36a70200",
+      "paid": false,
+      "paidHandle": "0xb638a25f45f54feaaa2ebf57b899ae186e17267bf2ff0000000000aa36a70000",
+      "winnings": 0,
+      "winningsHandle": "0x02a9ce58c090476fc67d6d6296c6c4decb88e5fe1fff0000000000aa36a70500",
+      "firstHitIndex": null,
+      "digs": [],
+      "txs": {
+        "start": "0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2",
+        "finish": "0x722e7a1a0df5499aae054fee1ebf291eacbad26879b5b074d865fd8f09cfdc2e",
+        "requestReveal": "0xc1bf4dd912294242625cd8a5144db16093b91e74fa3549572978539439eed538",
+        "confirmReveal": "0xa46ae5c50e489f9cdeaff0a92094629274c116d9a0ae6ea76da8a8656edce0c0",
+        "publish": "0x3fa2effc8a8c9740f1b7373f93c2b0b01739e7aaaf1820a0fcbec4042d47c081"
+      },
+      "proofHandles": [
+        "0x1162a426cbc75b4ef77b7444b1fb334d1b2b7d7190ff0000000000aa36a70200",
+        "0xb638a25f45f54feaaa2ebf57b899ae186e17267bf2ff0000000000aa36a70000",
+        "0x02a9ce58c090476fc67d6d6296c6c4decb88e5fe1fff0000000000aa36a70500"
+      ],
+      "decryptionProof": "0x07a5291b3b5fb543fe6a3e28df3a0bddd0af1a042abab556fa703dd0771174613146bc6e9c9d71d5e65e40afcb2abf2423ca335a0b270e89d7925188b490783ae91c91f8c997b3899f7c618c0e909d201f2fcecb94d3e88350e5e268e3b313eac7364d0510226ddec0c34b82f390ed0d6e513b12f9a39cc8b65494813bc3fd6dcb951cc0deb155df4adf2073898ec25c5e2642248be861c4d1031b79f09a28401934d51603047bbe36fae986d9f41c8aabc54e23ae9a398efe7046f8b8346b9149ee8b1c5fed0fbb649944735f3117affb113a8b235c2fd7ce634e0b1d0cc1005664132e2b19ad48e5606286541afef62a4a1ce0532a9f8e8e70c32558e53c64ccb4eb651c427d7473eaeb58a0ca12be8330b8d5de69cce4928269961df99be762b8c2f775196ba05433065ab93a59a41b98ad43469cf56760630eec3016f3d390338eb5911b711b1f815a56ed02219e36601b144cff829d4c636561e62c01e90af0ab337f21662658f963ba4816989d372f31e5218b81d2e259354ab6f33064b32597bf21721ca7d04ab0885892ea83a5d23529f693980fd363d000458db9ac241b730fbff9461d2ea10bd797f9abf102be7a0902191ed2abb7d7f8b333ed8e750113771c44e11b010700000000000000000000000000000000000000000000000000000000000001",
+      "proof": {
+        "verifiedOnChain": true,
+        "kmsVerifier": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+        "atBlock": 12146903
+      }
+    },
+    {
+      "id": 7,
+      "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+      "startBlock": 12145587,
+      "finishBlock": 12145592,
+      "treasure": 186,
+      "treasureHandle": "0xfc7df037fed3c3a23ec01bdcf27437f98ee8797744ff0000000000aa36a70200",
+      "paid": false,
+      "paidHandle": "0x86efcc09c1a023b65f53887cb865d36a7f802b1beaff0000000000aa36a70000",
+      "winnings": 0,
+      "winningsHandle": "0x999620501c5b607892b2ec4251389cee7be249cb3cff0000000000aa36a70500",
+      "firstHitIndex": null,
+      "digs": [
+        {
+          "index": 0,
+          "square": 156,
+          "clue": 7,
+          "squareHandle": "0x521c2ada344c52cd3f2e0d4420fcd16740b01bc313000000000000aa36a70200",
+          "clueHandle": "0x28d9eb49da45931ebc4141fb78f2859d9c558f4ac1ff0000000000aa36a70200",
+          "txHash": "0xb4fec63d45240a1e698040aedd502b70b298205ba19056389428e736bc71809a",
+          "block": 12145590
+        }
+      ],
+      "txs": {
+        "start": "0x9e9a44caccc042bbefbe3eebf8a716326ba65c26092428434ba65ff1a600a4f3",
+        "finish": "0xb76f0199b9a7f37a59b4aee42cb221676c51345f9009926dc58923f3749c65c6",
+        "requestReveal": "0x14bf29c42a734da899aa0ca9fdfeb90f337abb4cf52b5c6f52d1a8c5f268794d",
+        "confirmReveal": "0xecae381bbba281ba88b2204503e556c43d1e90904363f4266c3cca2e6c84fa47",
+        "publish": "0xec581ee22359e8f370a84944c2fee0c492ea8dd41b5302861b5764fb69c58576"
+      },
+      "proofHandles": [
+        "0xfc7df037fed3c3a23ec01bdcf27437f98ee8797744ff0000000000aa36a70200",
+        "0x521c2ada344c52cd3f2e0d4420fcd16740b01bc313000000000000aa36a70200",
+        "0x28d9eb49da45931ebc4141fb78f2859d9c558f4ac1ff0000000000aa36a70200",
+        "0x86efcc09c1a023b65f53887cb865d36a7f802b1beaff0000000000aa36a70000",
+        "0x999620501c5b607892b2ec4251389cee7be249cb3cff0000000000aa36a70500"
+      ],
+      "decryptionProof": "0x07ba8b1ad24ffce97ff6cb924606fa86d758662e1ad9550e76eb1d5e5dc17327f15d0e7ce95638f304bbd7181c4d87ef248c1f2d6704c157ba47e8a3b83d5b75921b26e24a5711f89dad00e253e1151e4a6a60e2acd1e6267aef7333ab9a3568a89a687527c15979754481c7d043ff57460894bb5a632c661ea9e7a1b5d9ce10611b1c9456114037903462543bab4eb0e5798a0f0ac6650a68597b514b13cfd8448cc03f3e7ac0fd793d96af9aaeaacd61d053aa55e0af13f0a9436d08479d670f162a1b4880cbe749fa21f18d00b8a205f6749038ec4bb89823c7ad4d6b3b21d35175e32cab448ba0b88e908dbc5825cb28143909e3a96da121de7942fd3aeb7eec923e1b95f931ef6b88a834475d79c95bc556857a68d0cc64261cd04e972e03f2589ceb5cf5f6b7e28525d760431e576862773e45589ce7f60fe6318c834300b0b4a1831c857f12a54df644a37b3f34719d891ae140c4a4d95f7030ef3134d4720fabba5379955a94f8b30c261ac3ddc2431add4913bc48e1a258ab31231a32ba337c80e21cd245abb1c93d95b6a65574405134fe04c570a255156122c9d02c6d9b8960dd2e431cc0a9bf582abbe597e366d9b4b7413e07ef838abf1a0d4ddcf50bf231eb031c010700000000000000000000000000000000000000000000000000000000000001",
+      "proof": {
+        "verifiedOnChain": true,
+        "kmsVerifier": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+        "atBlock": 12146903
+      }
+    },
+    {
+      "id": 8,
+      "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+      "startBlock": 12145594,
+      "finishBlock": 12145742,
+      "treasure": 17,
+      "treasureHandle": "0xea6e26981a8b6c5cee602c79e797cbab7fafc9cd6bff0000000000aa36a70200",
+      "paid": true,
+      "paidHandle": "0x5200656faac5700256b2987cdfbae4a39b52faa885ff0000000000aa36a70000",
+      "winnings": 1000000,
+      "winningsHandle": "0xa370194fc007415219e0fa6cfb624071a44e798bf3ff0000000000aa36a70500",
+      "firstHitIndex": 5,
+      "digs": [
+        {
+          "index": 0,
+          "square": 85,
+          "clue": 1,
+          "squareHandle": "0xd93e289df0e876fe47672b4fd278fd304a2c205a38000000000000aa36a70200",
+          "clueHandle": "0x0a24833e9c21228651b33a1be7d181047f7d1c4a51ff0000000000aa36a70200",
+          "txHash": "0x85726ac28a1d602e105a2ddede04ed9d23ccd26dba95e67c72fe2c7394ef3181",
+          "block": 12145612
+        },
+        {
+          "index": 1,
+          "square": 122,
+          "clue": 0,
+          "squareHandle": "0xc341faf435217104fcf64de3c5836204e35f198f8f000000000000aa36a70200",
+          "clueHandle": "0x989678d4418918397fef0ec3189274ea2c8f05d09cff0000000000aa36a70200",
+          "txHash": "0x669420ee78f0381d142c7e2ae75179c270e60aa72989c4ce3b86c61f7667c96c",
+          "block": 12145636
+        },
+        {
+          "index": 2,
+          "square": 178,
+          "clue": 0,
+          "squareHandle": "0x68e29970bef1bc320a81a32b5095549a1af3ffd15d000000000000aa36a70200",
+          "clueHandle": "0x047a65fa7c1a2736a0d40ea74d5c2475afc6884253ff0000000000aa36a70200",
+          "txHash": "0x445ccd633e32a6259109098d985953cca786f77bfa6810d6c4e16853f3761323",
+          "block": 12145638
+        },
+        {
+          "index": 3,
+          "square": 2,
+          "clue": 3,
+          "squareHandle": "0x6df828bff191cab712c044377fb6c84152d8ab830c000000000000aa36a70200",
+          "clueHandle": "0x815a9385e94ca3a3814f0746067777c993c45f2b8eff0000000000aa36a70200",
+          "txHash": "0x8306a5be9f901b443aa27f8adf2a7e1144604305e1c0c54f6d4f4d02e974abe3",
+          "block": 12145640
+        },
+        {
+          "index": 4,
+          "square": 0,
+          "clue": 3,
+          "squareHandle": "0x6a6dcb0cc9a4251111ed6f57c9a3a9e63284121582000000000000aa36a70200",
+          "clueHandle": "0x020833a7f8a0759817770fe08e5f1e04b4d70b3758ff0000000000aa36a70200",
+          "txHash": "0x2cef12ef1787526f10d843000bbe0498f52b9a2ec7b415592b6fc9a449555677",
+          "block": 12145644
+        },
+        {
+          "index": 5,
+          "square": 17,
+          "clue": 5,
+          "squareHandle": "0x96dfe16d5109b951a1da7b49079c58f558541ed777000000000000aa36a70200",
+          "clueHandle": "0x311271a7658f8f6e60e477924d42052fc5f455151aff0000000000aa36a70200",
+          "txHash": "0x92ded3d75d0c4fa8b46a61d46c7673ff70123d348351aa086b51eb143c7a9b26",
+          "block": 12145648
+        }
+      ],
+      "txs": {
+        "start": "0x4893b7166ba316acdfc805f1f461ef6807ee957e491c01669919f8131272ac7e",
+        "finish": "0x12b468768a02cc957b8d31384bf854c214cc897b8b256eaa24661400badff066",
+        "requestReveal": "0x52edaa4e53c16e8a5df0c0293aa54ec6a8e4337ab32eb05f285700cfe5efddfa",
+        "confirmReveal": "0x304130579ca33e61bb5e02237ed01e8f80138baba1acfd6c76d584ad8904d3ec",
+        "publish": "0x60732a1daab1e591e46b38af64caeee1701fb0b9c68bebebbfd9e24962d52535"
+      },
+      "proofHandles": [
+        "0xea6e26981a8b6c5cee602c79e797cbab7fafc9cd6bff0000000000aa36a70200",
+        "0xd93e289df0e876fe47672b4fd278fd304a2c205a38000000000000aa36a70200",
+        "0xc341faf435217104fcf64de3c5836204e35f198f8f000000000000aa36a70200",
+        "0x68e29970bef1bc320a81a32b5095549a1af3ffd15d000000000000aa36a70200",
+        "0x6df828bff191cab712c044377fb6c84152d8ab830c000000000000aa36a70200",
+        "0x6a6dcb0cc9a4251111ed6f57c9a3a9e63284121582000000000000aa36a70200",
+        "0x96dfe16d5109b951a1da7b49079c58f558541ed777000000000000aa36a70200",
+        "0x0a24833e9c21228651b33a1be7d181047f7d1c4a51ff0000000000aa36a70200",
+        "0x989678d4418918397fef0ec3189274ea2c8f05d09cff0000000000aa36a70200",
+        "0x047a65fa7c1a2736a0d40ea74d5c2475afc6884253ff0000000000aa36a70200",
+        "0x815a9385e94ca3a3814f0746067777c993c45f2b8eff0000000000aa36a70200",
+        "0x020833a7f8a0759817770fe08e5f1e04b4d70b3758ff0000000000aa36a70200",
+        "0x311271a7658f8f6e60e477924d42052fc5f455151aff0000000000aa36a70200",
+        "0x5200656faac5700256b2987cdfbae4a39b52faa885ff0000000000aa36a70000",
+        "0xa370194fc007415219e0fa6cfb624071a44e798bf3ff0000000000aa36a70500"
+      ],
+      "decryptionProof": "0x070fb4681bbba643f8013e97f6f005dd2150100a9c2faf69f4c6d90c9a631fbe3140c59fb1d55d8a68d24ab8cc5e8a2782cd1e1e2dd113bf81b8d40af7fee31a6a1ce17851126d5d6e37760cb352fd01eb0f641d53679a2fee4bf594dc9590ede9fe4b8a8801751823884f8b43beea2ea0f6aa30cb54993ebade8e750860dd225dab1c9b0ef589f1c40c7b218712429b75f34bdc6d9e6b37f6c16be5ce2f9df6f7ed205676d7f9477223d7253c045fef23398e90b48d965274423753f671075fe1d4731b0049d5dff5598fdaa2655ab0f4c5c0080724e6d901b7af47963620971c050fc02b52a8f5e89e8a30d97734b5cc88bdb9f36097d6495d6f2b9cb35439aca590a01be092ff6775c0b3a89295a55f5185dac6ff490d2c445dbd7ea2f333f58b97e27474f8f9be94303106aedb3ff5635ef9d8209fd042dbf168053a92b33e68cd94d31c8a3994e04eb666b2456568072d7c7e685ac567579a8ece51b5fd4615b83a76967a191a5a64babdb7c0cfb9c0734bd3aad6807e6c289141265a7aa06daf61bf9c1b64ec51be5d87b1e888928b969bb3896a91ff4b39e7cccca72e01c648b3b3c20a7c77cbd9eed3f4d36886459f977e1cb410fd58a49f94252868c6bfd646aa945b1b010700000000000000000000000000000000000000000000000000000000000001",
+      "proof": {
+        "verifiedOnChain": true,
+        "kmsVerifier": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+        "atBlock": 12146903
+      }
+    },
+    {
+      "id": 9,
+      "player": "0xc8BB66d7bAD25899161C2a0Df3aAB8715719ec0e",
+      "startBlock": 12145602,
+      "finishBlock": 12145612,
+      "treasure": 67,
+      "treasureHandle": "0x4c955044716c120982cef01d83c0c8f7ef5bc08600ff0000000000aa36a70200",
+      "paid": true,
+      "paidHandle": "0xdaea5a6d9b17ee2d651fda15f1cafdc4f076bfc07fff0000000000aa36a70000",
+      "winnings": 6000000,
+      "winningsHandle": "0x234757a22ec1f953adca4ce1c878ac70c51c9b030cff0000000000aa36a70500",
+      "firstHitIndex": 3,
+      "digs": [
+        {
+          "index": 0,
+          "square": 85,
+          "clue": 3,
+          "squareHandle": "0x8ff30edf19e025fdea360e3bd4a5a7ee3411974978000000000000aa36a70200",
+          "clueHandle": "0xa31494e8b6166a7626b0487d87a7cf5d0b92afb225ff0000000000aa36a70200",
+          "txHash": "0x67a5c8463eb508a19c1a33abfd8c7e89f7e716559a3f756b2e620632310c5bc6",
+          "block": 12145604
+        },
+        {
+          "index": 1,
+          "square": 51,
+          "clue": 4,
+          "squareHandle": "0xbfa13dbacd6feda5faf4df950aec5bc7c55559462e000000000000aa36a70200",
+          "clueHandle": "0xff5c385ac40355dadefe286f3aca51ff5769013e15ff0000000000aa36a70200",
+          "txHash": "0x8458a972ca19aa8d58d761115919c3cdfa5c07387cb9b1095e6252d7881f7921",
+          "block": 12145606
+        },
+        {
+          "index": 2,
+          "square": 52,
+          "clue": 3,
+          "squareHandle": "0xcb3c74224686cce15d1077a2f119c1787763bf31a2000000000000aa36a70200",
+          "clueHandle": "0x32cd06a6da1e30c221baff076bbf907f5485056eb8ff0000000000aa36a70200",
+          "txHash": "0xe4b22e195d62d691c6223069633ecb98ce3d41caf91c51a1ecc0c991f0fe8532",
+          "block": 12145608
+        },
+        {
+          "index": 3,
+          "square": 67,
+          "clue": 5,
+          "squareHandle": "0x86e3111292740954adb8477babc472b93d53a30160000000000000aa36a70200",
+          "clueHandle": "0x929ed2224ed5a349b5bbebcda5d78bbefcf986f45dff0000000000aa36a70200",
+          "txHash": "0x8f5c1f90270fcb51be962c878a38869e54df43c6eb321177c5a4d549ef16201c",
+          "block": 12145609
+        },
+        {
+          "index": 4,
+          "square": 67,
+          "clue": 5,
+          "squareHandle": "0x8e35fa44a96ee51ca13be75d70fd571c7037f11c6e000000000000aa36a70200",
+          "clueHandle": "0xb00b33d6caf9da105b4f569b8a315d7d94688aa319ff0000000000aa36a70200",
+          "txHash": "0xcde0881465d1265543138b60e71f30336ec3b4acdc198384744b49752a8401d2",
+          "block": 12145610
+        },
+        {
+          "index": 5,
+          "square": 67,
+          "clue": 5,
+          "squareHandle": "0x7b19fd97bfe8fa903ac97c14df079479d182b6d127000000000000aa36a70200",
+          "clueHandle": "0x55a99fd3deb2674d4b17d9800faf94a5796c9b8a09ff0000000000aa36a70200",
+          "txHash": "0xeac7f3ebfd173a55bb2181686cc64396377fbae805acf8c400ef4ce1af16ceff",
+          "block": 12145611
+        }
+      ],
+      "txs": {
+        "start": "0xa9b8de972a2cb14bce32c69491643b74b996047d3cf0487c7da0fd24f16c7a1d",
+        "finish": "0xb035e8d6cb549be7f7707186e26285260d85e0f5df45d38f952220368e3ca17e",
+        "requestReveal": "0xd2f7486b387d54a62cf3ed24f3c2d8156b47b32350c76979e0433fba0577bcb7",
+        "confirmReveal": "0xe7291bca5b0a495516ac9c18790f380556dcb18c15327ba01c7a5b6c296fcea8",
+        "publish": "0x4b6c34e84f86956e1bbd7990fbc93acfd962a64cdc59a727aa4faabb1bfcf7fa"
+      },
+      "proofHandles": [
+        "0x4c955044716c120982cef01d83c0c8f7ef5bc08600ff0000000000aa36a70200",
+        "0x8ff30edf19e025fdea360e3bd4a5a7ee3411974978000000000000aa36a70200",
+        "0xbfa13dbacd6feda5faf4df950aec5bc7c55559462e000000000000aa36a70200",
+        "0xcb3c74224686cce15d1077a2f119c1787763bf31a2000000000000aa36a70200",
+        "0x86e3111292740954adb8477babc472b93d53a30160000000000000aa36a70200",
+        "0x8e35fa44a96ee51ca13be75d70fd571c7037f11c6e000000000000aa36a70200",
+        "0x7b19fd97bfe8fa903ac97c14df079479d182b6d127000000000000aa36a70200",
+        "0xa31494e8b6166a7626b0487d87a7cf5d0b92afb225ff0000000000aa36a70200",
+        "0xff5c385ac40355dadefe286f3aca51ff5769013e15ff0000000000aa36a70200",
+        "0x32cd06a6da1e30c221baff076bbf907f5485056eb8ff0000000000aa36a70200",
+        "0x929ed2224ed5a349b5bbebcda5d78bbefcf986f45dff0000000000aa36a70200",
+        "0xb00b33d6caf9da105b4f569b8a315d7d94688aa319ff0000000000aa36a70200",
+        "0x55a99fd3deb2674d4b17d9800faf94a5796c9b8a09ff0000000000aa36a70200",
+        "0xdaea5a6d9b17ee2d651fda15f1cafdc4f076bfc07fff0000000000aa36a70000",
+        "0x234757a22ec1f953adca4ce1c878ac70c51c9b030cff0000000000aa36a70500"
+      ],
+      "decryptionProof": "0x073bbf634e52fd366138d0f8a2e96db93e53b578db554ed94bb024a3009153cb9f5ad49aed10475344f6206e72e6ad0ea7721260efa1bdb69a9bdece51a85274a61b4e6fad02dd22f860aa53808e037081dcff67abaf88f475b47318444bacbe56af3a0de2669bfb00a141e34d59f70fb144bc843ea917ca60dcf6e8fae7f3b8fe121c4bd4e09ca5daf8f034e4b91fcbdfdd59226bde6b22c3111f4f977033cd47cfec0a171ca31870c29ab8060b3634f1db03e1bffd0afa87033f054922f32744499e1ca8064adeeec1b7ee4f783f5aece421e599b6bc7221f92dadd720d4d7ae40364c27726a0535a54515e1106f39ba3ac9bbf6739e611d4739bb1136a257bde3755b1b23fcad8edb24984f5676d061841f90aa5c3b19cd14e728b0091d44128c8e76030777eeae8826c1ce8923345306958230f39d43dd171a05a6db60956836ebcf511b6f992212e42ec71455781b7325f1272fb50d1c85fd3a136fc4ff4855ebb9db4554eb3815d8430a93795335f98bc0af4e88a0f83995627604c5b6fbf1bd59043c1c0691dd2557e5e12b39a1bacf49fa38d197f0e6a25a23125a095e2098c635a20e1f96e806be3fea492a8b9d1b8032974f19acee7a43ce61d7987c5bc2bd59a23f1b010700000000000000000000000000000000000000000000000000000000000001",
+      "proof": {
+        "verifiedOnChain": true,
+        "kmsVerifier": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+        "atBlock": 12146904
+      }
+    },
+    {
+      "id": 10,
+      "player": "0xca058F69D6B2854fDca67A807FF74Ac0C03061F3",
+      "startBlock": 12145614,
+      "finishBlock": 12145624,
+      "treasure": 45,
+      "treasureHandle": "0x5da9ff1b260e0e64845e30a107726d39339df55785ff0000000000aa36a70200",
+      "paid": true,
+      "paidHandle": "0xd7779fe66416b4675dafd5d3f9fbf85f2d00115c19ff0000000000aa36a70000",
+      "winnings": 1000000,
+      "winningsHandle": "0xe0e60b45fc8086f0016d228cb6cf7a4ae8e95c4502ff0000000000aa36a70500",
+      "firstHitIndex": 5,
+      "digs": [
+        {
+          "index": 0,
+          "square": 85,
+          "clue": 0,
+          "squareHandle": "0x8cf3dfbfc49c1941b38a14e124e807e58d70ad36cd000000000000aa36a70200",
+          "clueHandle": "0x53ffe072b1f5fe439d19e1cf210b5e1c8bc17951b1ff0000000000aa36a70200",
+          "txHash": "0x52d70203806e15b83b11b75a3541af0e32cf29c9359453b745de450e964886a4",
+          "block": 12145615
+        },
+        {
+          "index": 1,
+          "square": 173,
+          "clue": 1,
+          "squareHandle": "0xe6def9902e60671877ccb678d5931ad0ca93f7a7b7000000000000aa36a70200",
+          "clueHandle": "0x12810706873d5ad73d9ae43a090d0bd41f050cfc94ff0000000000aa36a70200",
+          "txHash": "0xf3d00cdb0bf3deb208a0334e19dbe0f3b6731c4e97b16e77ec45a23e3b07e09c",
+          "block": 12145617
+        },
+        {
+          "index": 2,
+          "square": 216,
+          "clue": 0,
+          "squareHandle": "0xde9e59d1d3a98f56b96e75302041752201849d45d2000000000000aa36a70200",
+          "clueHandle": "0x481c321b1181366a267978d363abd47bee8f698bc6ff0000000000aa36a70200",
+          "txHash": "0x802270e7615211f19bf5b9985f7d3dd9fef657080e346b88437c40a1880fb7ff",
+          "block": 12145619
+        },
+        {
+          "index": 3,
+          "square": 63,
+          "clue": 3,
+          "squareHandle": "0xd3e6502795752200e4626b88380c315efb820165cf000000000000aa36a70200",
+          "clueHandle": "0x03cd4c3961c6fcf42e17e678ada6b30d6d0821af4fff0000000000aa36a70200",
+          "txHash": "0xbc01a8543664e89c7d5171d9eb580eaf3e460b56c2d57d30bfd45d95be385aaa",
+          "block": 12145620
+        },
+        {
+          "index": 4,
+          "square": 30,
+          "clue": 3,
+          "squareHandle": "0x0aad67ec3ccc3a382787faead3aa870ae21797218b000000000000aa36a70200",
+          "clueHandle": "0xe5f171a16b5b46ab59e1933303664fc089226649e1ff0000000000aa36a70200",
+          "txHash": "0xf7cae8cb81a7faf3961fe8a2f3e1cac379e9b5859026e6e426689b98c65d7756",
+          "block": 12145622
+        },
+        {
+          "index": 5,
+          "square": 45,
+          "clue": 5,
+          "squareHandle": "0xb3dc54b01a91bb94b55792da70c06e3c8065d0ed49000000000000aa36a70200",
+          "clueHandle": "0xdb31884e02a4d6356870d2b94cb6c406152e368fc9ff0000000000aa36a70200",
+          "txHash": "0x3313e63bea20dacbfbf0699eab749d42554cbf3b1fe2613b68ab0c8020a5f759",
+          "block": 12145623
+        }
+      ],
+      "txs": {
+        "start": "0x789783a57428540b434f97cc3671b58d9e281ef7e25f4aaf926fd6d5daef7035",
+        "finish": "0xf64e02d732592650ab7e8a3418389b2fbceb720f6e88b6bdb8dc0c0bbdde240b",
+        "requestReveal": "0x3a5969fd9b54efd7d3085282fd3fc1ff463fafffd7545653f6c22719c7d26666",
+        "confirmReveal": "0x1522d5d831f1c29b94ebae42e83cf2d30b0214abcf01b3a8979c0230aa381a01",
+        "publish": "0xb53c1b14b29554f7c617d17c0cbced7aafee917fc6daa6cbda0225de06069085"
+      },
+      "proofHandles": [
+        "0x5da9ff1b260e0e64845e30a107726d39339df55785ff0000000000aa36a70200",
+        "0x8cf3dfbfc49c1941b38a14e124e807e58d70ad36cd000000000000aa36a70200",
+        "0xe6def9902e60671877ccb678d5931ad0ca93f7a7b7000000000000aa36a70200",
+        "0xde9e59d1d3a98f56b96e75302041752201849d45d2000000000000aa36a70200",
+        "0xd3e6502795752200e4626b88380c315efb820165cf000000000000aa36a70200",
+        "0x0aad67ec3ccc3a382787faead3aa870ae21797218b000000000000aa36a70200",
+        "0xb3dc54b01a91bb94b55792da70c06e3c8065d0ed49000000000000aa36a70200",
+        "0x53ffe072b1f5fe439d19e1cf210b5e1c8bc17951b1ff0000000000aa36a70200",
+        "0x12810706873d5ad73d9ae43a090d0bd41f050cfc94ff0000000000aa36a70200",
+        "0x481c321b1181366a267978d363abd47bee8f698bc6ff0000000000aa36a70200",
+        "0x03cd4c3961c6fcf42e17e678ada6b30d6d0821af4fff0000000000aa36a70200",
+        "0xe5f171a16b5b46ab59e1933303664fc089226649e1ff0000000000aa36a70200",
+        "0xdb31884e02a4d6356870d2b94cb6c406152e368fc9ff0000000000aa36a70200",
+        "0xd7779fe66416b4675dafd5d3f9fbf85f2d00115c19ff0000000000aa36a70000",
+        "0xe0e60b45fc8086f0016d228cb6cf7a4ae8e95c4502ff0000000000aa36a70500"
+      ],
+      "decryptionProof": "0x077571f7cd45b5fa9b86863ca51ad2a84a9abbc88800ebd59748f701655a9afb5038c9719c8af227c1a73ac718306e0b91247dc07c2af8456c9b5c47a9e33826271c8c8df3d7e80d4a83616013392c650b85017ad4a864a15ffd018cf5fca037e7582814f5639fc1945bcf48d19dfb7e5f1e7584e83b68aa99a4c85afcf8cb5b000c1cb7f1f46711f449a2378ff86ac20c5b73c46a7e68b80d2841e8c4b7c7bf89c92310b3223975a548db6ae71eacc6b04738b1763ee4c55390df1487d379fd5a427d1c6a1382c6620721393c15a515d07cacc5d1bd7f441444de0f50a20d45b2b362af79645fdfbc7ac55fcf6cf57ffd016b30dc00898fd8a1eb8178d00ac1e88707ea1bd232cbe0a72dbb0154bbd955fa8bc8d9b492f677e052fce4e03849b3985171e205c0fb231a88f9a5c5d4972aa6922439fc5b0af75cf55fdedb7f0b84a9b8e5781bad564748e960b04baf28061e6fe4af3b69b4e1ca73bb57d9d78bb3cdea858d2014c89e7924628c337a36f14b4d800cb24490577adf6c71f8985f8fee036896431cc712fd844e8cd79a48fc3140800af010151cf1457c86824f811588e51e4299f12c883c7431e5510cf9ebae3c22a970f6ab6d67bc035c6676a934a1a5fe49a1551b010700000000000000000000000000000000000000000000000000000000000001",
+      "proof": {
+        "verifiedOnChain": true,
+        "kmsVerifier": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+        "atBlock": 12146904
+      }
+    },
+    {
+      "id": 11,
+      "player": "0x21150Fb2cA7ad9BEE143d905325689709EeeeDD5",
+      "startBlock": 12145627,
+      "finishBlock": 12145637,
+      "treasure": 109,
+      "treasureHandle": "0xbe40b1e9af669500ea7ccaad77eeadd99ebaf5ffaaff0000000000aa36a70200",
+      "paid": true,
+      "paidHandle": "0x85f5b78d000faa64887ea92595deae0dc4483464c1ff0000000000aa36a70000",
+      "winnings": 3000000,
+      "winningsHandle": "0xeb0083aabbfc9cd5478b61427e5055cb2abca8b830ff0000000000aa36a70500",
+      "firstHitIndex": 4,
+      "digs": [
+        {
+          "index": 0,
+          "square": 85,
+          "clue": 1,
+          "squareHandle": "0x0258072f26ba26fda1b08825a1f711d31da423003e000000000000aa36a70200",
+          "clueHandle": "0x1cf7e7a1108ff4120093b247f782b21b8b98154b8bff0000000000aa36a70200",
+          "txHash": "0xe0b6a8ea18ce18ca2fe27084781c9490b70180f35ff0f6ab43e7dd40e597dc75",
+          "block": 12145628
+        },
+        {
+          "index": 1,
+          "square": 122,
+          "clue": 2,
+          "squareHandle": "0xb2c001b02e396571d80bd7a56e056600c00c1bc997000000000000aa36a70200",
+          "clueHandle": "0x4a30a18178fd82cf1a293ff0a0cd5c15cbbbbbfacdff0000000000aa36a70200",
+          "txHash": "0x514b1deddf4d77e25008f98977c76b7625521147953965ac81dd64263b6a1f3c",
+          "block": 12145629
+        },
+        {
+          "index": 2,
+          "square": 94,
+          "clue": 3,
+          "squareHandle": "0x6858b93987c24bd5095d572a3377d0913ac681bc9b000000000000aa36a70200",
+          "clueHandle": "0x174d771ec59b7bdfcf444c880c5148fd4ad5d2328dff0000000000aa36a70200",
+          "txHash": "0x3e58fe0635e5a782db5d353c5bb56daf3dcded0eadfeb618f722820e3c88cb5a",
+          "block": 12145630
+        },
+        {
+          "index": 3,
+          "square": 76,
+          "clue": 3,
+          "squareHandle": "0x0f86fdd2415d361d8810b9bd62751eb797f75900c4000000000000aa36a70200",
+          "clueHandle": "0x1d0bb3677431b848c9c123410871a3195a27bb0b85ff0000000000aa36a70200",
+          "txHash": "0xe509b381d02123fa63a1808ab5e1d1e2e0965585cdf5a8e5f13934620aaa5d27",
+          "block": 12145632
+        },
+        {
+          "index": 4,
+          "square": 109,
+          "clue": 5,
+          "squareHandle": "0xe5b7f60310e0e94e1d6ade42c548ff642657419817000000000000aa36a70200",
+          "clueHandle": "0x11808bef35b8499e39c92e53fe5d79d2cd53e1ab82ff0000000000aa36a70200",
+          "txHash": "0x7c7b1bb55b798f9555d5fb50ca7c4202b98220f50045003ecaf1f4cc177dd5f0",
+          "block": 12145634
+        },
+        {
+          "index": 5,
+          "square": 109,
+          "clue": 5,
+          "squareHandle": "0xf0624535551cfd90a3be47d3b6b07de51d6a28be23000000000000aa36a70200",
+          "clueHandle": "0xaa58047c2916f3a9c418551b595865f9593779d6e4ff0000000000aa36a70200",
+          "txHash": "0xa4103577203934b4b89cf53785ab7fa9cc9f40205d3a9fe6be84704c012c8f7b",
+          "block": 12145636
+        }
+      ],
+      "txs": {
+        "start": "0x4cbe9ea3728ea1f1b0f834d5b1e11cade1e0b6adad419dad22cb4124f80bffe1",
+        "finish": "0x54d53f9e69a533ff68365c22e3b4da4039e8f27b294ccb909b91bd60c2347da2",
+        "requestReveal": "0x586e9aba8e3b404d7cc02975d44c9b75c0e67831ffef86bac1e0456e1a6f4da9",
+        "confirmReveal": "0xf9ab5c9691af9dfb6b01a6676432cd2d1e1dbb9d1a2ddd6bed9d9c6676bb0aaa",
+        "publish": "0x3df550e02853a4d957e111529243b5468c5a6c2f5aeba850f95b8d0549aa063f"
+      },
+      "proofHandles": [
+        "0xbe40b1e9af669500ea7ccaad77eeadd99ebaf5ffaaff0000000000aa36a70200",
+        "0x0258072f26ba26fda1b08825a1f711d31da423003e000000000000aa36a70200",
+        "0xb2c001b02e396571d80bd7a56e056600c00c1bc997000000000000aa36a70200",
+        "0x6858b93987c24bd5095d572a3377d0913ac681bc9b000000000000aa36a70200",
+        "0x0f86fdd2415d361d8810b9bd62751eb797f75900c4000000000000aa36a70200",
+        "0xe5b7f60310e0e94e1d6ade42c548ff642657419817000000000000aa36a70200",
+        "0xf0624535551cfd90a3be47d3b6b07de51d6a28be23000000000000aa36a70200",
+        "0x1cf7e7a1108ff4120093b247f782b21b8b98154b8bff0000000000aa36a70200",
+        "0x4a30a18178fd82cf1a293ff0a0cd5c15cbbbbbfacdff0000000000aa36a70200",
+        "0x174d771ec59b7bdfcf444c880c5148fd4ad5d2328dff0000000000aa36a70200",
+        "0x1d0bb3677431b848c9c123410871a3195a27bb0b85ff0000000000aa36a70200",
+        "0x11808bef35b8499e39c92e53fe5d79d2cd53e1ab82ff0000000000aa36a70200",
+        "0xaa58047c2916f3a9c418551b595865f9593779d6e4ff0000000000aa36a70200",
+        "0x85f5b78d000faa64887ea92595deae0dc4483464c1ff0000000000aa36a70000",
+        "0xeb0083aabbfc9cd5478b61427e5055cb2abca8b830ff0000000000aa36a70500"
+      ],
+      "decryptionProof": "0x0714ee9b7bc9fb1e356dd5b8c88186c4d823ae5e0e695433f2cefecca65022446468975be5d868a8e8ef962ab0d658d91238f831f0a6161aeaac3dbde875ac41f91cbe69e504a761595ea7ab5753eac3189a1a6485d2162cdaa366a18a4d0eef0ec1082c477757435d14e5f82870ed938da0423eb853f54d2c66e415f51cd2a1bea71be83c0c6e23cd2857c0fd1d05ff2b4c9e1e40d0ff324abdd079b907529340183876c77e7053d4ea3b4d09303e7b79df2c645b066c3140ca05f7345629490d94661b8210c48a46db8beb9672121fc2cf9c39ed5ee269fac97e428cabb3dfe2161ad4060d0c06f438834756f7214d551cf2a01ff5abbbf91f89c8a8c746390400d9991cad76ad217eb382d594a9ebaa481c6c2d89852be12552c4bd5de1b18c08928274449e6506d64639fe23ff6b0d1556e33a4d233c6017cc5e4bcff764851cc003741c9298e85f11415347bbef827203ae7d83cd359a4f9b9a96970b67dff7016ffa70423871c963e907d037e8f1d126ebbe6a27f19e7ec0562df2094126b859e86f061c70b5d983520a6d0f282e23a7f3f386ad5c88759cc4a8f2901f534fe509f0fe287d0223db8e8a90bb90fad10e1d71a87e2b5064825327891d79b0e534d6751d7e1b010700000000000000000000000000000000000000000000000000000000000001",
+      "proof": {
+        "verifiedOnChain": true,
+        "kmsVerifier": "0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A",
+        "atBlock": 12146905
+      }
+    }
+  ]
+}

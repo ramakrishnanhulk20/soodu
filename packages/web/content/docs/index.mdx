@@ -1,0 +1,53 @@
+---
+title: Soodu
+description: A treasure hunt on Ethereum Sepolia where the treasure, every square you dig and every clue you get stay encrypted. Soodu is Tamil for heat.
+---
+
+One treasure is buried under a 16 by 16 island. You get six shovels. Each dig tells you how warm you are, and the sooner you find the treasure, the more it pays.
+
+On a normal blockchain this game cannot exist. The treasure would sit in public storage, and the first person to read it would win every hunt. Soodu runs on the [Zama Protocol](https://docs.zama.org/protocol), so the game contract computes on encrypted numbers: it draws the treasure, compares your dig with it and works out your clue without anyone, the team included, ever seeing the values.
+
+<Cards>
+  <Card title="Play a hunt" href="/play">
+    No wallet, no faucet. One tap makes you a guest and hands you 100 test cUSDT.
+  </Card>
+  <Card title="Check a hunt" href="/hunt/23">
+    Your browser checks every clue of a finished hunt against the game's own rule.
+  </Card>
+  <Card title="Try to peek" href="/peek">
+    Your browser tries to read a sealed hunt from the live contract. It gets refused.
+  </Card>
+</Cards>
+
+## The two-minute path
+
+1. Open [the game](/play) and press **Play as guest**, then **Start a hunt**. The first start also gives you 100 test cUSDT.
+2. Tap a square and press **Dig**. About 40 seconds later you get a clue: Cold, Cool, Warm, Hot, Burning or Found. The squares the treasure can no longer be under go dark.
+3. Under the Soodu logo, switch to **Chain sees**. That is everything Sepolia holds about your hunt: random-looking numbers.
+4. From there, follow **Try to peek**. Your browser attacks your own hunt and Zama's access list refuses every attempt.
+5. Finish the hunt. About 19 minutes later anyone can reveal the treasure, and [Check a hunt](/hunt) replays it and ticks every clue.
+
+A finished example is ready if you would rather not wait: [hunt 23](/hunt/23) was played in a browser, found the treasure on dig 5, and checks out fair.
+
+## Where each judging criterion shows
+
+The Season 5 bounty is judged on six things. Each one has a place in the product you can click.
+
+| Criterion | What Soodu does | Where to see it |
+| --- | --- | --- |
+| Gameplay and UX | A stranger digs within a minute: no wallet prompt, no faucet, no reading. Every wait says what is happening and how long it takes. | [Play](/play) |
+| Confidentiality design | The treasure, every dug square, every clue and every prize are encrypted. If any were public the game would be solved on sight. | **Chain sees** on the play screen, [Try to peek](/peek), [What stays locked](/docs/what-stays-locked) |
+| Fairness | The treasure is drawn on chain, encrypted, before the first dig. After the hunt it is revealed with Zama's signatures, and each clue is recomputed by the contract's own rule. | [Check a hunt](/hunt/23), [Fairness](/docs/fairness) |
+| Functionality | A full round runs on Sepolia from a browser: start, six digs, finish, private payout, reveal, publish, check. | [Hunt 23](/hunt/23), the landing page's live hunt log, [Run it yourself](/docs/run-it) |
+| Demo quality | A three-minute video, recorded by a person. | Linked from [the repository's README](https://github.com/ramakrishnanhulk20/soodu#readme) |
+| Code quality | Contracts, tests, attack scripts and a written threat model. | [Run it yourself](/docs/run-it), [Security](/docs/security) |
+
+## What is real here
+
+Everything on these pages and in the product is read from Sepolia or from Zama's services at the moment you look. There are no sample hunts and no stored results. The numbers quoted in these docs were measured on Sepolia and say so where they appear.
+
+Soodu uses test money only. cUSDT here is Zama's Sepolia test token and has no value.
+
+<Callout type="warn" title="Not audited">
+  This project is not audited, endorsed or operated by Zama. Use at your own risk.
+</Callout>

@@ -1,0 +1,47 @@
+---
+title: Your wallet and your hunts
+description: Guest wallets, keeping one for good, test money, and what the site is allowed to sign.
+---
+
+You never install a wallet to play Soodu. The site gives you one through [Privy](https://www.privy.io), and it is worth knowing exactly what that means.
+
+## A guest wallet
+
+**Play as guest** creates a wallet in two to four seconds. Its key is held in Privy's secure hardware, not in the page and not by us. The wallet belongs to this browser: it stays for 30 days, and it is gone if you clear the browser's data.
+
+## Keeping it
+
+Press **Keep my wallet** and sign in with Google or email. The wallet's address does not change, your test money and your hunts stay where they are, and you can now sign in from any device.
+
+One case needs care. If the Google account or email you pick already has a Soodu wallet, the two cannot be merged. The site tells you so and offers **Sign out of guest**. Signing out leaves the guest wallet's test money behind, so finish and publish anything you care about first.
+
+## Fees
+
+Every action in the game is a transaction on Sepolia, and each one is paid for by Privy's gas sponsorship. You never hold ETH. Behind the scenes your wallet is upgraded in place to a smart account (the address stays the same), and each action goes out as one sponsored operation.
+
+## Test money
+
+The game is played with cUSDT, Zama's confidential test dollar on Sepolia. It has no value.
+
+- Your first start sends you 100 cUSDT, enough for 20 hunts, and another 100 arrives on every 20th start after that.
+- The top-up follows that fixed count and never looks at your balance. A top-up triggered by a low balance would tell the chain your balance was low.
+- Your balance is encrypted. The play screen shows it as **Balance sealed** until you press **Show**, which signs a one-day permit and opens it for you alone.
+
+## What the site can sign for you
+
+Because there are no wallet popups, the site signs on your behalf. It is limited, in code, to two things:
+
+1. one transaction per action you press, on Sepolia only, to one of three fixed addresses: the game, the Outfitter and cUSDT;
+2. the decryption permit, which names only the game and cUSDT and lasts one day at most.
+
+It never asks your wallet to approve a token spender or to delegate to another contract. The page's security policy also restricts which servers it may talk to: Sepolia, Zama's relayer and key store, and Privy.
+
+This is still a real limit of the design, and the [threat model](/docs/security) says so plainly: with popups off, a compromise of the site could sign for its visitors. The wallets hold test money only.
+
+## Your hunts
+
+- You can have one live hunt at a time. Finish one before starting the next.
+- A hunt resumes. Close the tab and come back in the same browser: your digs and clues are read again from the chain and opened again for you.
+- A new device knows less. Your dug squares are encrypted on chain, and only your first browser remembers which squares they were. On a new device the site can still open your clues, and it will ask you to tap a square if it needs one to finish the hunt.
+- Anyone can close an abandoned hunt. After the 60-minute dig window, any address may finish it, and the prize, if there is one, still goes to its player.
+- Publishing is yours alone. See [Check a hunt](/docs/check-a-hunt).

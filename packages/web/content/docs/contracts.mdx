@@ -1,0 +1,105 @@
+---
+title: Contracts and addresses
+description: Every address on Sepolia, the game's constants, and each function and event.
+---
+
+Soodu runs on Ethereum Sepolia, chain id 11155111. Both of our contracts are verified, so the source you read on Etherscan is the code that runs.
+
+## Addresses
+
+| Contract | Address | Whose |
+| --- | --- | --- |
+| SoloHunt, the game | [`0x99c4de5428523De28A268669B50BB8a431D7AD81`](https://sepolia.etherscan.io/address/0x99c4de5428523De28A268669B50BB8a431D7AD81#code) | Soodu, deployed in block 12,141,395 |
+| Outfitter, free test money | [`0xfc1087321B965EBD629771dAB8E69dD59787D96b`](https://sepolia.etherscan.io/address/0xfc1087321B965EBD629771dAB8E69dD59787D96b#code) | Soodu, block 12,141,397 |
+| cUSDT, confidential test dollar | [`0x4E7B06D78965594eB5EF5414c357ca21E1554491`](https://sepolia.etherscan.io/address/0x4E7B06D78965594eB5EF5414c357ca21E1554491) | Zama |
+| Mock USDT, what cUSDT wraps | [`0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0`](https://sepolia.etherscan.io/address/0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0) | Zama |
+| Access list (ACL) | [`0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D`](https://sepolia.etherscan.io/address/0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D#readProxyContract) | Zama |
+| KMSVerifier | [`0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A`](https://sepolia.etherscan.io/address/0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A) | Zama |
+| FHEVMExecutor | [`0x92C920834Ec8941d2C77D188936E1f7A6f49c127`](https://sepolia.etherscan.io/address/0x92C920834Ec8941d2C77D188936E1f7A6f49c127) | Zama |
+| InputVerifier | [`0xBBC1fFCdc7C316aAAd72E807D9b0272BE8F84DA0`](https://sepolia.etherscan.io/address/0xBBC1fFCdc7C316aAAd72E807D9b0272BE8F84DA0) | Zama |
+
+SoloHunt is compiled with Solidity 0.8.27, 800 optimizer runs, for the Cancun EVM. It is not upgradeable.
+
+## Constants
+
+| Read | Value | Meaning |
+| --- | ---: | --- |
+| `ENTRY_FEE` | 5,000,000 | 5 cUSDT (6 decimals) |
+| `SHOVELS` | 6 | digs per hunt |
+| `MAX_PRIZE` | 100,000,000 | 100 cUSDT |
+| `digWindow` | 300 | blocks to dig in, about 60 minutes |
+| `revealDelay` | 96 | blocks between finish and reveal, about 19 minutes |
+| `UNPAID_CLUE` | 7 | the clue an unpaid hunt gets on every dig |
+| `prizeForDig(0..5)` | 100, 25, 10, 6, 3, 1 cUSDT | prize for a first hit on that dig |
+| `Outfitter.OUTFIT_AMOUNT` | 100,000,000 | 100 cUSDT per outfit |
+
+A square is one byte: the column in the low four bits and the row in the high four. Column 3, row 10 is `0xA3`. All 256 byte values are valid squares.
+
+## SoloHunt: what a player calls
+
+| Function | Who | What it does |
+| --- | --- | --- |
+| `cUSDT.confidentialTransferAndCall(game, fee, proof, "")` | Anyone | Starts a hunt. The game's callback draws the treasure and creates the hunt for the sender. Reverts if the sender already has a live hunt, the game is paused, or the bank cannot cover another hunt. |
+| `dig(huntId, square, proof)` | The hunt's player | Takes an encrypted square, stores an encrypted clue only the player may open. Reverts after six digs or after the dig window. |
+| `finish(huntId)` | The player, or anyone after the dig window | Closes the hunt and pays the encrypted winnings to the player. |
+| `claimPayout(huntId)` | Anyone | Pays a payout that could not be made at the finish. It is paid to the player whoever calls. |
+| `requestReveal(huntId)` | Anyone, 96 blocks after the finish | Makes the treasure publicly decryptable. |
+| `confirmReveal(huntId, square, proof)` | Anyone | Checks Zama's signatures on chain and stores the treasure's square. |
+| `publish(huntId)` | The player | Makes the dug squares, clues, paid flag and winnings publicly decryptable. Cannot be undone. |
+| `fund(amount)` | Anyone | Adds mock USDT to the prize bank. |
+
+## SoloHunt: what anyone can read
+
+| Function | Returns |
+| --- | --- |
+| `huntCount()` | How many hunts exist |
+| `huntOf(huntId)` | Player, stage (1 live, 2 finished, 3 reveal requested, 4 revealed), digs used, start and finish blocks, payout pending, published, and the treasure once revealed |
+| `handlesOf(huntId)` | The encrypted treasure, paid flag, winnings, and each dig's square and clue, as handles |
+| `liveHuntOf(player)` | The player's live hunt, or 0 |
+| `clueOf(treasure, square)` | The clue rule in the clear, for checking |
+| `prizeForDig(index)` | The prize table |
+| `capacityLeft()` | How many more hunts the bank can cover |
+
+A handle is a 32-byte pointer to a ciphertext held by Zama's coprocessors. Reading one tells you nothing about the value behind it.
+
+## Events
+
+| Event | When |
+| --- | --- |
+| `HuntStarted(huntId, player)` | A hunt is created. It does not say whether the fee was paid. |
+| `Dug(huntId, digIndex, clue)` | A dig landed. `clue` is the clue's handle, not its value. |
+| `HuntFinished(huntId, player, payoutDeferred)` | The hunt closed. `payoutDeferred` is true when the payment has to be claimed. |
+| `PayoutClaimed(huntId)` | A deferred payout was paid. |
+| `RevealRequested(huntId, treasure)` | The treasure's handle is now publicly decryptable. |
+| `TreasureRevealed(huntId, square)` | The signed treasure square was stored. |
+| `HuntPublished(huntId)` | The player made the hunt public. |
+| `Funded(funder, amount)` | The bank was topped up. |
+
+## The owner
+
+SoloHunt has an owner, and its powers are listed here in full: `pause` and `unpause`, which stop and resume new starts only; `rescueERC20`, which returns a token sent to the game by mistake and cannot move cUSDT; and a two-step ownership transfer. No function lets the owner read a value, change a hunt, or withdraw the bank.
+
+## Outfitter
+
+| Function | What it does |
+| --- | --- |
+| `outfit()` | Mints 100 mock USDT, wraps it and sends the caller 100 cUSDT |
+| `fundBank()` | Adds 100,000 cUSDT of cover to the game's bank, enough for 1,000 hunts |
+
+## Gas and compute
+
+Measured on Sepolia. "Compute" is Zama's meter for encrypted operations, limited to 20,000,000 units per transaction.
+
+| Action | Gas | Compute units |
+| --- | ---: | ---: |
+| Outfit | 950,626 | 586,096 |
+| Start | 3,473,009 | 1,495,160 |
+| Dig | 1,674,206 to 1,674,230 | 1,604,226 |
+| Finish | 1,053,190 | 586,032 |
+| Request reveal | 178,828 | 0 |
+| Confirm reveal | 384,174 | 0 |
+| Publish, six digs | 1,759,111 | 0 |
+
+A hit and a miss cost the same, by design.
+
+These figures are from 16 November 2026. Zama upgraded its compute meter on Sepolia two days later, and the calls that ask for encrypted math now cost 0.2% to 0.5% more for everyone: a dig on 23 November used 1,682,633 to 1,682,657 gas.

@@ -1,0 +1,58 @@
+---
+title: Fairness
+description: How you know the treasure was not moved, the clues were honest and the odds are what we say.
+---
+
+A hidden-information game invites one suspicion: the house can see the board, or change it. Soodu is built so that neither is possible, and so that you can check both without trusting the site.
+
+## The treasure is drawn on chain and fixed before you dig
+
+When a hunt starts, the game contract asks Zama's protocol for an encrypted random number from 0 to 255. Three things follow from how that works:
+
+- It is drawn inside the start transaction, before your first dig exists.
+- It is encrypted from birth. There is no moment when the square sits anywhere in the clear.
+- It is written to the hunt once. The contract has no function that assigns a hunt's treasure a second time.
+
+All 256 squares are equally likely, and every one of them is a real square on the island.
+
+## The reveal is signed
+
+After a hunt ends and 96 blocks pass, the treasure is made public in two steps that anyone can send:
+
+1. `requestReveal` marks the treasure as publicly decryptable.
+2. Zama's key holders decrypt it and sign the result. `confirmReveal` takes the square and the signatures, and the contract verifies those signatures on chain before storing the square.
+
+A square that the key holders did not sign cannot be stored. The site cannot type in a convenient treasure after the fact, and neither can anyone else.
+
+## Every clue is recomputed by the contract's own rule
+
+Once the player publishes a hunt, the dug squares and the clues are public too. [Check a hunt](/hunt) then does this in your browser:
+
+1. reads the hunt from Sepolia;
+2. asks Zama to open the published values, and asks Zama's `KMSVerifier` contract whether the key holders signed exactly those values;
+3. for every dig, calls the game's public function `clueOf(treasure, square)` and compares the answer with the clue the player was actually given;
+4. compares the prize paid with `prizeForDig` for the dig that found the treasure.
+
+The page holds no copy of the clue rule. It asks the same contract that produced the clues, so a rule that differed between "what was computed" and "what is checked" would have to live in one piece of code and disagree with itself.
+
+A value is marked as checked only when it comes from contract storage that a passing signature check wrote, or from a `KMSVerifier` call that returned true. If Zama's check fails, nothing is ticked.
+
+## The odds are published
+
+Soodu is a game against a bank, and the bank has an edge. We computed it instead of estimating it.
+
+A solver tried every possible strategy against all 256 treasure positions. A perfect player gets back exactly 94.69% of what they put in, so the house keeps at least 5.3% against any way of playing. The solver is in the repository under `tools/odds`, with a brute-force check of its answers, and re-runs in about half a minute. A simple strategy that always digs the square that narrows the island most gets back 91.6%.
+
+| Found on dig | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prize in cUSDT, for a 5 cUSDT entry | 100 | 25 | 10 | 6 | 3 | 1 |
+
+The prize table is stored in the contract and cannot be changed.
+
+## The bank cannot run dry mid-hunt
+
+A hunt only starts if the bank's deposits cover the largest prize for every hunt ever started, this one included. If they do not, the start is refused with a named error, `BankFull`, and no fee is taken. Anyone can add to the bank.
+
+## What we cannot prove to you
+
+The randomness and the decryption come from Zama's protocol. That its Sepolia network runs the published code, and that fewer than two thirds of its thirteen key holders collude, are assumptions Soodu inherits. They are listed with the others in the [threat model](/docs/security).

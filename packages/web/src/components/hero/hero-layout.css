@@ -1,0 +1,666 @@
+/* Below 1024px everything stacks: the island block, the copy, then the replay cards. From 1024px up the copy sits
+   on the left, the island on the right, and the replay is one bar along the bottom. */
+
+.hero {
+  --pad: 5vw;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 12px;
+  align-content: start;
+  padding: 0 16px 48px;
+  overflow: hidden;
+  background: var(--color-dusk);
+  color: var(--color-cream);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  background: var(--color-coral);
+  color: var(--color-dusk);
+  border: 0;
+  border-bottom: 3px solid var(--coral-deep);
+  border-radius: 12px;
+  transition:
+    transform 140ms ease-out,
+    border-bottom-width 140ms ease-out,
+    margin-bottom 140ms ease-out,
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    color 140ms ease-out;
+}
+
+/* The bottom border grows on hover, so the margin shrinks by the same amount and nothing below it moves. */
+.btn:hover {
+  transform: translateY(-2px);
+  border-bottom-width: 5px;
+  margin-bottom: -2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+  margin-bottom: 2px;
+}
+
+.btn-small {
+  font-size: 14px;
+  padding: 10px 18px;
+}
+
+.btn-large {
+  font-size: 17px;
+  padding: 16px 26px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-cream);
+  border: 2px solid var(--line);
+}
+
+.btn-ghost:hover,
+.btn-ghost:active {
+  transform: none;
+  margin-bottom: 0;
+  border-width: 2px;
+  border-color: var(--color-coral);
+  color: var(--color-coral);
+}
+
+/* ---------- nav ---------- */
+
+.hero-nav {
+  position: relative;
+  z-index: 20;
+  grid-column: 1 / -1;
+  order: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-wordmark {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--color-cream);
+}
+
+.hero-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero-nav-link {
+  display: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-mauve);
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+
+.hero-nav-link:hover {
+  color: var(--color-cream);
+}
+
+/* ---------- the world behind everything ---------- */
+
+.hero-world {
+  position: relative;
+  grid-column: 1 / -1;
+  order: 1;
+  margin: 0 -16px;
+  height: 62vh;
+  height: 62svh;
+  background: var(--color-dusk);
+}
+
+/* The same small X marks as the 3D floor, drawn in CSS so the screen is never empty while the island loads. */
+.hero-world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M23 23l10 10M33 23L23 33' stroke='%234A3A6B' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 20%, transparent 100%);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 800ms ease-out;
+  /* A vertical swipe over the island must still scroll the page. The orbit controls set touch-action to none on
+     their own element, so this needs !important to win over that inline style. */
+  touch-action: pan-y;
+}
+
+.hero-canvas * {
+  touch-action: pan-y !important;
+}
+
+.hero-world[data-ready="yes"] .hero-canvas {
+  opacity: 1;
+}
+
+.hero-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-mauve);
+  opacity: 0.9;
+  pointer-events: none;
+  transition: opacity 600ms ease-out;
+}
+
+.hero-hint[data-gone="yes"] {
+  opacity: 0;
+}
+
+/* The scrim only exists beside the island, on wide screens. */
+.hero-scrim {
+  display: none;
+}
+
+/* ---------- copy ---------- */
+
+.hero-copy {
+  position: relative;
+  z-index: 10;
+  grid-column: 1 / -1;
+  order: 3;
+  max-width: 560px;
+  margin-top: 28px;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--color-dusk-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-gold);
+}
+
+.hero-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  animation: chip-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes chip-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+}
+
+.hero-title {
+  margin-top: 18px;
+  font-size: clamp(2.6rem, 11vw, 3.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  color: var(--color-cream);
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--color-coral);
+}
+
+.hero-lead {
+  margin-top: 18px;
+  max-width: 34ch;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-mauve);
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero-actions .btn {
+  width: 100%;
+}
+
+.hero-small {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-mauve);
+}
+
+/* ---------- replay cards ---------- */
+
+/* On small screens the cards join the page grid directly, so they can sit in different places in the stack. */
+.hero-hud {
+  display: contents;
+}
+
+.hud-card {
+  padding: 16px 18px;
+  background: color-mix(in srgb, var(--color-dusk-2) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.hud-counter,
+.hud-clue {
+  position: relative;
+  z-index: 10;
+  order: 2;
+  margin-top: -24px;
+}
+
+.hud-chain {
+  grid-column: 1 / -1;
+  order: 4;
+  margin-top: 28px;
+}
+
+.hud-verify {
+  grid-column: 1 / -1;
+  order: 5;
+  justify-self: start;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-mauve);
+  text-decoration: none;
+  text-decoration-color: var(--color-coral);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 500ms ease-out,
+    visibility 0s linear 500ms;
+}
+
+.hud-verify[data-shown="yes"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 500ms ease-out,
+    visibility 0s linear 0s;
+}
+
+.hud-verify:hover {
+  text-decoration-line: underline;
+}
+
+.hud-label {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: var(--color-mauve);
+}
+
+.hud-number {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cream);
+  transform-origin: left center;
+}
+
+.hud-clue-top {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-coral);
+}
+
+.hud-clue-text {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-cream);
+}
+
+.hud-chain-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-chain-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--color-mauve);
+  opacity: var(--rows-opacity, 1);
+}
+
+.hud-chain-row {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.hud-chain-row:nth-last-child(n + 4) {
+  display: none;
+}
+
+.hud-chain-note {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-mauve);
+}
+
+/* ---------- 768 to 1023px: the stacked layout with a wider copy column ---------- */
+
+@media (min-width: 768px) {
+  .hero-world {
+    height: 56vh;
+    height: 56svh;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 7vw, 4.2rem);
+  }
+}
+
+/* ---------- 1024px and up: copy left, island right, replay bar along the bottom ---------- */
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    /* The middle row holds the copy. It never gets smaller than the copy itself, so the copy cannot run into the bar. */
+    grid-template-rows: 72px minmax(min-content, 1fr) auto;
+    column-gap: 0;
+    align-content: normal;
+    min-height: 100vh;
+    min-height: max(100svh, 720px);
+    padding: 0;
+  }
+
+  .hero-nav {
+    grid-row: 1;
+    grid-column: 1;
+    height: 72px;
+    padding: 0 var(--pad);
+  }
+
+  .hero-nav-link {
+    display: inline;
+  }
+
+  .hero-world {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    height: auto;
+  }
+
+  .hero-world::before {
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 70% 50%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 75% at 70% 50%, #000 20%, transparent 100%);
+  }
+
+  .hero-hint {
+    left: auto;
+    right: var(--pad);
+    bottom: calc(var(--bar-h, 100px) + 24px + 40px);
+    transform: none;
+  }
+
+  /* A soft darkening behind the words, between the canvas and the copy. */
+  .hero-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(22, 15, 36, 0.94) 0%,
+      rgba(22, 15, 36, 0.8) 30%,
+      rgba(22, 15, 36, 0) 52%
+    );
+  }
+
+  .hero-copy {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: center;
+    max-width: 520px;
+    margin: 24px 0 24px var(--pad);
+    pointer-events: none;
+  }
+
+  .hero-copy a {
+    pointer-events: auto;
+  }
+
+  .hero-title {
+    font-size: clamp(3.2rem, 5.6vw, 5.4rem);
+  }
+
+  .hero-title span {
+    white-space: nowrap;
+  }
+
+  .hero-lead {
+    font-size: 19px;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .hero-actions .btn {
+    width: auto;
+  }
+
+  /* The replay bar: counter, clue and chain view in one row with thin dividers. */
+  .hero-hud {
+    position: relative;
+    z-index: 10;
+    grid-row: 3;
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 420px;
+    grid-template-rows: auto auto;
+    margin: 0 var(--pad) 24px;
+    padding: 14px 20px;
+    background: color-mix(in srgb, var(--color-dusk-2) 92%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    pointer-events: none;
+  }
+
+  .hero-hud::before,
+  .hero-hud::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .hero-hud::before {
+    left: calc(20px + 220px);
+  }
+
+  .hero-hud::after {
+    right: calc(20px + 420px);
+  }
+
+  .hud-card {
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .hud-counter {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    padding-right: 20px;
+    order: 0;
+  }
+
+  .hud-clue {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 0 20px;
+    order: 0;
+  }
+
+  .hud-verify {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 6px 0 0 20px;
+    order: 0;
+  }
+
+  .hud-chain {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    padding-left: 20px;
+    order: 0;
+  }
+
+  .hud-label {
+    font-size: 11px;
+  }
+
+  .hud-number {
+    margin-top: 2px;
+    font-size: 44px;
+  }
+
+  /* Room for the longest clue sentence, so the bar does not change height as the clues change. */
+  .hud-clue-text {
+    min-height: calc(3 * 1.35em);
+  }
+
+  .hud-chain-rows {
+    margin-top: 8px;
+    min-height: 20px;
+    font-size: 13px;
+  }
+
+  .hud-chain-row:nth-last-child(n + 2) {
+    display: none;
+  }
+
+  .hud-chain-note {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+}
+
+/* On a laptop the small print wraps, so it does not push the copy's right edge toward the island. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-small {
+    max-width: 38ch;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hud-clue-text {
+    min-height: calc(2 * 1.35em);
+  }
+}
+
+@media (min-width: 1440px) {
+  .hud-clue-text {
+    min-height: calc(1.35em);
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-canvas,
+  .hero-hint,
+  .hud-verify,
+  .btn,
+  .hero-nav-link {
+    transition: none;
+  }
+
+  .hero-chip-dot {
+    animation: none;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

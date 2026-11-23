@@ -1,0 +1,72 @@
+---
+title: Play your first hunt
+description: From an empty browser to a finished hunt in about six minutes, with no wallet and no faucet.
+---
+
+You need a desktop or phone browser and nothing else. Soodu runs on Ethereum Sepolia, a test network, with test money.
+
+## 1. Become a player
+
+Open [the game](/play) and press **Play as guest**. In two to four seconds you have a wallet. It lives in this browser for 30 days. Privy, the sign-in service, keeps its key in secure hardware and pays every network fee for you, so you never hold ETH and never see a wallet popup.
+
+If you want the wallet to outlive this browser, press **Keep my wallet** and sign in with Google or email. The address stays the same. See [Your wallet and your hunts](/docs/your-wallet).
+
+## 2. Start a hunt
+
+Press **Start a hunt**. It costs 5 cUSDT. Your first start also sends you 100 test cUSDT, enough for 20 hunts, and the screen lists what is happening:
+
+- minting your test money, about 10 seconds;
+- encrypting your entry fee in your browser, about 20 seconds the first time, because the browser downloads Zama's public keys (a 34 KB key and a 4.6 MB parameter file);
+- starting the hunt, about 10 seconds, during which the contract buries the treasure.
+
+## 3. Dig
+
+Tap a square. It lifts and a **Dig** button appears above it, so a stray tap never spends a shovel. Press **Dig**.
+
+A dig takes 35 to 45 seconds, and a ring on the square shows the four steps as they really happen:
+
+| Step | What happens | About |
+| --- | --- | --- |
+| Sealing your square | Your browser encrypts the square for the game contract | 10 s |
+| Digging | The dig is sent to Sepolia; the fee is paid for you | 12 s |
+| Letting the dig settle | The site waits two blocks, so your clue cannot vanish in a chain hiccup | 12 s |
+| Reading your clue | Zama's key holders open the clue for your key only | 4 s |
+
+## 4. Read the clue
+
+| Clue | Distance to the treasure |
+| --- | --- |
+| Cold | 11 squares or more |
+| Cool | 7 to 10 |
+| Warm | 4 to 6 |
+| Hot | 2 to 3 |
+| Burning | 1 |
+| Found | 0, you dug the treasure |
+
+Distance is counted in steps along rows and columns, not diagonally: three columns across and two rows down is 5.
+
+After each clue the island darkens every square the treasure can no longer be under, and a counter shows how many squares are left. Dug squares keep a small hole.
+
+## 5. Win, stop or run out
+
+The earlier you find it, the more it pays:
+
+| Found on dig | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prize in cUSDT | 100 | 25 | 10 | 6 | 3 | 1 |
+
+You may also press **Stop digging** after your first dig.
+
+Either way, the site then digs your remaining shovels on a square you already dug, one at a time. That takes a few more minutes and it is deliberate: every hunt ends with six digs, so nobody watching the chain can tell when you found the treasure or whether you found it at all. [What stays locked](/docs/what-stays-locked) explains this.
+
+The last step closes the hunt and pays your prize, encrypted, straight into your wallet.
+
+## 6. Check it
+
+About 19 minutes after a hunt closes, its treasure can be revealed. The result card has a **Check this hunt** button; the page it opens offers the reveal to anyone and, to you alone, a **Publish my hunt** button that makes your digs and clues public so the whole hunt can be checked. See [Check a hunt](/docs/check-a-hunt).
+
+## If something goes wrong
+
+- When Sepolia is briefly overloaded, a dig or a start is sent again once on its own. Any other failure shows what went wrong and offers **Try again**.
+- If you close the tab mid-hunt, open [the game](/play) again in the same browser. The hunt resumes where it was. You have about 60 minutes from the start to use your shovels.
+- If the 60 minutes run out, the hunt can still be closed, by you or by anyone, and any prize you had won is still paid to you.
