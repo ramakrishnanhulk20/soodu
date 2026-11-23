@@ -1,0 +1,30 @@
+name: watch
+
+# A daily, read-only look at the live game on Sepolia. It holds no key, sends no transaction and never asks
+# Zama's relayer. A failed run means something a player relies on has changed: see packages/contracts/scripts/watch.ts.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    name: Live game on Sepolia
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/contracts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: packages/contracts/package-lock.json
+      - run: npm ci
+      - run: npm run watch:live
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
