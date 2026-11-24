@@ -11,7 +11,6 @@ export interface Sounds {
   /** Browsers keep audio silent until the visitor touches the page. Call this from that first touch. */
   wake(): void;
   setMuted(muted: boolean): void;
-  dispose(): void;
 }
 
 /** One note per clue, Cold to Burning, rising with the heat: G3, B3, E4, A4, D5. */
@@ -24,7 +23,7 @@ const SILENT = 0.0001;
 
 type Wave = "sine" | "triangle";
 
-export function createSounds(): Sounds {
+function createSounds(): Sounds {
   let context: AudioContext | null = null;
   let master: GainNode | null = null;
   let noise: AudioBuffer | null = null;
@@ -138,12 +137,18 @@ export function createSounds(): Sounds {
     setMuted(next) {
       muted = next;
     },
-    dispose() {
-      const ctx = context;
-      context = null;
-      master = null;
-      noise = null;
-      if (ctx !== null) void ctx.close().catch(() => undefined);
-    },
   };
+}
+
+let shared: Sounds | null = null;
+
+/**
+ * The page's one set of sounds. Signing in remounts the game screen, and a set made per mount would close the
+ * audio the visitor's first touch had just woken, so the set outlives the screen and lasts as long as the page.
+ */
+export function pageSounds(): Sounds {
+  // On the server nothing is ever played; a fresh, idle set per call keeps requests apart.
+  if (typeof window === "undefined") return createSounds();
+  shared ??= createSounds();
+  return shared;
 }

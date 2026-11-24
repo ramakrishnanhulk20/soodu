@@ -13,7 +13,7 @@ export default async function PlayPage() {
   await connection();
   return (
     <GameProviders>
-      <LivePlay />
+      <LivePlay sound />
     </GameProviders>
   );
 }

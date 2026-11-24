@@ -16,7 +16,7 @@ import { candidateCount, flightOf, readingsOf } from "./flight";
 import { BalanceChip, ChainCaption, CounterPanel, Ladder, PlayerChip, Rack, StatusPanel, TopLeft } from "./Hud";
 import { CompassIcon, SpeakerIcon } from "./Icons";
 import { type AnchorElements, PlayScene, type PickControl } from "./PlayScene";
-import { createSounds } from "./sound";
+import { pageSounds } from "./sound";
 import { squareName } from "./squareName";
 import { StageClock, StageRing } from "./StageRing";
 import "@/components/hero/hero-layout.css";
@@ -96,7 +96,7 @@ export function PlayScreen({ view: given, actions, sound = false }: { view: Game
   const director = useMemo(() => (reduced === null ? null : new PlayDirector(reduced)), [reduced]);
   const polar = layout === "mobile" ? PLAY_POLAR_NARROW : PLAY_POLAR_WIDE;
   const camera = useMemo(() => (reduced === null ? null : new PlayCamera(reduced, polar)), [reduced, polar]);
-  const sounds = useMemo(() => (sound ? createSounds() : null), [sound]);
+  const sounds = useMemo(() => (sound ? pageSounds() : null), [sound]);
   const [muted, setMuted] = useState(false);
 
   useEffect(() => {
@@ -116,7 +116,6 @@ export function PlayScreen({ view: given, actions, sound = false }: { view: Game
     return () => {
       window.removeEventListener("pointerdown", wake);
       window.removeEventListener("keydown", wake);
-      sounds.dispose();
     };
   }, [sounds]);
 
