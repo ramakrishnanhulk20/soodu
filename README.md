@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://soodu.vercel.app">Live app</a> ·
+  <a href="https://youtu.be/mNcpFJ4_EkE">Demo video</a> ·
   <a href="https://soodu.vercel.app/docs">Docs</a> ·
   <a href="https://soodu.vercel.app/island">The shared island</a> ·
   <a href="https://soodu.vercel.app/hunt/23">Check a real hunt</a> ·
