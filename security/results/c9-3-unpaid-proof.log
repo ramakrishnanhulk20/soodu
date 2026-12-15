@@ -1,5 +1,5 @@
 C9.3 an unpaid hunt and a payout can be proven, not guessed
-Run at 2026-11-23T10:04:18.082Z on Sepolia (11155111). Script: security/attacks/c9-3-unpaid-proof.ts
+Run at 2026-12-07T04:58:14.636Z on Sepolia (11155111). Script: security/attacks/c9-3-unpaid-proof.ts
 
 HELD the live game's UNPAID_CLUE is 7, outside the real clue levels 0 to 5 [7]
 HELD the wallet's hunt 7 sent 6 cUSDT; the clue its player opened privately after digging 0x9c (column 12, row 9) was 7 [dig https://sepolia.etherscan.io/tx/0xb4fec63d45240a1e698040aedd502b70b298205ba19056389428e736bc71809a]

@@ -31,6 +31,18 @@
         "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
         "0x99c4de5428523De28A268669B50BB8a431D7AD81"
       ]
+    },
+    "SharedIsland": {
+      "address": "0xFF32579cff9E2eC852b68722524f26b0017E12bD",
+      "txHash": "0x27ef615e31e59f3177b32ac53116ae74280519ccafec2550fa41ea96165457ed",
+      "block": 12207596,
+      "gasUsed": "23368602",
+      "constructorArgs": [
+        "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+        "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+        "96",
+        "0x1f6A4c6Cc6b50d58383d86aFbBa5DDE7D7d894e2"
+      ]
     }
   },
   "compiler": {
@@ -47,15 +59,23 @@
   "verification": {
     "etherscan": {
       "SoloHunt": "verified",
-      "Outfitter": "verified"
+      "Outfitter": "verified",
+      "SharedIsland": "verified"
     },
     "blockscout": {
       "SoloHunt": "partial match",
-      "Outfitter": "partial match"
+      "Outfitter": "partial match",
+      "SharedIsland": "partial match"
     },
     "sourcify": {
       "SoloHunt": "partial match",
-      "Outfitter": "partial match"
+      "Outfitter": "partial match",
+      "SharedIsland": "partial match"
     }
+  },
+  "island": {
+    "deployedAt": "2026-11-25T05:46:36.000Z",
+    "firstRoundTx": "0x4a451931f2757bc87cb9d3c7495a20e81ce65be4274d79b4579d5912a7ef1da9",
+    "firstRoundBlock": 12207598
   }
 }

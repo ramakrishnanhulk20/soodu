@@ -24,15 +24,32 @@ Each standard is a sentence that can be shown false by one test. This is the sho
 | The site as a signer | No text from outside the site's own code is rendered. The site signs only game transactions on Sepolia and the decryption permit. Dependencies are pinned. A write counts as done only on the game's own event. |
 | Honest checking | The check page marks a value as verified only from contract storage written after a signature check, or from Zama's verifier returning true. The peek page shows what it tried and the refusal, and reports any success as a failure. |
 
+### The shared island's standards
+
+The island keeps every solo standard that applies to a round or a book, and adds its own. They were written as a design review before any island code existed.
+
+| Area | The promise |
+| --- | --- |
+| Clues stay with the player who paid for them | While a round is open, no address but the island can open the treasure, any square or anything computed from them. The exceptions are each clue, for its player, and two public values, the pot and the marker. The marker holds 0 or the winning book's number and never a distance. A book that was not counted learns nothing. Nothing of a round is published before its reveal has been requested. |
+| One winner, and the right one | Only the first counted hit can set the marker. The settle reads the marker from the island's own storage and pays the player of the book it names, never the caller. A round settles once and its pot is paid once. A later dig cannot cancel a winning proof. The treasure becomes public only 96 blocks after the settle. |
+| Money | The island's balance always equals the open pot, plus what is set aside for the next pot, plus any pot won and not yet paid. A fee is kept if and only if its book is counted, and a fee that lands after the winning dig is refunded whole. The owner cannot move a pot. There is no bank to drain. |
+| The state machine | One table lists every allowed move and everything else reverts. At most one round is open, and books and digs are accepted only in it. |
+| Liveness | Anyone can settle a won round, and anyone can open the next one when a settle could not. No function loops over players, books or rounds. Every action uses under half of Zama's compute limits. |
+
 ## How they were attacked
 
-The attack scripts run against the two deployed contracts on Sepolia, and where an attacker contract is needed, on a local fork of Sepolia that changes nothing on the chain. The last full run produced 32 verdicts and no successful attack. Some examples of what they try:
+The attack scripts run against the three deployed contracts on Sepolia, and where an attacker contract is needed, on a local fork of Sepolia that changes nothing on the chain. There are 37 of them, five for the shared island. The last run of each ended with no successful attack: 322 attacks refused and 382 checks held, with six things marked as not tested and the reason given for each. 35 of them were last run on 6 and 7 December 2026. The other two each win a real island round and take its pot, so they stand as they ran on 25 November 2026. Some examples of what they try:
 
 - a stranger, the owner and the player each try to open a live hunt's treasure, privately and publicly;
 - a contract tries to borrow a hunt's encrypted values inside the start transaction;
 - a second finish, a second payout, a reveal before the delay, a reveal with another hunt's proof;
 - a dig with an input encrypted for a different contract or a different player;
-- two hunts with different outcomes are compared for any difference in gas, events or calls.
+- two hunts with different outcomes are compared for any difference in gas, events or calls;
+- on the island, a rival holding a book in the same round tries to open every other player's clue, square and counted flag, and the round's treasure;
+- a settle that names the wrong winner is refused by Zama's verifier, and a stranger's settle with the true proof is shown to pay the finder, not the stranger;
+- four free digs are sent after a win, two of them on the treasure's square, to try to cancel the winning proof.
+
+The island's money rule, that its balance always matches its pots, cannot be checked from outside on Sepolia, because nobody can open the island's own balance. It is checked on a local chain instead, where every amount can be opened, after each of 25,600 random calls.
 
 Earlier runs of a few scripts ended in "ATTACK SUCCEEDED". Each time the fault was in the script's own expectation, not in the contract, and both runs are kept side by side in `security/results/` so the correction can be read.
 
@@ -67,6 +84,15 @@ With wallet popups off, the site effectively holds custody of every embedded wal
 ### Bots and many wallets
 
 A script can play perfectly. Against perfect play the bank still keeps 5.3% (see [Fairness](/docs/fairness)).
+
+### The shared island as a race
+
+- A script digs faster than a person, can send several digs in one transaction, and one person can hold many books. A race lost to a script is still lost.
+- Players can pool their clues outside the game.
+- When two hits land in one block, the block's proposer decided which came first. It could not see which digs were hits.
+- A book bought moments before a rival's winning dig stays in the winner's pot, and its unused shovels are void. Only a fee that lands after the winning dig is refunded.
+- If the owner pauses while every counted book has used its shovels, nobody can enter to find the treasure until the pause is lifted. The owner still cannot take the pot.
+- Who bought a book and when, the digs per book, whether a book was counted, the pot and who won are all public.
 
 ### Short chain reorganisations
 

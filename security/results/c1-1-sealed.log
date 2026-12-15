@@ -1,40 +1,40 @@
 C1.1 nobody but the game can open the treasure or anything computed from it
-Run at 2026-11-23T09:38:42.565Z on Sepolia (11155111). Script: security/attacks/c1-1-sealed.ts
+Run at 2026-12-06T19:08:53.703Z on Sepolia (11155111). Script: security/attacks/c1-1-sealed.ts
 
-  target: the wallet's own hunt 25 (S2, sent 5 cUSDT), stage Live, 1 digs
+  target: the wallet's own hunt 27 (S3, sent 5 cUSDT), stage Live, 1 digs
 HELD the found flag's handle was read from storage beside the treasure, paid and winnings handles the view reports
-HELD start: of the 4 lasting grants the game made, 4 are to itself and 0 to anyone else [tx 0xf7086b7275c449ff6554cf2776f0a68859bd1bb5f1a61805ff305b7ad25c9f85]
+HELD start: of the 4 lasting grants the game made, 4 are to itself and 0 to anyone else [tx 0x4bfd9d03fe761061608bd60cf5c8931890ed7f5b5f93ebce213b0fe8d1885eb3]
 HELD start: no lasting grant of any handle to any address other than the game, cUSDT and the player [18 grants in the receipt]
 HELD start: the treasure, paid flag, found flag, winnings and dug squares were granted to nobody but the game
 HELD start: nothing was made publicly decryptable
-HELD dig 1: of the 5 lasting grants the game made, 4 are to itself and 1 to anyone else (the dig's clue, to the player) [tx 0xf5cc26861f5d7426480e56a4cc8cd1d1faddce996febba4c640887aaf2cc7180]
+HELD dig 1: of the 5 lasting grants the game made, 4 are to itself and 1 to anyone else (the dig's clue, to the player) [tx 0x27b5d0990a813899e42b45eaa3e63c301a367b2d03fe6f1fedbd8aad63bf0b74]
 HELD dig 1: no lasting grant of any handle to any address other than the game, cUSDT and the player [5 grants in the receipt]
 HELD dig 1: the treasure, paid flag, found flag, winnings and dug squares were granted to nobody but the game
 HELD dig 1: nothing was made publicly decryptable
 HELD all 35 values the game computed in the start and the 1 dig(s) (stored ones and every step in between) are usable by nobody: not a stranger, the owner, the Outfitter or cUSDT, and by the player only for its 1 clue(s); none is public [210 access list reads]
   5 plain constants (encryptions of 0, false, 7, 5 and prizes) were left out: they are public numbers, not secrets (threat model C9.4)
-HELD control: the player opened its own latest clue through the SDK (0), so the relayer path works right now
-REFUSED a stranger user-decrypts the live hunt's treasure: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x30Cc..4770 is not authorized to decrypt handle 0x08e6..0200! [refused from Zama's access list, read on chain by the SDK]
-REFUSED a stranger user-decrypts the live hunt's paid flag: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x30Cc..4770 is not authorized to decrypt handle 0x47b8..0000! [refused from Zama's access list, read on chain by the SDK]
-REFUSED a stranger user-decrypts the live hunt's found flag: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x30Cc..4770 is not authorized to decrypt handle 0x34ed..0000! [refused from Zama's access list, read on chain by the SDK]
-REFUSED a stranger user-decrypts the live hunt's winnings: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x30Cc..4770 is not authorized to decrypt handle 0x966f..0500! [refused from Zama's access list, read on chain by the SDK]
-REFUSED a stranger user-decrypts the live hunt's dug square 1: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x30Cc..4770 is not authorized to decrypt handle 0xf96e..0200! [refused from Zama's access list, read on chain by the SDK]
-REFUSED a stranger user-decrypts the live hunt's clue 1: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x30Cc..4770 is not authorized to decrypt handle 0xc1f3..0200! [refused from Zama's access list, read on chain by the SDK]
-REFUSED the player user-decrypts the live hunt's treasure: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x08e6..0200! [refused from Zama's access list, read on chain by the SDK]
-REFUSED the player user-decrypts the live hunt's paid flag: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x47b8..0000! [refused from Zama's access list, read on chain by the SDK]
-REFUSED the player user-decrypts the live hunt's found flag: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x34ed..0000! [refused from Zama's access list, read on chain by the SDK]
-REFUSED the player user-decrypts the live hunt's winnings: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x966f..0500! [refused from Zama's access list, read on chain by the SDK]
-REFUSED the player user-decrypts the live hunt's dug square 1: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0xf96e..0200! [refused from Zama's access list, read on chain by the SDK]
-REFUSED anyone public-decrypts the live hunt's treasure: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x08e6..0200 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
-REFUSED anyone public-decrypts the live hunt's paid flag: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x47b8..0000 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
-REFUSED anyone public-decrypts the live hunt's found flag: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x34ed..0000 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
-REFUSED anyone public-decrypts the live hunt's winnings: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x966f..0500 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
-REFUSED anyone public-decrypts the live hunt's clue 1: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0xc1f3..0200 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
-REFUSED anyone public-decrypts the live hunt's dug square 1: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0xf96e..0200 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
+HELD control: the player opened its own latest clue through the SDK (2), so the relayer path works right now
+REFUSED a stranger user-decrypts the live hunt's treasure: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0xaBb0..5Fd6 is not authorized to decrypt handle 0x4c96..0200! [refused from Zama's access list, read on chain by the SDK]
+REFUSED a stranger user-decrypts the live hunt's paid flag: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0xaBb0..5Fd6 is not authorized to decrypt handle 0x8dd6..0000! [refused from Zama's access list, read on chain by the SDK]
+REFUSED a stranger user-decrypts the live hunt's found flag: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0xaBb0..5Fd6 is not authorized to decrypt handle 0xdc44..0000! [refused from Zama's access list, read on chain by the SDK]
+REFUSED a stranger user-decrypts the live hunt's winnings: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0xaBb0..5Fd6 is not authorized to decrypt handle 0x2b3f..0500! [refused from Zama's access list, read on chain by the SDK]
+REFUSED a stranger user-decrypts the live hunt's dug square 1: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0xaBb0..5Fd6 is not authorized to decrypt handle 0x09e7..0200! [refused from Zama's access list, read on chain by the SDK]
+REFUSED a stranger user-decrypts the live hunt's clue 1: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0xaBb0..5Fd6 is not authorized to decrypt handle 0xe26a..0200! [refused from Zama's access list, read on chain by the SDK]
+REFUSED the player user-decrypts the live hunt's treasure: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x4c96..0200! [refused from Zama's access list, read on chain by the SDK]
+REFUSED the player user-decrypts the live hunt's paid flag: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x8dd6..0000! [refused from Zama's access list, read on chain by the SDK]
+REFUSED the player user-decrypts the live hunt's found flag: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0xdc44..0000! [refused from Zama's access list, read on chain by the SDK]
+REFUSED the player user-decrypts the live hunt's winnings: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x2b3f..0500! [refused from Zama's access list, read on chain by the SDK]
+REFUSED the player user-decrypts the live hunt's dug square 1: NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x09e7..0200! [refused from Zama's access list, read on chain by the SDK]
+REFUSED anyone public-decrypts the live hunt's treasure: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x4c96..0200 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
+REFUSED anyone public-decrypts the live hunt's paid flag: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x8dd6..0000 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
+REFUSED anyone public-decrypts the live hunt's found flag: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0xdc44..0000 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
+REFUSED anyone public-decrypts the live hunt's winnings: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x2b3f..0500 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
+REFUSED anyone public-decrypts the live hunt's clue 1: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0xe26a..0200 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
+REFUSED anyone public-decrypts the live hunt's dug square 1: DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x09e7..0200 is not allowed for public decryption [refused from Zama's access list, read on chain by the SDK]
   by design and not secrets of the hunt: cUSDT granted the player 4 token handles (its own balance and the amounts it sent or got back)
 NOT TESTED raw requests to Zama's relayer that skip the SDK's access-list check: this audit's scope keeps Zama's services out. The SDK refuses from the same on-chain access list the relayer and key holders read, and that list is what section 2 read directly. Whether Zama's network enforces its own list is Zama's protocol (a named non-goal) and is covered by packages/contracts/scripts/prove-it.ts, not here
 
 Transactions sent by the security wallet in this run:
-  start S2: 0xf7086b7275c449ff6554cf2776f0a68859bd1bb5f1a61805ff305b7ad25c9f85 block 12194866 success gas 3479495 of 4256659
-  dig 1 of S2: 0xf5cc26861f5d7426480e56a4cc8cd1d1faddce996febba4c640887aaf2cc7180 block 12194868 success gas 1682633 of 2036584
+  start S3: 0x4bfd9d03fe761061608bd60cf5c8931890ed7f5b5f93ebce213b0fe8d1885eb3 block 12284054 success gas 3479531 of 4256702
+  dig 1 of S3: 0x27b5d0990a813899e42b45eaa3e63c301a367b2d03fe6f1fedbd8aad63bf0b74 block 12284056 success gas 1682657 of 2036610
 RESULT C1.1: REFUSED as expected (17 attacks refused, 11 checks held); NOT TESTED: 1 (raw requests to Zama's relayer that skip the SDK's access-list check)

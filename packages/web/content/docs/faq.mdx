@@ -33,6 +33,32 @@ Yes. A dark square cannot hold the treasure, but its clue still narrows things d
 
 The best possible play gets back 94.69% of what it puts in over many hunts. The bank's edge is at least 5.3% and it is the same for everyone. The numbers come from a solver, not an estimate. See [Fairness](/docs/fairness).
 
+## The shared island
+
+### What is the shared island?
+
+The second game. Each round, one treasure is buried for everybody. 5 cUSDT buys a book of six shovels, and the first player to dig the treasure's square takes the whole pot. See [The shared island](/docs/the-shared-island).
+
+### Can other players see my clues, or where I dug?
+
+No. Each clue can be opened by your address alone, and your squares by nobody. A rival holding a book in the same round is refused both by Zama's access list. What others can see is that your book exists and how many digs it has made.
+
+### What happens to my 5 cUSDT if someone else finds the treasure?
+
+It stays in the pot they won, and your unused shovels are void. The buy card says so before you pay. The one exception is a fee that lands after the winning dig: it comes straight back, because that book could never have won.
+
+### Does the house take a cut of the pot?
+
+No. Of each 5 cUSDT, 4.5 goes into the pot being played for and 0.5 starts the next round's pot. There is no bank and nothing goes to us.
+
+### Why does my book say "bought" before it says "in the pot"?
+
+The contract never states in the clear whether a book was counted. The site checks the public pot instead, which must have grown by your 4.5 cUSDT. Until that check passes, the screen says "bought".
+
+### Who closes a round?
+
+Anyone. The finder's page does it by itself right after the winning dig. If that does not happen, every visitor is offered a **Close the round** button, and the pot goes to the finder whoever presses it.
+
 ## Trust
 
 ### Can the team see where my treasure is?
@@ -45,7 +71,7 @@ No. The treasure is written once when the hunt starts. The contract cannot be up
 
 ### How do I know a hunt was fair?
 
-Open it on [Check a hunt](/hunt). The page reads the chain and Zama's services from your browser, not from our servers, and ticks only what it has verified. If the player has not published the hunt, you can still check the treasure, and the digs stay private.
+Open it on [Check a hunt](/hunt), or a round of the shared island on [Check a round](/round). The page reads the chain and Zama's services from your browser, not from our servers, and ticks only what it has verified. If the player has not published the hunt, you can still check the treasure, and the digs stay private.
 
 ### What can other people see about my hunt?
 

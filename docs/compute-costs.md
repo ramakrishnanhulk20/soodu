@@ -149,6 +149,126 @@ at 20 wei), for 17,844,294 gas over twelve. Sepolia ETH is free test money. The 
 the deploy at block 12,141,395 paid 17 wei. Source: the totals `npm run measure:gas` prints, summed from
 the receipts above.
 
+## The shared island
+
+The island is the second game: one treasure per round for everybody, a book of six shovels for 5 cUSDT, and
+the whole pot to the first counted dig on the treasure square. Its actions have their own costs.
+
+### Compute per action on the island
+
+Source for every row: `npm run measure:island` in `packages/contracts` (script
+`packages/contracts/scripts/measure-island.ts`), with the same plugin and the same two limits as the solo
+hunt's table above. The command fails if any action goes above half of either limit.
+
+| Action | HCU | Share of 20,000,000 | Depth | Share of 5,000,000 |
+| --- | ---: | ---: | ---: | ---: |
+| `openRound`, the first round | 23,096 | 0.12% | 23,000 | 0.46% |
+| `openRound`, a later round | 23,064 | 0.12% | 23,000 | 0.46% |
+| entry: cUSDT `confidentialTransferAndCall`, whole transaction, counted | 2,013,224 | 10.07% | 739,000 | 14.78% |
+| entry, a wrong fee of 4 cUSDT, refunded | 2,013,224 | 10.07% | 739,000 | 14.78% |
+| entry, the exact fee after the winning dig, refunded | 2,013,224 | 10.07% | 739,000 | 14.78% |
+| `dig`, a miss | 1,662,224 | 8.31% | 698,032 | 13.96% |
+| `dig`, the first counted hit | 1,662,224 | 8.31% | 698,032 | 13.96% |
+| `dig`, an uncounted book on the treasure square | 1,662,224 | 8.31% | 698,032 | 13.96% |
+| `settle`, pot paid and the next round opened | 609,096 | 3.05% | 369,000 | 7.38% |
+| `settle`, payout deferred while new rounds are paused | 0 | 0% | 0 | 0% |
+| `claimPayout` | 586,032 | 2.93% | 369,000 | 7.38% |
+| `sponsor`, 20 cUSDT | 719,064 | 3.60% | 531,032 | 10.62% |
+| `requestReveal`, `confirmReveal`, `publish` | 0 | 0% | 0 | 0% |
+
+What the table shows:
+
+- An entry is the heaviest action, at about 10% of the transaction limit and 15% of the depth limit.
+- Six digs gave one single (HCU, depth) pair: hits and misses, counted books and uncounted ones. Three entries
+  gave one single pair too: a counted fee, a wrong fee and a fee that arrived after the winning dig. The cost
+  of a dig or an entry says nothing about the square, the fee or the treasure.
+- A settle is one cUSDT payout, 586,032, plus the opening of the next round, 23,064.
+- The very first entry, where the island becomes a cUSDT holder, measured 2,013,256, which is 32 more.
+- One book played to the end, an entry, six digs and the settle, asks for 12,595,664 HCU over eight
+  transactions. Each transaction is metered on its own.
+
+### Gas on Sepolia, the island
+
+Source for every row: `npm run measure:island-gas` in `packages/contracts` (script
+`packages/contracts/scripts/live-gas-island.ts`), run on 6 December 2026 up to block 12,283,769. It finds every
+island transaction from the island's own events, starting at its deploy block, and reads each receipt. It needs
+no key. So far that is 47 transactions. 28 came from plain wallets: the rounds played on 25 November 2026 by
+`npm run prove-island`, `npm run prove-island-reveal` and the attack scripts in `security/attacks`, and one
+deposit into round 5's pot on 6 December 2026 by `npm run sponsor:island`. 19 came from a guest in the browser
+on 6 December 2026, through Privy's sponsored send, where a bundler carries the call and Privy pays for it.
+
+| Action | Gas used, plain wallet | Gas used, sponsored send |
+| --- | ---: | ---: |
+| `openRound`, the first round | 1,484,500 ([tx][i-open]) | not run |
+| entry with a freshly encrypted fee, as the site sends it | 3,084,842 to 3,084,850 ([book 2][i-entry2] [book 4][i-entry4] [book 6][i-entry6]) | 3,246,098 to 3,246,134 ([book 7][i-entry7] [book 8][i-entry8] [book 9][i-entry9]) |
+| entry, the first cUSDT the island ever received | 3,287,159 ([book 1][i-entry1]) | happens once |
+| entry paid with a handle the payer already held (attack scripts only) | 2,908,275 ([book 3][i-entry3] [book 5][i-entry5]) | not run |
+| `dig`, each of 14 and of 8 | 1,765,933 to 1,765,993 ([1][i-dig1] [2][i-dig2] [3][i-dig3] of book 1) | 1,927,160 to 1,927,208 ([1][i-dig71] [2][i-dig72] of book 7, [1][i-dig81] to [6][i-dig86] of book 8) |
+| `settle`, pot paid and the next round opened | 2,623,770 to 2,623,782 ([round 1][i-settle1] [round 2][i-settle2]) | 2,785,305 to 2,785,341 ([round 3][i-settle3] [round 4][i-settle4]) |
+| `requestReveal` | 176,805 ([tx][i-request]) | 337,583 to 337,595 ([round 3][i-request3] [round 4][i-request4]) |
+| `confirmReveal` | 384,152 ([tx][i-confirm]) | 545,639 to 545,663 ([round 3][i-confirm3] [round 4][i-confirm4]) |
+| `publish` | 908,475 with 3 digs ([tx][i-publish3]), 177,294 with none ([tx][i-publish0]) | 825,538 with 2 digs ([tx][i-publish7]), 1,800,448 with 6 ([tx][i-publish8]) |
+| `claimPayout` | not run on Sepolia: no payout has been deferred there | not run |
+| `sponsor`, 100 cUSDT into round 5 | 1,112,839 ([tx][i-sponsor]) | not run |
+| deploy `SharedIsland` | 23,368,602 ([tx][i-deploy]) | not applicable |
+
+A sponsored send costs about 161,000 gas more than the same call from a plain wallet, whatever the call:
+160,778 to 161,571 on the five actions measured both ways. That is the bundle's own work around the call, and
+it comes to 5% on an entry, 9% on a dig and 6% on a settle. Plain wallets paid 12 to 17 wei per gas. Bundles
+paid about 0.101 gwei per gas, which Privy's sponsorship covers.
+
+The first entry cost more because cUSDT created the island's balance instead of adding to it, which happens
+once. The 14 plain-wallet digs emitted the same 41 events, and digs in the same position in their block used
+the same execution gas to the unit (`security/results/i6-1-shape.log`). The eight sponsored digs used
+1,927,160 to 1,927,208 gas. The two that hit used 1,927,196 and 1,927,184, inside the range of the six
+misses. The steps between them are multiples of 12, the price of a non-zero byte against a zero byte in the
+encrypted input.
+
+### Why a settle asks for a 4.74M gas limit and pays for 2.62M
+
+`settle` checks the key holders' signatures on the marker, closes the round and draws the next round's
+treasure. Only then does it hand cUSDT exactly `PAYOUT_GAS`, 3,000,000 gas, for the payment, after checking
+that at least 3,000,000 + 3,000,000 / 63 + 10,000 = 3,057,619 gas is left. It reverts with `PayoutOutOfGas`
+if not, for the same reason as the solo hunt's `finish`: without that floor, anyone could send too little
+gas, make the payout fail and push the winner onto the slower `claimPayout` path.
+
+So the limit a settle needs is everything it does before that check, plus 3,057,619. Measured three ways on 6
+December 2026:
+
+- 4,735,000, to the nearest 1,000, by replaying round 1's real proof against the live island's state without
+  sending anything;
+- 4,710,000 handed to `settle` on a fork of Sepolia, with that same proof going through Zama's real signature
+  check (`test_settleGasBoundaryWithARealProof` in `packages/contracts-forge/test/IslandFork.t.sol`); a
+  transaction adds its base cost and its calldata on top;
+- round 1's own settle, sent with viem's estimate of 4,770,023 and using 2,623,770
+  ([tx][i-settle1b]). Round 2's was sent with 5,724,062 and used 2,623,782.
+
+A sponsored send cannot carry a limit of the sender's choosing: the bundler estimates it. Round 3's settle,
+sent from the browser on 6 December 2026, is the one sample so far: the bundler gave the call 6,548,442 gas
+(7,460,388 for the whole bundle), it went through on the first try and used 2,785,305
+([tx][i-settle3]). One sample is not a guarantee, so the site still sends a settle again, once, if it comes
+back `PayoutOutOfGas`.
+
+The signature check alone costs 353,757 gas on the fork. Ethereum charges only for gas used, so whoever settles
+pays for about 2.62M and the rest of the limit is never spent. A sender estimates the gas and never sends a
+settle with a fixed limit below 5,000,000; the fork test fails if the need ever comes within 100,000 of that.
+
+### One whole round on the island
+
+Round 1, as it was played from a plain wallet: one book, three digs and the settle used 11,208,880 gas
+(3,287,159 for the entry, 5,297,951 for the digs, 2,623,770 for the settle). Revealing the treasure and
+publishing that book added three transactions and 1,469,432 gas.
+
+Round 3, as a guest played it in the browser through Privy's sponsored send: one book, two digs and the settle
+used 9,885,795 gas (3,246,098 for the entry, 3,854,392 for the digs, 2,785,305 for the settle). Revealing the
+treasure and publishing that book added three transactions and 1,708,796 gas.
+
+Round 4, played the same way to its sixth dig: one book, six digs and the settle used 17,594,555 gas
+(3,246,098 for the entry, 11,563,116 for the digs, 2,785,341 for the settle). Revealing the treasure and
+publishing that book added three transactions and 2,683,670 gas.
+
+All 47 island transactions so far used 87,692,544 gas, not counting the deploy. Source: the receipts above.
+
 [zama-hcu]: https://docs.zama.org/protocol/solidity-guides/development-guide/hcu
 [outfit]: https://sepolia.etherscan.io/tx/0xce2641859636aeeec0564c9bddaef14e2c04238a9eab316e7a6e582b526aaacf
 [start]: https://sepolia.etherscan.io/tx/0x7f959817aeb2b6409b5145cef1dd0631c07c800de072a49073525289588717b8
@@ -183,3 +303,37 @@ the receipts above.
 [p-dig5]: https://sepolia.etherscan.io/tx/0xd0fd214bf7a6dde49fbd33b586439ca52f45abc343b113d58c292cbcb57ab68c
 [p-dig6]: https://sepolia.etherscan.io/tx/0x0b11428db60e7b6d37074e08fe394cc7ec753e446691ddb2676724127d7b451f
 [p-finish]: https://sepolia.etherscan.io/tx/0x8f5bc18ca786222d8cb1db51ca313d2ae834c650f1cdacfda1a7b358723d6905
+[i-open]: https://sepolia.etherscan.io/tx/0x4a451931f2757bc87cb9d3c7495a20e81ce65be4274d79b4579d5912a7ef1da9
+[i-entry2]: https://sepolia.etherscan.io/tx/0xc7851153aa7698edcf2e4661a053ce48e0dfcf89582eeabd763d592c3839816d
+[i-entry4]: https://sepolia.etherscan.io/tx/0x06c1b89139ef4c5b8817722780713a0eb6003f652e14e08f7fc7f2b0e456e61c
+[i-entry6]: https://sepolia.etherscan.io/tx/0x8719f408f4d700819a2d83d3d1f543feb5188750ce42f2f046e1bf819747e2a1
+[i-entry1]: https://sepolia.etherscan.io/tx/0x2c588d1e07b1687e99e3690c8209da73a6c20c02c7c893657cbc51cddb05de57
+[i-entry3]: https://sepolia.etherscan.io/tx/0x373aa391f44a7b7e6e4f5629cc9ab0095af29bc6646bba070c56c1f4791d0cf7
+[i-entry5]: https://sepolia.etherscan.io/tx/0xdada1fa4ac73a5e5d01f836f0012801b369761d6c1bed47a08bc525a2d828923
+[i-dig1]: https://sepolia.etherscan.io/tx/0xfa69945d92aaa550ee4fedf0c32e6a0be15e1bbaa9f6778e7a63f1c69f774f78
+[i-dig2]: https://sepolia.etherscan.io/tx/0x8f94835c05e8dab332e00e366ebb6428b73c16579d50110e8f1dbc9a33993a02
+[i-dig3]: https://sepolia.etherscan.io/tx/0xa76f56b8bd5f503921e5939a6c097b0f8f49aa02b6130b88c110f39b045c9e27
+[i-settle1]: https://sepolia.etherscan.io/tx/0x7115b0c1996d9a1f84cdb3658e731eb2a7c0c4dc24d9ea24613775f90ca058db
+[i-settle2]: https://sepolia.etherscan.io/tx/0x7dbf4ef20f6c7d2780d2c0b626b7a3295ec5be434bf38210f74c3a669421b1fc
+[i-request]: https://sepolia.etherscan.io/tx/0x01f34c5fe7a62c4cadd9c48c12c5e17cdbc6ceee0067165187dd1337949d57db
+[i-confirm]: https://sepolia.etherscan.io/tx/0xc774413fc05de922629c14a0669912d27c4771048b356b50d55ff1ed3269b9a1
+[i-publish3]: https://sepolia.etherscan.io/tx/0x12a3a26871d08c60d5b9dda5a866c5b8298ad901f7257d73a6934d81e0402b54
+[i-publish0]: https://sepolia.etherscan.io/tx/0x7f81e01cecf9e7d9f7d6d2b7cdce55faf49188c52f8e9b57fe81eb8d0b39bdce
+[i-settle1b]: https://sepolia.etherscan.io/tx/0x7115b0c1996d9a1f84cdb3658e731eb2a7c0c4dc24d9ea24613775f90ca058db
+[i-deploy]: https://sepolia.etherscan.io/tx/0x27ef615e31e59f3177b32ac53116ae74280519ccafec2550fa41ea96165457ed
+[i-entry7]: https://sepolia.etherscan.io/tx/0xb3a9b8ae996f80e956d91c88794666f515171f9e1685e8f83fe38c638245ecb5
+[i-entry8]: https://sepolia.etherscan.io/tx/0x742a386217ca501fabd2b34907ceb79c234613e3ef97bf2987df97a15af5f720
+[i-entry9]: https://sepolia.etherscan.io/tx/0xbb3fe82d0190ec2ef835c40603c4de9a1fb006ebc7e1c4b07d737f5000ae7aa7
+[i-dig86]: https://sepolia.etherscan.io/tx/0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c
+[i-settle4]: https://sepolia.etherscan.io/tx/0x470f70292efb31ac398124a0179730989e975d72640d266763420907ecf0068e
+[i-request4]: https://sepolia.etherscan.io/tx/0xb8b73f870c10e4428fe6d644038e0a2eca97edd8893b77c7a79fab968db66cee
+[i-confirm4]: https://sepolia.etherscan.io/tx/0x0aea6a9b63aa21c4c7ac70a174ec450032c7381bfb2b35f1b44eeeb6030a8bb0
+[i-publish8]: https://sepolia.etherscan.io/tx/0x069cfc6fb46312e7a0cc1d72a4bff14d87f4bc73288a62cbb6b5cbcd3bf9b374
+[i-sponsor]: https://sepolia.etherscan.io/tx/0x68bfc7ae4d8c43a0389e37fd3a61fe9bdf1105322643445caafc6f2d9722a502
+[i-dig71]: https://sepolia.etherscan.io/tx/0x298c948b5ce9d5d4f058559e3ecc048d915ceda6cabcd0cee5059436565e5c4d
+[i-dig72]: https://sepolia.etherscan.io/tx/0x02f8b55277350759145c5fc9bd36aa85b4369de7516fb7c82e379ab0dadd862c
+[i-dig81]: https://sepolia.etherscan.io/tx/0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0
+[i-settle3]: https://sepolia.etherscan.io/tx/0xb870842a1a49750b50832866b7fbc1f437fdcf323a47803ceecfa040a5b0b375
+[i-request3]: https://sepolia.etherscan.io/tx/0xada92e84443128b2509f66dac95d00fad293537bcc2b6c85c75ccdc7ebd36ff2
+[i-confirm3]: https://sepolia.etherscan.io/tx/0xd023db1abdd4c8de04a6301162c40642dcf8c7f01bef02d258a6155884410b59
+[i-publish7]: https://sepolia.etherscan.io/tx/0x2d6f7b6acf0dfc862c6c53cab809b01221574581056c2eee6af0b22d2dc5fccc

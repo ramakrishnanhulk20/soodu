@@ -854,6 +854,28 @@ a.pl-slot-link:hover {
   font-size: 12px;
 }
 
+/* The way to the game's other mode. Its link draws its underline in from the left on hover, like the text buttons. */
+.pl-other {
+  margin-top: 12px;
+}
+
+.pl-other a {
+  padding-bottom: 2px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--color-gold);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size 160ms ease-out;
+}
+
+.pl-other a:hover {
+  background-size: 100% 1px;
+}
+
 .pl-no-scene {
   position: absolute;
   inset: 0;
@@ -1059,6 +1081,17 @@ a.pl-slot-link:hover {
 @media (min-width: 1024px) and (max-width: 1279px) {
   .pl-banner-slot[data-slot="top"] {
     top: 80px;
+  }
+
+  /* The result card reaches past the middle of the screen here. The rack moves to the left edge, and the counter,
+     which has nothing left to count, gives it the room. */
+  .pl-root[data-phase="finished"] .pl-bottom-centre {
+    left: 24px;
+    transform: none;
+  }
+
+  .pl-root[data-phase="finished"] .pl-counter {
+    display: none;
   }
 }
 
@@ -1397,6 +1430,7 @@ a.pl-slot-link:hover {
   .pl-text-button,
   .pl-reset,
   .pl-replay-button,
+  .pl-other a,
   .pl-toggle[data-placed="yes"] .pl-toggle-line {
     transition: none;
   }

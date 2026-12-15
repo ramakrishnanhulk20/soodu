@@ -31,8 +31,8 @@ The game is played with cUSDT, Zama's confidential test dollar on Sepolia. It ha
 
 Because there are no wallet popups, the site signs on your behalf. It is limited, in code, to two things:
 
-1. one transaction per action you press, on Sepolia only, to one of three fixed addresses: the game, the Outfitter and cUSDT;
-2. the decryption permit, which names only the game and cUSDT and lasts one day at most.
+1. one transaction per action you press, on Sepolia only, to one of four fixed addresses: the solo game, the shared island, the Outfitter and cUSDT;
+2. the decryption permit, which names only the game you are playing and cUSDT, and lasts one day at most.
 
 It never asks your wallet to approve a token spender or to delegate to another contract. The page's security policy also restricts which servers it may talk to: Sepolia, Zama's relayer and key store, and Privy.
 
@@ -45,3 +45,10 @@ This is still a real limit of the design, and the [threat model](/docs/security)
 - A new device knows less. Your dug squares are encrypted on chain, and only your first browser remembers which squares they were. On a new device the site can still open your clues, and it will ask you to tap a square if it needs one to finish the hunt.
 - Anyone can close an abandoned hunt. After the 60-minute dig window, any address may finish it, and the prize, if there is one, still goes to its player.
 - Publishing is yours alone. See [Check a hunt](/docs/check-a-hunt).
+
+## Your books on the shared island
+
+- The same wallet and the same cUSDT play [the shared island](/island). You may hold any number of books, in the same round or in several.
+- A book resumes like a hunt does: come back in the same browser and its squares, its clues and whether it was counted are all there.
+- The island never sends you test money by itself. The **Get 100 test cUSDT** button there is always yours to press.
+- A book lasts as long as its round. When someone finds the treasure, the unused shovels of every book in that round are void.

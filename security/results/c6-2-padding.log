@@ -1,5 +1,5 @@
 C6.2 a padding dig is an ordinary dig and never changes the winnings
-Run at 2026-11-23T10:06:00.668Z on Sepolia (11155111). Script: security/attacks/c6-2-padding.ts
+Run at 2026-12-07T05:00:55.447Z on Sepolia (11155111). Script: security/attacks/c6-2-padding.ts
 
 HELD hunt 2: digs 3, 4, 5, 6 re-dug a square already dug (0x7a (column 10, row 7)), and the winnings are still the first hit's, 25 cUSDT
 HELD hunt 2: every dig, repeats included, carried a different encrypted input, so the chain does not show that a square was repeated [6 distinct handles for 6 digs]
@@ -23,10 +23,14 @@ HELD hunt 24: digs 5, 6 re-dug a square already dug (0x7e (column 14, row 7)), a
 HELD hunt 24: every dig, repeats included, carried a different encrypted input, so the chain does not show that a square was repeated [6 distinct handles for 6 digs]
 HELD hunt 24: the repeat digs emitted the same events as the first-time digs
 HELD hunt 24: the repeat digs used the same execution gas as the first-time digs [between 1657053 and 1657057; the 4 gas step follows the block, see C6.1]
-  10 published hunts read; 6 of them repeated a square
+HELD hunt 26: digs 6 re-dug a square already dug (0x4d (column 13, row 4)), and the winnings are still the first hit's, 3 cUSDT
+HELD hunt 26: every dig, repeats included, carried a different encrypted input, so the chain does not show that a square was repeated [6 distinct handles for 6 digs]
+HELD hunt 26: the repeat digs emitted the same events as the first-time digs
+HELD hunt 26: the repeat digs used the same execution gas as the first-time digs [between 1657057 and 1657057; the 4 gas step follows the block, see C6.1]
+  11 published hunts read; 7 of them repeated a square
   seen while testing C1.3: the game accepts a player's own earlier input a second time. A padding dig that reused an input, instead of encrypting the square again, would show on chain as the same handle twice. The site must encrypt afresh for every padding dig.
 NOT TESTED the site's half of C6.2: that every hunt played on the site is padded to six digs, one send per dig at the pace of played digs, with finish alone. The site is not built yet, and this audit covers the contracts
   someone scripting the contract directly can still stop early and show their own result: the threat model says so.
 
 No transaction was sent in this run.
-RESULT C6.2: HELD as expected (0 attacks refused, 22 checks held); NOT TESTED: 1 (the site's half of C6.2)
+RESULT C6.2: HELD as expected (0 attacks refused, 26 checks held); NOT TESTED: 1 (the site's half of C6.2)

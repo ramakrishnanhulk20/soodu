@@ -5,12 +5,13 @@ description: The tests, the one command that plays and attacks a real hunt on Se
 
 Everything Soodu claims can be run. This page lists the commands, what each one proves, and what it does not.
 
-You need Node 26. The security scripts also need Foundry (`forge`). Commands are run from [the project's repository](https://github.com/ramakrishnanhulk20/soodu), which has four parts:
+You need Node 26. The security scripts also need Foundry (`forge`). Commands are run from [the project's repository](https://github.com/ramakrishnanhulk20/soodu), which has five parts:
 
 | Folder | What is in it |
 | --- | --- |
-| `packages/contracts` | SoloHunt, Outfitter, their tests, and the deploy and proof scripts |
-| `packages/web` | The site: landing page, game, check, peek and these docs |
+| `packages/contracts` | SoloHunt, SharedIsland, Outfitter, their tests, and the deploy and proof scripts |
+| `packages/contracts-forge` | Fuzz, invariant and Sepolia fork tests on Foundry |
+| `packages/web` | The site: landing page, both games, the check pages, peek and these docs |
 | `security` | Attack scripts against the live contracts, with their saved output |
 | `tools/odds` | The solver behind the published odds, with its brute-force check |
 
@@ -25,10 +26,20 @@ npm test
 Expected last lines:
 
 ```text
-  74 passing (40s)
+  141 passing (2m)
 ```
 
-These run on a local chain with Zama's mock of the encrypted operations. They cover the clue rule (the plain rule for all 65,536 pairs, the encrypted path on 323 sampled pairs), every stage of a hunt, every revert, the money rules and the owner's limits. They do not cover Sepolia's real coprocessors or the relayer. The next command does.
+These run on a local chain with Zama's mock of the encrypted operations. They cover the clue rule (the plain rule for all 65,536 pairs, the encrypted path on 323 sampled pairs), every stage of a hunt, every revert, the money rules and the owner's limits. For the shared island they cover every stage of a round, the marker after a dig on every one of the 256 squares, who can open what, the pot's accounting and the settle. They do not cover Sepolia's real coprocessors or the relayer. The next command does.
+
+The Foundry suite adds fuzzing, invariants over 25,600 random calls for each game, and fork tests against Zama's real contracts on Sepolia:
+
+```bash
+cd packages/contracts-forge
+npm install
+forge test
+```
+
+Expected last line: `27 tests passed, 0 failed, 0 skipped`.
 
 ## Prove it on Sepolia
 
@@ -53,12 +64,34 @@ Every line it prints starts with `PASS`, `REFUSED` or `SURPRISE`. It exits with 
 A second command covers the ending. Give it the hunt number that the first command printed on its last line, with the same wallet, because only a hunt's own player may publish it:
 
 ```bash
-npm run prove-reveal -- 24 --wait --player-key-file ./player.json
+npm run prove-reveal -- 26 --wait --player-key-file ./player.json
 ```
 
-Replace 24 with your hunt's number.
+Replace 26 with your hunt's number.
 
 It waits out the reveal delay if needed, reveals the treasure with Zama's signatures, checks them with Zama's verifier before using any value, and compares every clue with the contract's own rule.
+
+### The same for the shared island
+
+```bash
+npm run prove-island -- --player-key-file ./player.json
+```
+
+It buys a book in the open round and digs like a player, while a fresh rival wallet tries to open the treasure and the player's squares, clues and counted flag, privately and publicly, and tries every call it should not be able to make. Our run played round 1 and ended "13 checks passed, 33 attacks refused, 0 surprises."
+
+```bash
+npm run prove-island-reveal -- 1 --wait --player-key-file ./player.json
+```
+
+Replace 1 with the round the first command printed. It reveals the round's treasure once the delay has passed, publishes the player's books, and checks that every clue follows the contract's rule and that the public marker named the winning book from the first counted dig on the treasure, not before. Ours ended "15 checks passed, 0 attacks refused, 0 surprises."
+
+### Add to the island's pot
+
+```bash
+npm run sponsor:island -- 10 --check --player-key-file ./player.json
+```
+
+It mints 10 free test USDT if the wallet is short, lets the island take it, and deposits it into the open round's pot in public. With `--check` it has Zama open the pot as it stood before and after, checks the signatures with Zama's verifier, and fails unless the pot grew by exactly the deposit. That is how round 5's pot got its 100 cUSDT from us. That run ended "5 checks passed, 0 surprises. Round 5."
 
 ## The site's tests
 
@@ -68,7 +101,7 @@ npm install
 npm run test
 ```
 
-Expected: 73 tests, 73 passing. They cover the game's browser logic (the order of actions, padding, resume, payouts), the one module every transaction goes through (what it refuses to send, and how it reads a sponsored receipt), the rules of the check page, the rules of the peek page and the hunt log. They run against scripted chains, so the live checks on Sepolia are done separately, in a real browser.
+Expected: 188 tests, 188 passing. They cover the game's browser logic (the order of actions, padding, resume, payouts, the measured wait before a first dig), the island's (buying, the counted check, digging, closing a round, claiming), the one module every transaction goes through (what it refuses to send, and how it reads a sponsored receipt), the rules of both check pages, the rules of the peek page, the hunt log and the island's public log. They run against scripted chains, so the live checks on Sepolia are done separately, in a real browser.
 
 ## Run the site
 
@@ -81,9 +114,9 @@ npm run dev
 | Setting | What to put |
 | --- | --- |
 | `NEXT_PUBLIC_PRIVY_APP_ID` | An app id from [Privy's dashboard](https://dashboard.privy.io). It is public by design. The app needs guest accounts, email and Google sign-in, and gas sponsorship on Sepolia with "Allow transactions from the client" switched on. |
-| `NEXT_PUBLIC_SEPOLIA_RPC_URL` | Optional. A Sepolia RPC URL. It is sent to every visitor, so use a free, capped key. Empty means a public endpoint. |
+| `NEXT_PUBLIC_SEPOLIA_RPC_URL` | Optional. A Sepolia RPC URL, tried first when set. It is sent to every visitor, so use a free, capped key. A free plan may cap how many blocks one log read covers (Alchemy's allows 10): the site then takes its log reads from the public endpoints and everything else from this one. Empty means two public endpoints, one behind the other: a read the first refuses goes to the second. |
 
-The check page, the peek page and these docs need no Privy app at all. Open `http://localhost:3000/hunt/23` or `http://localhost:3000/peek` and they work against Sepolia as they are.
+The check pages, the peek page and these docs need no Privy app at all. Open `http://localhost:3000/hunt/23`, `http://localhost:3000/round/4` or `http://localhost:3000/peek` and they work against Sepolia as they are.
 
 ## The attack scripts
 
@@ -93,7 +126,7 @@ npm install
 npm run attack:all
 ```
 
-Each script takes one claim from the threat model, tries to break it on the live contracts or on a local fork of Sepolia, and prints what happened. The saved output of the last run is in `security/results/`, with one verdict per script in `summary.log`: 32 scripts, each ending "REFUSED as expected" or "HELD as expected". A full run waits out one reveal delay and takes about an hour.
+Each script takes one claim from the threat model, tries to break it on the live contracts or on a local fork of Sepolia, and prints what happened. The saved output of the last run is in `security/results/`, with one verdict per script in `summary.log`: 37 scripts, five of them for the shared island, each ending "REFUSED as expected" or "HELD as expected". A full run of the 32 solo scripts waited out one reveal delay and took about an hour (23 November 2026). The island's five were added later and have been run one at a time, not yet as part of one full run. Two of them, `i1-1-sealed` and `i2-settle`, play the island's open round with your wallet, and the second wins it and takes its pot. That is the game working as written, and it is what a full run does to whichever round is open.
 
 This is a self-audit by the team that wrote the code. It is not an independent audit.
 
@@ -104,7 +137,7 @@ cd packages/contracts
 npm run watch:live
 ```
 
-A read-only look at the live game that needs no key and never asks Zama's relayer. GitHub runs it once a day. It fails if new hunts are paused, if the bank has little room left, if Zama's compute meter has switched its allowlist on without the game on it, or if any value that must still be sealed, in the newest 40 hunts, is marked publicly decryptable on Zama's access list.
+A read-only look at the live game that needs no key and never asks Zama's relayer. GitHub runs it once a day. It fails if new hunts are paused, if the bank has little room left, if Zama's compute meter has switched its allowlist on without the game on it, or if any value that must still be sealed, in the newest 40 hunts, is marked publicly decryptable on Zama's access list. For the shared island it also fails if new books are paused, if no round is open, if a pot is waiting for a winner who has not been paid, or if a sealed value of its newest rounds and books is marked publicly decryptable.
 
 ## What none of this proves
 

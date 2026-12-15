@@ -1,18 +1,21 @@
 TIDY leave no hunt of the security wallet live
-Run at 2026-11-23T10:06:36.506Z on Sepolia (11155111). Script: security/attacks/tidy.ts
+Run at 2026-12-07T05:13:45.667Z on Sepolia (11155111). Script: security/attacks/tidy.ts
 
-HELD hunt 25 (S2) was still live and is now finished [finish https://sepolia.etherscan.io/tx/0xd70c6089bd81f79d2756e80534888dd9a6e88ff11ddc1b343601778724fbf738]
+HELD hunt 29 (S5) was still live and is now finished [finish https://sepolia.etherscan.io/tx/0x3db08033fe509f2dbfb0f4e7b3162c8a328eb76b87c7e1f1c2dbad19c60c13ca]
 HELD the security wallet has no live hunt
   hunt 4 (U0, sent nothing (zero handle, empty proof, no relayer request)): Revealed, 0 digs, published
   hunt 5 (U4, sent 4 cUSDT): Revealed, 0 digs
   hunt 6 (UW, sent the whole balance, 100 cUSDT): Revealed, 0 digs
   hunt 7 (U6, sent 6 cUSDT): Revealed, 1 digs, published
   hunt 8 (P5, sent 5 cUSDT): Revealed, 6 digs, published
-  hunt 16 (S1, sent 5 cUSDT): Finished, 1 digs
+  hunt 16 (S1, sent 5 cUSDT): Revealed, 1 digs
   hunt 25 (S2, sent 5 cUSDT): Finished, 1 digs
-  security wallet 0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6: 0.000999999035144549 Sepolia ETH left, 42 transactions sent in all
-  the game can still take 10975 hunts
+  hunt 27 (S3, sent 5 cUSDT): RevealRequested, 1 digs
+  hunt 28 (S4, sent 5 cUSDT): Finished, 1 digs
+  hunt 29 (S5, sent 5 cUSDT): Finished, 1 digs
+  security wallet 0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6: 0.000991940690279259 Sepolia ETH left, 70 transactions sent in all
+  the game can still take 10971 hunts
 
 Transactions sent by the security wallet in this run:
-  finish S2: 0xd70c6089bd81f79d2756e80534888dd9a6e88ff11ddc1b343601778724fbf738 block 12195001 success gas 1056418 of 3827454
+  finish S5: 0x3db08033fe509f2dbfb0f4e7b3162c8a328eb76b87c7e1f1c2dbad19c60c13ca block 12286755 success gas 1056414 of 3804477
 RESULT TIDY: HELD as expected (0 attacks refused, 2 checks held)

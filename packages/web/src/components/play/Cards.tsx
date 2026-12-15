@@ -7,7 +7,8 @@ import { DISCLAIMER } from "@/lib/disclaimer";
 import { easeOutExpo } from "@/lib/ease";
 import { ENTRY_FEE } from "@/lib/game/contracts";
 import { formatCusdt, type GameActions, type GameView, SHOVELS } from "@/lib/game/machine";
-import { CLUE_SENTENCES, CLUE_WORDS, FINISHED_REVEAL_NOTE, heatHex, LINK_EXISTING_CODE, PRIZE_LABELS } from "./copy";
+import { type StartMeasure, startLine } from "@/lib/game/startClock";
+import { CLUE_SENTENCES, CLUE_WORDS, FINISHED_REVEAL_NOTE, heatHex, ISLAND_WAY, LINK_EXISTING_CODE, PRIZE_LABELS } from "./copy";
 import { Spinner, Tick } from "./Icons";
 import { paddingShovel } from "./flight";
 import { squareName } from "./squareName";
@@ -29,7 +30,7 @@ export function CardMotion({ reduced, children }: { reduced: boolean; children: 
   );
 }
 
-function Eyebrow({ children }: { children: ReactNode }) {
+export function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <p className="hero-chip pl-eyebrow">
       <span className="hero-chip-dot" aria-hidden />
@@ -48,7 +49,7 @@ function PrizeChips() {
   );
 }
 
-function Primary({ children, onClick, disabled = false, spinner = false }: { children: ReactNode; onClick?: () => void; disabled?: boolean; spinner?: boolean }) {
+export function Primary({ children, onClick, disabled = false, spinner = false }: { children: ReactNode; onClick?: () => void; disabled?: boolean; spinner?: boolean }) {
   return (
     <button type="button" className="btn btn-large pl-button" onClick={onClick} disabled={disabled}>
       {spinner && <Spinner size={14} />}
@@ -57,7 +58,7 @@ function Primary({ children, onClick, disabled = false, spinner = false }: { chi
   );
 }
 
-function Ghost({ children, onClick, disabled = false }: { children: ReactNode; onClick?: () => void; disabled?: boolean }) {
+export function Ghost({ children, onClick, disabled = false }: { children: ReactNode; onClick?: () => void; disabled?: boolean }) {
   return (
     <button type="button" className="btn btn-large btn-ghost pl-button" onClick={onClick} disabled={disabled}>
       {children}
@@ -81,7 +82,7 @@ function stepOf(status: string | null): number | null {
   return null;
 }
 
-function Ring({ state }: { state: "empty" | "active" | "done" }) {
+export function Ring({ state }: { state: "empty" | "active" | "done" }) {
   return (
     <span className="pl-step-ring" data-state={state} aria-hidden>
       {state === "done" && <Tick size={12} />}
@@ -125,6 +126,18 @@ function Checklist({ view, startedId }: { view: GameView; startedId: bigint | nu
   );
 }
 
+/** The way to the game's other mode, on the cards a player reads before paying. */
+export function OtherWay({ way }: { way: { lead: string; link: string; href: string } }) {
+  return (
+    <p className="pl-card-small pl-other">
+      {way.lead}{" "}
+      <Link href={way.href} prefetch={false}>
+        {way.link}
+      </Link>
+    </p>
+  );
+}
+
 /** The card on the left for every phase before the first dig. */
 export function PhaseCard({ view, actions, startedId }: { view: GameView; actions: GameActions; startedId: bigint | null }) {
   const { phase } = view;
@@ -146,6 +159,7 @@ export function PhaseCard({ view, actions, startedId }: { view: GameView; action
         </div>
         {loading && <p className="pl-card-note">Waking the island</p>}
         {phase === "signed-out" && <p className="pl-card-small">A guest wallet lives in this browser for 30 days. Sign in any time to keep it.</p>}
+        <OtherWay way={ISLAND_WAY} />
         <p className="pl-card-small pl-card-fine">{DISCLAIMER}</p>
       </div>
     );
@@ -182,6 +196,7 @@ export function PhaseCard({ view, actions, startedId }: { view: GameView; action
         )}
       </div>
       {paused && <p className="pl-card-paused">New hunts are paused for now. Your cUSDT is safe.</p>}
+      <OtherWay way={ISLAND_WAY} />
       <p className="pl-card-small pl-card-fine">{DISCLAIMER}</p>
     </div>
   );
@@ -265,8 +280,11 @@ export interface BannerContent {
   action?: { label: string; onClick: () => void };
 }
 
-/** The banner for the one thing worth saying right now, top centre. */
-export function bannerFor(view: GameView, actions: GameActions, buried: boolean): BannerContent | null {
+/**
+ * The banner for the one thing worth saying right now, top centre. `waited` is the player's own measured wait for
+ * the hunt that has just started, and adds its line under "A treasure is buried".
+ */
+export function bannerFor(view: GameView, actions: GameActions, buried: boolean, waited: StartMeasure | null = null): BannerContent | null {
   const error = view.error;
   if (error !== null) {
     if (error.code === LINK_EXISTING_CODE) {
@@ -292,7 +310,8 @@ export function bannerFor(view: GameView, actions: GameActions, buried: boolean)
     case "finishing":
       return { key: "finishing", title: "Closing your hunt", body: "Your prize, if any, is paid in this step, encrypted. About 10 s." };
     default:
-      return buried ? { key: "buried", title: "A treasure is buried. Nobody can see where: not you, not us, not the chain." } : null;
+      if (!buried) return null;
+      return { key: "buried", title: "A treasure is buried. Nobody can see where: not you, not us, not the chain.", body: waited === null ? undefined : startLine(waited) };
   }
 }
 
@@ -365,7 +384,9 @@ export interface ClueCardData {
   unpaid: boolean;
 }
 
-export function ClueCardView({ card, reduced }: { card: ClueCardData; reduced: boolean }) {
+const UNPAID_HUNT = "This hunt was not paid, so this clue says nothing.";
+
+export function ClueCardView({ card, reduced, unpaidText = UNPAID_HUNT }: { card: ClueCardData; reduced: boolean; unpaidText?: string }) {
   const colour = card.unpaid ? "#B9A8D6" : heatHex(card.clue);
   return (
     <motion.div
@@ -378,7 +399,7 @@ export function ClueCardView({ card, reduced }: { card: ClueCardData; reduced: b
       <p className="face-display pl-clue-word" style={{ color: colour }}>
         {card.unpaid ? "?" : CLUE_WORDS[card.clue]}
       </p>
-      <p className="pl-clue-text">{card.unpaid ? "This hunt was not paid, so this clue says nothing." : CLUE_SENTENCES[card.clue]}</p>
+      <p className="pl-clue-text">{card.unpaid ? unpaidText : CLUE_SENTENCES[card.clue]}</p>
     </motion.div>
   );
 }

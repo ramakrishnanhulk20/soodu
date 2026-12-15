@@ -1,5 +1,5 @@
 C4.3 a hunt with no digs still finishes, reveals and publishes
-Run at 2026-11-23T10:04:05.748Z on Sepolia (11155111). Script: security/attacks/c4-3-zero-dig.ts
+Run at 2026-12-07T04:57:57.605Z on Sepolia (11155111). Script: security/attacks/c4-3-zero-dig.ts
 
 HELD the hunt's stored handles were read from its record
 HELD the treasure of a hunt with no digs is set and the game is allowed on it [0x1162a426cbc75b4ef77b7444b1fb334d1b2b7d7190ff0000000000aa36a70200]

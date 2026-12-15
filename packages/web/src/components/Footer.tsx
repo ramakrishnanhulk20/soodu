@@ -34,6 +34,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link className="footer-link" href="/round" prefetch={false}>
+                Check a round
+              </Link>
+            </li>
+            <li>
               <Link className="footer-link" href="/peek" prefetch={false}>
                 Try to peek
               </Link>
@@ -46,6 +51,11 @@ export function Footer() {
             <li>
               <Link className="footer-link" href="/play" prefetch={false}>
                 Play
+              </Link>
+            </li>
+            <li>
+              <Link className="footer-link" href="/island" prefetch={false}>
+                Play the shared island
               </Link>
             </li>
             <li>

@@ -24,12 +24,9 @@ import {
   zeroAddress,
 } from "viem";
 import { sepolia } from "viem/chains";
+import { DEFAULT_RPC_URL, HISTORY_RPC_URL, historyFirst } from "./lib/rpc.js";
 
 const SEPOLIA_CHAIN_ID = 11_155_111;
-const DEFAULT_RPC_URL = "https://ethereum-sepolia-rpc.publicnode.com";
-// publicnode keeps state for only about the last 128 blocks. The reads at past blocks below go to this keyless
-// public endpoint, which keeps old state, unless SEPOLIA_RPC_URL is set: then that endpoint serves everything.
-const OLD_STATE_RPC_URL = "https://sepolia.gateway.tenderly.co";
 
 // The hunts and the block the page describes: hunt 2 was played from a plain wallet by npm run prove-it and
 // prove-reveal, hunt 1 from a Privy smart wallet whose gas Privy paid, and the limits were read at this block.
@@ -46,8 +43,10 @@ const env: Record<string, string> = {};
 loadEnv({ path: fileURLToPath(new URL("../../../.env", import.meta.url)), quiet: true, processEnv: env });
 const customRpc = process.env.SEPOLIA_RPC_URL?.trim() || env.SEPOLIA_RPC_URL?.trim() || undefined;
 
-const chain = createPublicClient({ chain: sepolia, transport: http(customRpc ?? DEFAULT_RPC_URL) });
-const oldState = customRpc ? chain : createPublicClient({ chain: sepolia, transport: http(OLD_STATE_RPC_URL) });
+// Every read here is of history, so the endpoint that keeps it is asked first, unless SEPOLIA_RPC_URL is
+// set: then that endpoint serves everything.
+const chain = createPublicClient({ chain: sepolia, transport: customRpc ? http(customRpc) : historyFirst() });
+const oldState = chain;
 
 const gameAbi = parseAbi([
   "function huntOf(uint256 huntId) view returns (address player, uint8 stage, uint8 digs, uint64 startBlock, uint64 finishBlock, bool payoutPending, bool published, uint8 clearTreasure)",
@@ -223,7 +222,7 @@ for (const client of new Set([chain, oldState])) {
 }
 const head = await chain.getBlockNumber();
 console.log(`Sepolia, head block ${head}`);
-console.log(customRpc ? "endpoint: SEPOLIA_RPC_URL from the environment or .env, for every read" : `endpoint: ${DEFAULT_RPC_URL}; reads at past blocks: ${OLD_STATE_RPC_URL}`);
+console.log(customRpc ? "endpoint: SEPOLIA_RPC_URL from the environment or .env, for every read" : `endpoints: ${HISTORY_RPC_URL}, then ${DEFAULT_RPC_URL}`);
 console.log(`deployment record: SoloHunt ${deployment.game.address}, Outfitter ${deployment.outfitter.address}\n`);
 
 const executorWord = await chain.getStorageAt({ address: deployment.game.address, slot: toHex(ZAMA_CONFIG_SLOT + 1n, { size: 32 }) });

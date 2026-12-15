@@ -1,0 +1,29 @@
+I3.5 the island's owner can pause new books and return stray tokens, nothing else
+Run at 2026-12-07T05:02:01.288Z on Sepolia (11155111). Script: security/attacks/i3-5-owner.ts
+
+HELD the island's owner is the deployer address in the deployment record [0x1f6A4c6Cc6b50d58383d86aFbBa5DDE7D7d894e2]
+HELD the island has exactly 14 functions that can change state, and none of them withdraws: acceptOwnership, claimPayout, confirmReveal, dig, onConfidentialTransferReceived, openRound, pause, publish, requestReveal, rescueERC20, settle, sponsor, transferOwnership, unpause
+REFUSED the owner rescuing cUSDT (the pots) to itself: reverted CusdtNotRescuable
+REFUSED the owner rescuing cUSDT with amount zero: reverted CusdtNotRescuable
+REFUSED the owner rescuing mock USDT the island does not hold: reverted ERC20InsufficientBalance(0xFF32579cff9E2eC852b68722524f26b0017E12bD, 0, 1)
+REFUSED the owner rescuing to the zero address: reverted ZeroRecipient
+REFUSED the owner renouncing ownership: reverted RenounceDisabled
+REFUSED the owner claiming a payout for the open round: reverted NoPayoutPending
+REFUSED the owner opening a second round while one is open: reverted RoundAlreadyOpen
+REFUSED the owner requesting the reveal of the open round: reverted NotSettled
+REFUSED the owner confirming a reveal of the open round: reverted NotRevealRequested
+  newest book: 9, of 0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A, round 5
+REFUSED the owner digging with a player's book: reverted NotPlayer
+REFUSED the owner publishing a player's book: reverted NotPlayer
+REFUSED the owner settling open round 5 with a made-up winner and no proof: reverted NoSuchDig
+REFUSED the owner calling the cUSDT hook directly to mint itself a book: reverted NotToken
+HELD the owner is not on the access list of the open round's treasure, and it is not public
+HELD the owner's pause would go through (eth_call only, nothing sent)
+REFUSED a stranger calling pause: reverted OwnableUnauthorizedAccount(0xfD26B8d45C8B4D670c5FC5B6032600A355082137)
+REFUSED a stranger calling unpause: reverted OwnableUnauthorizedAccount(0xfD26B8d45C8B4D670c5FC5B6032600A355082137)
+REFUSED a stranger calling transferOwnership: reverted OwnableUnauthorizedAccount(0xfD26B8d45C8B4D670c5FC5B6032600A355082137)
+REFUSED a stranger calling rescueERC20: reverted OwnableUnauthorizedAccount(0xfD26B8d45C8B4D670c5FC5B6032600A355082137)
+REFUSED a stranger accepting an ownership nobody offered: reverted OwnableUnauthorizedAccount(0xfD26B8d45C8B4D670c5FC5B6032600A355082137)
+
+No transaction was sent in this run.
+RESULT I3.5: REFUSED as expected (18 attacks refused, 4 checks held)

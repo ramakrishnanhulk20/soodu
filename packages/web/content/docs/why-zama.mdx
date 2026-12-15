@@ -28,6 +28,7 @@ Zama's protocol lets a contract do arithmetic on encrypted numbers. Soodu uses t
 | Paying the prize | Winnings are an encrypted number, set by an encrypted condition, and paid in cUSDT, a token whose transfer amounts are encrypted too. |
 | Deciding who may read | Each encrypted value carries a list of addresses allowed to use it. The clue lists you. The treasure lists the contract and nobody else, until the reveal. |
 | Proving the ending | When the treasure is finally decrypted, Zama's key holders sign the result and the contract checks those signatures on chain. |
+| Running a race | On the shared island every dig also updates a marker, computed under encryption and readable by anyone: 0, or the number of the winning book. It announces a win and carries nothing else, so no clue ever reaches a rival. |
 
 Take any one of these away and the game stops being playable: a visible treasure ends it, a visible clue lets a watcher solve your hunt, a visible prize says who won.
 
@@ -45,4 +46,4 @@ Players pay none of it: fees are sponsored. In a browser, encrypting one square 
 
 ## What Soodu adds on top
 
-The protocol hides values. It does not hide patterns, and a game leaks through patterns: how many digs you used, when you stopped. Soodu's own part is the design that removes those tells, described in [What stays locked](/docs/what-stays-locked), and the two pages that let a stranger test the whole thing, [Check a hunt](/hunt) and [Try to peek](/peek).
+The protocol hides values. It does not hide patterns, and a game leaks through patterns: how many digs you used, when you stopped. Soodu's own part is the design that removes those tells, described in [What stays locked](/docs/what-stays-locked), and the pages that let a stranger test the whole thing: [Check a hunt](/hunt), [Check a round](/round) and [Try to peek](/peek).

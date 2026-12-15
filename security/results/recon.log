@@ -1,22 +1,30 @@
 RECON the targets are the deployed contracts, on Sepolia, built from the audited source
-Run at 2026-11-23T09:37:42.590Z on Sepolia (11155111). Script: security/attacks/recon.ts
+Run at 2026-12-06T19:07:31.836Z on Sepolia (11155111). Script: security/attacks/recon.ts
 
 HELD the RPC answers chain id 11155111, the chain in the deployment record [public default endpoint]
-  head block 12194858
+  head block 12284046
   Zama host contracts read from the game's own storage: ACL 0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D, executor 0x92C920834Ec8941d2C77D188936E1f7A6f49c127, KMS verifier 0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A, input verifier 0xBBC1fFCdc7C316aAAd72E807D9b0272BE8F84DA0, compute meter 0xa10998783c8CF88D886Bc30307e631D6686F0A22
 HELD SoloHunt at 0x99c4de5428523De28A268669B50BB8a431D7AD81: the live runtime bytecode equals this folder's build of packages/contracts source (solc 0.8.27, 800 runs, cancun, no metadata hash), immutables masked [13533 bytes live, 13533 bytes built]
 HELD Outfitter at 0xfc1087321B965EBD629771dAB8E69dD59787D96b: the live runtime bytecode equals this folder's build of packages/contracts source (solc 0.8.27, 800 runs, cancun, no metadata hash), immutables masked [1603 bytes live, 1603 bytes built]
+HELD SharedIsland at 0xFF32579cff9E2eC852b68722524f26b0017E12bD: the live runtime bytecode equals this folder's build of packages/contracts source (solc 0.8.27, 800 runs, cancun, no metadata hash), immutables masked [14590 bytes live, 14590 bytes built]
 HELD SoloHunt: the live dispatcher answers exactly the 39 functions of the audited ABI, no hidden function [unknown [] missing []]
 HELD SoloHunt: no ORIGIN opcode anywhere in the live bytecode (C3.9, tx.origin) [0 found]
 HELD Outfitter: the live dispatcher answers exactly the 7 functions of the audited ABI, no hidden function [unknown [] missing []]
 HELD Outfitter: no ORIGIN opcode anywhere in the live bytecode (C3.9, tx.origin) [0 found]
+HELD SharedIsland: the live dispatcher answers exactly the 39 functions of the audited ABI, no hidden function [unknown [] missing []]
+HELD SharedIsland: no ORIGIN opcode anywhere in the live bytecode (C3.9, tx.origin) [0 found]
 HELD the game's cUSDT and mock USDT are the two tokens in the deployment record [0x4E7B06D78965594eB5EF5414c357ca21E1554491, 0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0]
 HELD the owner is the deployer in the deployment record [0x1f6A4c6Cc6b50d58383d86aFbBa5DDE7D7d894e2]
 HELD revealDelay is at least 96 blocks and MIN_REVEAL_DELAY is 96 [revealDelay 96]
 HELD cUSDT still wraps the mock USDT, with 6 decimals at a rate of 1 (C3.2's deploy-time checks hold today) [underlying 0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0, decimals 6, rate 1]
-  state: paused false, digWindow 300, ENTRY_FEE 5000000, MAX_PRIZE 100000000, UNPAID_CLUE 7, PAYOUT_GAS 3000000, huntCount 24, depositsTotal 1100000000000, capacityLeft 10976
-  security wallet 0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6: 0.000999999151994555 ETH, nonce 37; gas price 17 wei
+  state: paused false, digWindow 300, ENTRY_FEE 5000000, MAX_PRIZE 100000000, UNPAID_CLUE 7, PAYOUT_GAS 3000000, huntCount 26, depositsTotal 1100000000000, capacityLeft 10974
+HELD the island's cUSDT and mock USDT are the two tokens in the deployment record [0x4E7B06D78965594eB5EF5414c357ca21E1554491, 0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0]
+HELD the island's owner is the deployer in the deployment record [0x1f6A4c6Cc6b50d58383d86aFbBa5DDE7D7d894e2]
+HELD the island's revealDelay is at least 96 blocks and its MIN_REVEAL_DELAY is 96 [revealDelay 96]
+HELD the island keeps nothing of a fee: the pot's share and the next pot's share add up to the whole fee [4500000 + 500000 = 5000000]
+  island state: paused false, ENTRY_FEE 5000000, PAYOUT_GAS 3000000, rounds opened 5, open round 5, books bought 9
+  security wallet 0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6: 0.000999998626714865 ETH, nonce 58; gas price 14066 wei
 HELD the signing wallet is not the deployer
 
 No transaction was sent in this run.
-RESULT RECON: HELD as expected (0 attacks refused, 12 checks held)
+RESULT RECON: HELD as expected (0 attacks refused, 19 checks held)

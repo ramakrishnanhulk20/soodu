@@ -1,18 +1,22 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { rpcUrls } from "@/lib/game/rpcUrls";
 
-const DEFAULT_RPC_URL = "https://ethereum-sepolia-rpc.publicnode.com";
 const ZAMA_RELAYER = "https://relayer.testnet.zama.org";
 // The relayer's /v2/keyurl answer sends the SDK here for the FHE public key and CRS, about 50 MB.
 const ZAMA_KEY_BUCKET = "https://zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com";
 
-/** The RPC's origin, parsed the way the browser will compare it. A URL that does not parse adds nothing. */
-function rpcOrigin(): string {
-  try {
-    const url = new URL(process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL || DEFAULT_RPC_URL);
-    return url.protocol === "https:" ? url.origin : "";
-  } catch {
-    return "";
+/** Each RPC endpoint's origin, parsed the way the browser will compare it. A URL that does not parse adds nothing. */
+function rpcOrigins(): string {
+  const origins = new Set<string>();
+  for (const endpoint of rpcUrls) {
+    try {
+      const url = new URL(endpoint);
+      if (url.protocol === "https:") origins.add(url.origin);
+    } catch {
+      continue;
+    }
   }
+  return [...origins].join(" ");
 }
 
 function contentSecurityPolicy(nonce: string): string {
@@ -27,7 +31,7 @@ function contentSecurityPolicy(nonce: string): string {
       "connect-src 'self' data:",
       ZAMA_RELAYER,
       ZAMA_KEY_BUCKET,
-      rpcOrigin(),
+      rpcOrigins(),
       "https://auth.privy.io https://*.rpc.privy.systems",
       "wss://relay.walletconnect.com wss://relay.walletconnect.org wss://www.walletlink.org https://explorer-api.walletconnect.com",
     ]
@@ -57,5 +61,17 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/lab/peek/:path*", "/peek/:path*", "/lab/engine/:path*", "/lab/play/:path*", "/play/:path*", "/lab/hunt/:path*", "/hunt/:path*", "/lab/check/:path*"],
+  matcher: [
+    "/lab/peek/:path*",
+    "/peek/:path*",
+    "/lab/engine/:path*",
+    "/lab/play/:path*",
+    "/play/:path*",
+    "/lab/hunt/:path*",
+    "/hunt/:path*",
+    "/lab/check/:path*",
+    "/lab/island/:path*",
+    "/island/:path*",
+    "/round/:path*",
+  ],
 };

@@ -17,7 +17,10 @@ Press **Start a hunt**. It costs 5 cUSDT. Your first start also sends you 100 te
 
 - minting your test money, about 10 seconds;
 - encrypting your entry fee in your browser, about 20 seconds the first time, because the browser downloads Zama's public keys (a 34 KB key and a 4.6 MB parameter file);
-- starting the hunt, about 10 seconds, during which the contract buries the treasure.
+- starting the hunt, about 10 seconds, during which the contract buries the treasure;
+- checking your fee went through, about 15 seconds: the site waits two blocks, then opens the paid amount with your key.
+
+In our recorded run as a brand-new guest (hunt 22, 18 November 2026) the wallet took 4 seconds and this first start 68. Later starts skip the minting and the key download. When your hunt starts, the banner that says the treasure is buried also gives your own figure, measured in your browser: the waiting only, not the time you spent reading.
 
 ## 3. Dig
 
@@ -64,6 +67,10 @@ The last step closes the hunt and pays your prize, encrypted, straight into your
 ## 6. Check it
 
 About 19 minutes after a hunt closes, its treasure can be revealed. The result card has a **Check this hunt** button; the page it opens offers the reveal to anyone and, to you alone, a **Publish my hunt** button that makes your digs and clues public so the whole hunt can be checked. See [Check a hunt](/docs/check-a-hunt).
+
+## 7. Try the other game
+
+The same wallet and the same test money work on [the shared island](/island), where everyone digs for one treasure and the first to find it takes the pot. See [Play the shared island](/docs/play-the-island).
 
 ## If something goes wrong
 

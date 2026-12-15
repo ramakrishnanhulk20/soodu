@@ -53,6 +53,17 @@ The prize table is stored in the contract and cannot be changed.
 
 A hunt only starts if the bank's deposits cover the largest prize for every hunt ever started, this one included. If they do not, the start is refused with a named error, `BankFull`, and no fee is taken. Anyone can add to the bank.
 
+## On the shared island
+
+The island keeps the same guarantees and adds one, because it has a winner to get right.
+
+- **The treasure.** One per round, drawn encrypted when the round opens and written once. It is revealed with Zama's signatures 96 blocks after the round is closed, never while it could still be dug for.
+- **The winner.** Every dig stores a public marker: 0, or the number of the first counted book to dig the treasure's square. A round can be closed only with Zama's signed opening of one of those markers, checked on chain, and the pot goes to the player of the book it names, whoever sends the transaction.
+- **The clues.** The same rule from the same library as the solo hunt, recomputed by `clueOf` for every published book.
+- **The money.** There is no bank and no house edge. Of each 5 cUSDT, 4.5 goes to the pot being played for and 0.5 to the next one. A pot leaves the contract whole and only to its winner.
+
+[Check a round](/round) verifies all of this in your browser, and [round 4](/round/4) is a finished example.
+
 ## What we cannot prove to you
 
 The randomness and the decryption come from Zama's protocol. That its Sepolia network runs the published code, and that fewer than two thirds of its thirteen key holders collude, are assumptions Soodu inherits. They are listed with the others in the [threat model](/docs/security).

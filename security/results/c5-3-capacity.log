@@ -1,12 +1,12 @@
 C5.3 a full bank says so, and anyone can reopen it
-Run at 2026-11-23T09:59:15.816Z on Sepolia (11155111). Script: security/attacks/c5-3-capacity.ts
+Run at 2026-12-07T04:55:16.614Z on Sepolia (11155111). Script: security/attacks/c5-3-capacity.ts
 
-HELD capacityLeft is deposits / largest prize - hunts started: 10975 hunts can still start [deposits 1100000000000, hunts 25]
-  a start from a fresh address (0x0C7b8b9BD90BD433e663C683394cAC7FF2389AD6) that never held cUSDT, sending a zero handle and no proof, would go through (eth_call, not sent). So using up one hunt of cover needs no money, no outfit and no request to Zama's relayer: only gas.
+HELD capacityLeft is deposits / largest prize - hunts started: 10972 hunts can still start [deposits 1100000000000, hunts 28]
+  a start from a fresh address (0x487fb21fbf6895080711d61390027132E66922f4) that never held cUSDT, sending a zero handle and no proof, would go through (eth_call, not sent). So using up one hunt of cover needs no money, no outfit and no request to Zama's relayer: only gas.
   live: the wallet's unpaid hunt 4 used 3296031 gas to start (tx 0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2) and 1053190 to finish (tx 0x722e7a1a0df5499aae054fee1ebf291eacbad26879b5b074d865fd8f09cfdc2e): 4349221 gas per hunt of cover used up
   live: one top-up through the Outfitter used 874334 gas (tx 0x4b5b67dbb8a630f29d0fd70a1f71316a3308a93bdab514acb5843d21895aeec5) and added cover for 1,000 hunts. Undoing it costs an attacker 4349221000 gas: 4974 times what the top-up cost
 HELD using cover up costs an attacker far more gas than putting it back costs anyone [4974 to 1]
-  at today's gas price of 22 wei, emptying the 10975 hunts of cover there are now would cost about 0.00000105011941045 Sepolia ETH, and one address can only do it one hunt at a time
+  at today's gas price of 263027 wei, emptying the 10972 hunts of cover there are now would cost about 0.012551557120181925 Sepolia ETH, and one address can only do it one hunt at a time
   a player who never finishes holds one hunt of cover and blocks only themselves: one live hunt per address, and anyone may finish it after the dig window.
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
@@ -14,23 +14,23 @@ Local fork of Sepolia (nothing is sent to the chain): cd security && forge test 
 No files changed, compilation skipped
 
 Ran 2 tests for contracts/C5_Liveness.t.sol:C5_Liveness
-[PASS] test_C5_3_aFullBankRefusesAStartAndAnyonesTopUpReopensIt() (gas: 12048002)
+[PASS] test_C5_3_aFullBankRefusesAStartAndAnyonesTopUpReopensIt() (gas: 12048006)
 Logs:
-  fork block: 12194964
+  fork block: 12286671
 
-[PASS] test_C5_3_whatUsingUpCoverCostsAgainstPuttingItBack() (gas: 65712813)
+[PASS] test_C5_3_whatUsingUpCoverCostsAgainstPuttingItBack() (gas: 65712817)
 Logs:
-  fork block: 12194964
+  fork block: 12286671
   a fresh contract with no cUSDT and no relayer request: started and finished an unpaid hunt in one transaction
-  gas to use up one hunt of cover (start and finish): 4234237
+  gas to use up one hunt of cover (start and finish): 4234241
   most hunts of cover one transaction can use up: 5
   gas for one top-up, which adds cover for 1,000 hunts: 945852
-  gas an attacker spends to undo one top-up: 4234237000
+  gas an attacker spends to undo one top-up: 4234241000
   attacker gas per unit of defender gas: 4476
 
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 40.48s (55.60s CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 45.03s (61.82s CPU time)
 
-Ran 1 test suite in 40.48s (40.48s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+Ran 1 test suite in 45.04s (45.03s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
 
 REFUSED starting on a full bank (BankFull), then trying to keep it full: a gift of cUSDT changes nothing, and a stranger's free top-up reopens it even while the owner has the game paused; six top-ups in a row hit no ceiling: refused on the fork of the live game [fork test test_C5_3_aFullBankRefusesAStartAndAnyonesTopUpReopensIt]
 HELD using cover up is at least 100 times dearer in gas than replacing it, measured on the fork with an attacker contract that needs no money and no relayer (fork test test_C5_3_whatUsingUpCoverCostsAgainstPuttingItBack)

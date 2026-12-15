@@ -67,8 +67,8 @@ Data stores: contract storage; browser storage (Privy session and wallet, the Za
 key pair and permits, a cache of opened clues); server environment (RPC key, Privy app secret, the
 optional top-up key and its rate-limit store); the scheduled job's test wallet.
 
-A second mode, a shared island where many players race for one treasure, comes later and gets its
-own pass of this document before any of its code is written.
+A second mode, a shared island where many players race for one treasure, is reviewed in part two at
+the end of this document. That review was written before any of its code.
 
 ## A. App-class risk profile
 
@@ -555,7 +555,8 @@ Each line is an outcome the code must uphold, and names how it will be shown.
   still correct for anyone who checks another provider.
 * Amounts a player reveals themselves by unwrapping cUSDT.
 * Mainnet economics and mainnet gas sponsorship (C7.1).
-* The shared-island mode: none of these invariants carry over to it automatically.
+* The shared-island mode: none of these invariants carry over to it automatically. Part two says
+  which ones do, and what it adds.
 
 ### Assumptions to verify before relying on this model
 
@@ -576,3 +577,347 @@ Each line is an outcome the code must uphold, and names how it will be shown.
    C1.2's "except cUSDT" rests on it. It holds today (`security/attacks/c1-2-no-lend.ts`: 1,464 calls
    into every cUSDT function with the lent handles gained nothing). A cUSDT upgrade could break it
    silently, so that script re-runs after any cUSDT upgrade.
+
+# Part two: the shared island
+
+Status: written as a design review before any island code (24 November 2026), then kept current as
+the code landed. `SharedIsland` was deployed to Sepolia on 25 November 2026 and has not been audited
+by anyone outside the team. Section C below is the definition of done for the island, on top of every
+line of part one that it says carries over. Each line names the function that upholds it and where it
+is shown. "Unit" is `packages/contracts/test/SharedIsland.unit.ts`, "fuzz", "invariant", "shape" and
+"fork" are the `Island*.t.sol` files in `packages/contracts-forge/test`, and the scripts are in
+`security/attacks` with their output in `security/results`.
+
+It was made the same way as part one: the system described in plain functional terms with security
+left out, then reviewed from that description.
+
+## 0. The island, in plain functional terms
+
+A second game on the same rules. One treasure is buried per round, for everybody. A player buys a
+book of six shovels for 5 cUSDT and digs for clues that only they can read. Every counted fee goes
+into a pot. The first player to dig the treasure square takes the whole pot, and the next round opens
+with a new treasure.
+
+Parts:
+
+* `SharedIsland`, a new contract. Not upgradeable. It uses the same clue library as `SoloHunt`
+  (`SooduClue`) and the same cUSDT. It holds the pots. `SoloHunt` is not changed and shares no
+  storage and no funds with it.
+* One record per round: the encrypted treasure, the encrypted pot, an encrypted marker that holds the
+  number of the winning book (zero while the treasure is unfound), the stage, the winner, block
+  numbers, and after the reveal the clear treasure.
+* One value for the whole island, outside any round: the encrypted amount set aside for the next pot.
+* One record per book: the player, the round, digs used (public), an encrypted "counted" flag, each
+  dig's encrypted square and clue, and the marker as it stood after each dig. A player may hold any
+  number of books.
+* cUSDT, mock USDT, Zama's host contracts and services, Privy and the web app, as in part one.
+
+Flows:
+
+1. Open. A round opens with `FHE.randEuint8()` as its treasure, a marker of zero, and a pot equal to
+   what earlier rounds set aside (zero for the first round). The constructor opens nothing: the
+   deploy script calls `openRound()` for the first round. Later rounds open inside the settle of the
+   round before, or when anyone calls `openRound()` while none is open.
+2. Enter. The player calls `cUSDT.confidentialTransferAndCall(island, encryptedFee, proof, "")`. The
+   token moves the fee and calls the island's callback. Under encryption the island sets
+   `counted = (amount == ENTRY_FEE) and (marker == 0)`, creates a book of six shovels for `from` in
+   the open round, adds 4.5 cUSDT to the pot and 0.5 cUSDT to the next pot when `counted` is true and
+   nothing when it is false, makes the new pot publicly decryptable, and returns `counted`. The token
+   refunds when it is false: a wrong amount, an empty balance, or a treasure that is already found.
+3. Dig. The player calls `dig(bookId, encryptedSquare, proof)` while the book's round is open and the
+   book has shovels left. The island computes the clue and whether the dig hit. A book that was not
+   counted gets the constant clue. `win = hit and counted and (marker == 0)`. The marker becomes this
+   book's number when `win` is true and stays as it was when not. The new marker is stored against
+   the dig and made publicly decryptable. Only the player may open the clue.
+4. Read. The player's browser opens the clue through the relayer. Anyone can read the pot and the
+   marker through the relayer's public decryption.
+5. Settle. Anyone calls `settle(bookId, digIndex, winningBook, proof)` with Zama's signed public
+   decryption of the marker stored against that dig. When the signatures hold and the value is not
+   zero, the round closes, the winner is the player of the book the marker names, the pot goes to
+   that player as encrypted cUSDT, and the next round opens unless new rounds are paused. When cUSDT
+   refuses the payment the round closes all the same and the pot waits for the winner: anyone can
+   send it later with `claimPayout`.
+6. Reveal. A fixed number of blocks after the settle, anyone may make that round's treasure public
+   and record it against Zama's signatures, as in part one.
+7. Publish (optional). Once a round's reveal has been requested, a player may make a book's squares,
+   clues and counted flag public.
+8. Sponsor. Anyone may add mock USDT to the open round's pot. The island wraps it. The amount is
+   public.
+9. Pause. The owner can stop new books and new rounds, and return a stray plain ERC-20 (never cUSDT).
+   Nothing else.
+
+Public on the island, where the solo hunt keeps it sealed: the pot after every book, whether a book
+was counted (the pot moves or it does not), whether the treasure has been found and by which book,
+and the finder. Sealed until a round is over: its treasure, every square, every clue.
+
+## A. Risk profile: what the island adds
+
+The island is everything part one says the solo hunt is, plus two things. It keeps a shared secret:
+one treasure answers every player's digs for a whole round, so anything one player learns for free is
+something every other player paid for. And it is a race with one prize: the order of transactions
+decides who wins, and the settle acts on a value that is public before it is final.
+
+* IA1. Leakage between players: the core risk. A rival's clue or square, or any value computed from
+  them, reaching another player. On a public chain this is the whole game: the last to arrive reads
+  everyone's clues and walks to the treasure. Flow: dig.
+* IA2. A free look at the shared treasure. An uncounted book, a refunded entry, a dig that is replayed
+  or dropped: any path that returns information about the treasure without a counted fee. Flows:
+  enter, dig.
+* IA3. Public values computed from the treasure. The marker is published after every dig. It must
+  carry "won, and by which book" and nothing else, never a distance. Flow: dig.
+* IA4. The wrong winner at settle: paying the caller, taking a marker from another round, checking a
+  proof against a handle the caller names, accepting zero. Flow: settle.
+* IA5. Starving the settle. If the settle needed the newest marker, any later dig would replace it,
+  even one from a free uncounted book, and the pot could be held back for ever. Flows: dig against
+  settle.
+* IA6. A round that is won and not yet settled. Later players would pay into a pot that already
+  belongs to someone else. Flows: enter, sponsor.
+* IA7. Pot accounting. The pot is an encrypted sum, and cUSDT transfers never revert for lack of
+  funds. A pot that runs ahead of the real balance pays a winner short with no error anywhere. A pot
+  shown larger than it is draws players in. Flows: enter, sponsor, settle.
+* IA8. Ordering. Two hits in one block, a block proposer that puts its own dig first, a pending dig
+  copied by a rival. Flow: dig.
+* IA9. Reorganisations, now with a treasure that outlives the transaction. A dropped dig or entry
+  leaves its clue with the player while the treasure is still in play. A treasure revealed before the
+  settle is final would reopen a round whose answer is public. Flows: dig, settle, reveal.
+* IA10. Stuck money. A pot nobody can reach: entries paused with every book used up, a winner on
+  cUSDT's deny list, a next round that cannot open. Flows: pause, settle.
+* IA11. Scripts and many wallets in a race. A script digs faster than a person and can send several
+  digs in one transaction.
+* From part one: A1 to A3, A5 to A8, A11 to A13 and A15 to A20 apply as written. A4 changes shape
+  (IA7: there is no bank, there is a pot). A9 applies to the settle (IA9). A10 changes: the island
+  shows who won, so nothing hides a win. A14, front-running, now applies (IA8).
+
+## B. Threat model: what the island adds
+
+Trust boundaries: the same fourteen. Boundary 4 gains a second value signed by Zama's key network and
+delivered by any caller: the marker.
+
+Attacker-controlled inputs, new:
+
+* Any bookId and dig index, including books of closed rounds and books of other players.
+* The `winningBook` value and the proof passed to `settle`, including a valid proof for another dig,
+  for another round, or for a marker that is zero.
+* The amount passed to `sponsor`.
+* The timing of entries, digs and settles against one another: an entry placed between a winning dig
+  and its settle, digs sent after a win to change the marker's handle, several digs in one
+  transaction.
+* Uncounted books in any number. They cost only gas.
+
+Assets, new:
+
+* The open round's pot and the amount set aside for the next: every counted fee and every sponsor
+  deposit. Only `settle` and `claimPayout` move a pot, and only to its winner.
+* The sole right to compute on the round's treasure.
+* Every player's clues, which are now worth money to every other player.
+
+Attacker goals, new:
+
+* IG1. Read a rival's clue or square, or the treasure, while the round is open. Through a bad grant,
+  handle injection, a marker that says too much, an early reveal, or a publish during the round.
+* IG2. Get clues without paying. Through an uncounted book that still returns real clues, a refunded
+  entry that keeps working shovels, or a marker that answers "hit" for an uncounted dig.
+* IG3. Take a pot one did not win. Through a settle with a forged, replayed or foreign marker, a
+  payout to the caller, a second settle or a second payout.
+* IG4. Hold a pot hostage or stop the island. Through starving the settle, leaving a won round
+  unsettled, or keeping the next round from opening.
+* IG5. Show a pot larger than the one paid, or pay less than the one shown.
+
+G3, G4 and G5 of part one apply unchanged.
+
+## C. Island standards: the definition of done
+
+Carried over as written, reading "hunt" as "round" or "book": C1.3, C1.4 (one treasure per round,
+written at open), C1.6, C2 whole (the same library), C3.6 without its one-live-hunt and capacity
+rules, C3.8, C3.9, C4.1, C4.4, C5.1, C5.2, C5.4, C6.1, C7, C8 (the signing module adds the island's
+address, fixed at build time) and C9.1 to C9.3. C1.5 carries over with the delay counted from the
+settle (I2.5).
+
+Not applicable: C3.1, C3.2 and C5.3 (the island has no bank and no capacity), and C6.2 (wins are
+public, so there is nothing for padding digs to hide).
+
+### I1. Clues stay with the player who paid for them
+
+* I1.1 While a round is open, no address but the island can open, privately or publicly, the
+  treasure, any square, or any value computed from them, with four exceptions: each clue, for its
+  book's player; the marker; the pot; and the amounts cUSDT works out from an entry's counted flag,
+  the refund and the balances after it, which cUSDT grants to the payer and to itself. Those amounts
+  carry one bit that comes from the treasure, whether it was already found when the entry landed, and
+  the marker and the pot show that bit in public. (At the very first open the amount set aside is the
+  same public zero as the pot, one handle; from the first counted fee on it is sealed until it becomes
+  a pot.) Upheld by the grants in `_open`, the callback and `dig`. Shown by: unit section 5, which
+  asks Zama's access list about every handle the island stores, after the open, two entries, five
+  digs, the settle, the reveal and a publish, for two players, a stranger, cUSDT and the island (it
+  does not ask about the amounts inside cUSDT, the fourth exception); the fork test
+  `test_roundOpensOnTheRealProtocol` on the real access list; and live, `i1-1-sealed.ts` (a rival
+  holding a book is refused every other player's clue, square and counted flag, and the treasure) and
+  `npm run prove-island` (the same through the SDK and then straight to Zama's relayer).
+* I1.2 The marker holds zero or the number of the first counted book whose dig hit. It never encodes
+  a distance, a square or a clue. Upheld by `_clueAndMarker`. Shown by: unit section 6, one
+  treasure dug at every one of the 256 squares by counted books, with the marker zero after every miss
+  at every distance; the invariant suite after every dig of 256 random runs; and live, every marker
+  stored on the island so far, read with the key holders' signatures (`i1-1-sealed.ts`).
+* I1.3 A book that was not counted learns nothing about the treasure. Every clue it gets is the
+  constant 7, and its digs never change the marker, a dig on the treasure square included. Upheld by
+  the two uses of `counted` in `_clueAndMarker`. Shown by: unit section 6 (books bought with 0, 4 and
+  6 cUSDT dig the treasure square: clue 7, marker 0, then a counted book wins); the fuzz and invariant
+  suites; and live, a free book's digs in `i1-1-sealed.ts` and four more after a win in
+  `i2-settle.ts`, two of them on the treasure square.
+* I1.4 No value derived from the treasure is lent, even for one transaction, to any address except
+  cUSDT: the counted flag inside the callback, the pot inside `settle` and `claimPayout`. From a
+  round's first dig on, a player cannot rebuild the counted flag, because one of its inputs is the
+  marker, which only the island may compute on. Before that first dig the marker is a plain
+  encryption of zero. Zama's executor salts every handle with the previous block's hash and the
+  timestamp, so a player contract can make that same handle again, and build the counted flag from
+  it, only inside the block that opened the round. The flag would say only whether the player's own
+  fee was exact, which the pot shows anyway. Shown by: unit section 5, a player contract that buys a book
+  and digs after another player's first dig, then makes 27 attempts in the same transaction; and the
+  fork test `test_playerContractGetsNothingInsideItsEntryTransaction`, 15 attempts refused by Zama's
+  real access list and executor with its own fee handle as the working control. The rebuild inside
+  the opening block is described here and not demonstrated: it is something a player can do that
+  tells nobody anything, not a defence.
+* I1.5 Nothing of a round is published before that round's reveal has been requested. `publish`
+  refuses a book whose round is open or still inside the delay. Shown by: unit section 11, and live
+  by eth_call in `i1-1-sealed.ts`, `i4-1-transitions.ts` and `npm run prove-island`.
+
+### I2. One winner, and the right one
+
+* I2.1 At most one dig per round can set the marker: the first counted hit, in transaction order.
+  Every later hit leaves it as it was. Upheld by `_clueAndMarker`. Shown by: unit section 7; the
+  fuzz test, 256 random interleavings of three players; the invariant suite; and live in
+  `i2-settle.ts`.
+* I2.2 `settle` pays the player of the book the marker names. Never the caller, never a book of
+  another round. The handle it checks is read from storage: the marker stored against a dig of a book
+  in the open round. The caller supplies only where to look, the value and the proof. A zero value
+  reverts. Upheld by `settle`. Shown by: unit section 8; the fuzz and invariant suites, where every
+  settle is sent by a stranger and the payment is read from the token's own event; and live, forged
+  settles refused by Zama's verifier in `i2-settle.ts` and `npm run prove-island`, which also show a
+  stranger's settle with the true proof would pay the finder.
+* I2.3 A round settles at most once and its pot is paid at most once. A payout that fails is kept for
+  the winner to claim, under the gas and compute rules of C3.3. Shown by: unit section 8 (a blocked
+  winner, every gas limit from 30,000 to the estimate in steps of 1,000, a compute burn, a token that
+  calls back in); the invariant suite, with blocked winners and the claims that follow; and on a
+  fork of Sepolia against Zama's real token, meter and signature check, with the proof of a round won
+  on Sepolia replayed, 977 gas limits and 41 compute burns, none of which deferred a payout.
+  A live settle needs a transaction gas limit of about 4.74M and uses about 2.6M of it. The key
+  holders' signatures are checked and the next round is drawn first, and only then does the contract
+  insist on holding the payout's whole fixed budget; what the payout does not use is returned.
+  Measured three ways on 6 December 2026: 4,735,000 by replaying round 1's proof against the live
+  island's state without sending (to the nearest 1,000); 4,710,000 handed to `settle` in the fork
+  test `test_settleGasBoundaryWithARealProof`, to which a transaction adds its base cost and its
+  calldata; and round 1's own settle, sent with a wallet's estimate of 4,770,023 and using 2,623,770.
+  The site estimates, and never sends a settle with a fixed limit below 5,000,000; the fork test
+  fails when the need comes within 100,000 of that. An earlier figure in this place, 4.06M, was too
+  low by two things of about 0.32M each: the test replaced the signature check with a stand-in, and
+  it settled in the block that opened the round, where the next round's plain zeros are handles that
+  already exist and cost nothing new on the access list.
+* I2.4 A later dig cannot cancel a winning proof. Every marker of the round that opens to a value
+  other than zero settles it, not only the newest. Upheld by the marker stored per dig and read by
+  `settle`. Shown by: unit section 8 (a win, then 54 digs from nine free books, then a settle with the
+  first proof); and live in `i2-settle.ts`, four free digs after the win, then the settle with the
+  first proof.
+* I2.5 A round's treasure becomes public only after its settle is final: at least 96 blocks after the
+  settle, the constructor refuses less. Shown by: unit sections 1 and 10, and live by
+  `npm run prove-island-reveal`, which waits the delay out.
+
+### I3. Money
+
+* I3.1 Conservation. At every moment the island's real cUSDT balance equals the open round's pot,
+  plus the amount set aside for the next pot, plus every pot won and not yet paid, plus anything sent
+  to it outside the game, which nobody can take. Shown by: the invariant suite, which decrypts all of
+  them after every one of 25,600 random calls, pause, blocked winners and the claims that pay them
+  later included; unit sections 12
+  and 15. On Sepolia nobody outside can open the island's own balance, so the live check is narrower:
+  the pot paid is the pot shown (`i2-settle.ts`, `npm run prove-island`).
+* I3.2 The token keeps a fee if and only if the book is counted, and the pot and the next pot rise by
+  exactly 4.5 and 0.5 cUSDT if and only if the book is counted. One handle is stored as the flag,
+  returned to cUSDT and used for both additions. Upheld by the callback. Shown by: unit sections 3
+  and 4 (entries with 0, 4, 5 and 6 cUSDT and the whole balance); the fuzz and invariant suites; the
+  fork test `test_entryOnTheRealToken`; and live, the balance and the pot read before and after.
+* I3.3 An entry that lands after the winning dig and before the settle is refunded in full and does
+  not move the pot. Shown by: unit section 9; the fuzz and invariant suites (78 to 91 such fees in
+  each of three campaigns of 25,600 calls on 6 December 2026; the count moves from run to run, with
+  a fixed seed too, because the mock stack draws each treasure outside the seed); and live, with a
+  real fee, in `npm run prove-island` and `i2-settle.ts`.
+* I3.4 The pot rises only in the callback and in `sponsor`, which credits only what the island itself
+  wrapped from the caller's mock USDT, capped per call. It leaves only whole and only to the
+  winner: at settle, or through `claimPayout` when the payment at settle was refused. Shown by: unit
+  section 12 on the mock stack, where the amounts are opened; the invariant suite (about 1,300
+  deposits and 12 to 14 claims after a refusal in a campaign); and the fork test
+  `test_sponsorOnTheRealToken` on Zama's real cUSDT: the mock USDT ends in the wrapper, none stays on
+  the island and no allowance is left, cUSDT mints once to the island, the pot moves to a new public
+  handle, the largest amount a call may add goes through and one unit more is refused, and the
+  sponsored pot is then paid. One deposit has been sent on Sepolia itself: 100 cUSDT into round 5 on
+  6 December 2026, from the deployer, in transaction
+  `0x68bfc7ae4d8c43a0389e37fd3a61fe9bdf1105322643445caafc6f2d9722a502`. The pot, opened by anyone with
+  the key holders' signatures checked on chain, read 5 cUSDT before and 105 after.
+* I3.5 The owner cannot move a pot. Pause blocks new books and new rounds only. Digs, settle, payout,
+  reveal and publish work while paused. There is no withdrawal function, and cUSDT cannot be rescued.
+  Shown by: unit section 13, and live by eth_call as the owner's address in `i3-5-owner.ts`.
+* I3.6 There is no bank. The island pays out only sums of what it received, so it has nothing to
+  drain and no capacity to use up.
+
+### I4. The state machine
+
+* I4.1 One table defines every allowed transition; everything else reverts.
+
+| From | To | Who may call | When |
+| --- | --- | --- | --- |
+| none | open | `settle`, or anyone through `openRound()` | no round is open and new rounds are not paused |
+| open | won | anyone | with a valid proof that a stored marker of this round is not zero |
+| won | reveal requested | anyone | from the settle plus the reveal delay |
+| reveal requested | revealed | anyone | with a valid proof |
+
+* I4.2 At most one round is open. Books are created and digs are accepted only in the open round.
+* I4.3 Every encrypted field of a round, and a book's counted flag, is initialised when it is created
+  and kept on the island's access list. A book's squares, clues and markers stay empty until they are
+  dug, and settle and publish reach only the digs a book has made, so settle, reveal and publish work
+  whatever the number of digs.
+
+  I4 is shown by: unit sections 2, 6, 8, 10 and 11, one test per cell of the table; the invariant
+  suite, which compares every round's stage with its own record after every call; and live by eth_call
+  in `i4-1-transitions.ts`.
+
+### I5. Liveness
+
+* I5.1 Anyone can settle a won round, and anyone can open the next round when a settle could not. A
+  winner cUSDT refuses to pay still closes the round; the pot waits for them.
+* I5.2 The marker is public, so any visitor's page can see "found, not yet settled" with one read and
+  offer the settle.
+* I5.3 No function loops over players, books or rounds.
+* I5.4 Every action's encrypted compute is under half of both per-transaction limits (C5.1): an entry
+  uses 2,013,224 of 20,000,000 and a depth of 739,000 of 5,000,000, a dig 1,662,224 and 698,032, a
+  settle with its payout and the next round 609,096. Shown by: `npm run measure:island`, which fails
+  above half.
+
+### Non-goals: what the island does not defend against
+
+Every non-goal of part one that names Zama, Privy, the token, the web origin or test money applies.
+The island adds these.
+
+* Scripts and many wallets. A script digs faster than a person, can send several digs in one
+  transaction, and one person can hold many books. Colluding players can pool their clues outside the game. There
+  is no bank for a script to drain, and a race lost to a script is still lost.
+* Ordering inside a block. When two hits land in one block, the block's proposer decided which came
+  first. It could not see which digs were hits.
+* A reorganisation that drops a dig or an entry after its clue was read. The player keeps the clue
+  and the treasure is still in play. Only a block proposer can cause one. The site waits two
+  confirmations before opening a clue.
+* A book bought moments before a rival's winning dig. Its fee is in the winner's pot and its unused
+  shovels are void. Only entries that land after the winning dig are refunded.
+* Pause can freeze a pot. If the owner pauses while every counted book is used up, nobody can enter
+  to find the treasure until the owner unpauses. The owner still cannot take the pot.
+* Public metadata: who entered and when, digs per book, whether a book was counted, the pot, who won.
+* cUSDT sent straight to the island outside the game stays there. A `sponsor` deposit made after the
+  winning dig and before the settle goes to that winner.
+* The economics. The house takes nothing: nine tenths of each fee goes to the pot and one tenth to
+  the next pot. On Sepolia a pot can also be topped up with free test money through `sponsor`.
+
+### Island assumptions, checked in the first live slice (25 November 2026)
+
+1. Holds: Zama's key network signs the public decryption of a 32-bit value as its ABI encoding, and
+   the live settle accepted `abi.encode(winningBook)`.
+2. Holds: the relayer served a marker made public in the dig's own transaction 2.8 seconds after it
+   was mined, and a pot 5.8 seconds after its entry.
+3. Holds: a publicly decryptable marker or pot still cannot be computed on, kept or re-granted by a
+   contract that is not on its access list (the fork test for I1.4, on Zama's real access list).

@@ -1,8 +1,8 @@
 C4.2 only the transitions in the table are possible
-Run at 2026-11-23T09:43:52.166Z on Sepolia (11155111). Script: security/attacks/c4-2-transitions.ts
+Run at 2026-12-07T05:06:40.376Z on Sepolia (11155111). Script: security/attacks/c4-2-transitions.ts
 
-  live: hunt 25 (S2), 1 digs, started at block 12194866, head 12194889, dig deadline 12195166
-HELD hunt 25 is live
+  live: hunt 29 (S5), 1 digs, started at block 12286723, head 12286726, dig deadline 12287023
+HELD hunt 29 is live
 REFUSED live: a stranger digs it: reverted NotPlayer
 REFUSED live: the owner digs it: reverted NotPlayer
 REFUSED live: a stranger finishes it before the dig deadline: reverted NotYetFinishable
@@ -13,8 +13,8 @@ REFUSED live: the player publishes it: reverted NotRevealed
 REFUSED live: a stranger publishes it: reverted NotPlayer
 REFUSED live: anyone claims a payout: reverted NoPayoutPending
 HELD live -> finished by the player is allowed at any time (eth_call, not sent)
-  finished: hunt 6 (UW), finished at block 12145585, reveal allowed from 12145681
-HELD hunt 6 is finished and its reveal has not been requested
+  finished: hunt 25 (S2), finished at block 12195001, reveal allowed from 12195097
+HELD hunt 25 is finished and its reveal has not been requested
 REFUSED finished: the player digs it: reverted NotLive
 REFUSED finished: the player finishes it again: reverted NotLive
 REFUSED finished: a stranger finishes it again: reverted NotLive
@@ -22,9 +22,16 @@ REFUSED finished: anyone claims a payout that was not deferred: reverted NoPayou
 REFUSED finished: anyone confirms a reveal that was not requested: reverted NotRevealRequested
 REFUSED finished: the player publishes before the reveal is requested: reverted NotRevealed
 HELD finished -> reveal requested by anyone is allowed once the delay has passed (eth_call, not sent)
-  the RPC no longer has the state one block before the delay ended; C1.5's script and the fork test cover that block
-  reveal requested: hunt 5 (U4), requestReveal https://sepolia.etherscan.io/tx/0x30e63f095f4a8e3a6cac64370099279cc37925f99eddaa1e441c9a973fee0646
-NOT TESTED the reveal-requested stage: hunt 5 is Revealed
+REFUSED finished: anyone requests the reveal at block 12195096, one before the delay ends (eth_call pinned to that block): reverted RevealTooEarly
+  reveal requested: hunt 27 (S3), requestReveal https://sepolia.etherscan.io/tx/0x3717e7037884435c3ad9913f0ab6c3233e413e8680950e51137642b8fe48952e
+REFUSED reveal requested: the player digs it: reverted NotLive
+REFUSED reveal requested: the player finishes it: reverted NotLive
+REFUSED reveal requested: anyone requests the reveal a second time: reverted NotFinished
+REFUSED reveal requested: a stranger publishes it: reverted NotPlayer
+REFUSED reveal requested: the owner publishes it: reverted NotPlayer
+REFUSED reveal requested: anyone claims a payout: reverted NoPayoutPending
+HELD reveal requested: a confirmation with no proof is refused [reverted EmptyDecryptionProof]
+HELD publish by the player is allowed once the reveal is requested (eth_call, not sent)
   revealed: hunt 2 of 0x187Fd7bF90833d865A8833944b84Fa96dC808858, treasure 0x7a, confirmed in tx 0x18a99a4b7702490bb853a735be3909e168d4dd9df40755d029468602d34f5a03
 REFUSED revealed: the genuine confirmation sent a second time, same square and proof: reverted NotRevealRequested
 REFUSED revealed: a second confirmation with a different square: reverted NotRevealRequested
@@ -33,6 +40,7 @@ REFUSED revealed: its player digs it (eth_call from their address): reverted Not
 REFUSED revealed: its player finishes it (eth_call from their address): reverted NotLive
 REFUSED revealed: a stranger publishes it: reverted NotPlayer
 REFUSED revealed and published: its player publishes it again (eth_call from their address): reverted AlreadyPublished
+HELD a genuine proof for hunt 2's treasure does not confirm hunt 27 [reverted KMSInvalidSigner(0xA589ED99Ae6578aeB2C52B2461947ed0a77e9cf4)]
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
 Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C4_Transitions -vv
@@ -41,28 +49,31 @@ No files changed, compilation skipped
 Ran 4 tests for contracts/C4_Transitions.t.sol:C4_Transitions
 [PASS] test_C1_5_theConstructorRefusesADelayOf95() (gas: 23480418)
 Logs:
-  fork block: 12194893
+  fork block: 12286730
 
 [PASS] test_C1_5_theTreasureGoesPublicOnlyFromFinishPlus96() (gas: 10991127)
 Logs:
-  fork block: 12194893
+  fork block: 12286730
 
 [PASS] test_C4_2_digWindowClosesAndAStrangerMayFinishOnTheSameBlock() (gas: 7725526)
 Logs:
-  fork block: 12194893
+  fork block: 12286730
 
 [PASS] test_C4_2_thePlayerMayFinishAtAnyTime() (gas: 11806479)
 Logs:
-  fork block: 12194893
+  fork block: 12286730
 
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 314.80s (452.85s CPU time)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 288.75s (403.70s CPU time)
 
-Ran 1 test suite in 314.81s (314.80s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+Ran 1 test suite in 288.76s (288.75s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
 
 REFUSED building the game with a reveal delay of 95 blocks: refused on the fork of the live game [fork test test_C1_5_theConstructorRefusesADelayOf95]
 REFUSED requestReveal on each of the 96 blocks from the finish, a publish before it, three forged confirmations, a stranger's publish and a second publish: refused on the fork of the live game [fork test test_C1_5_theTreasureGoesPublicOnlyFromFinishPlus96]
 REFUSED a dig on the deadline block, and a stranger's finish one block before it: the dig window closes and the stranger's finish opens on the same block, never both: refused on the fork of the live game [fork test test_C4_2_digWindowClosesAndAStrangerMayFinishOnTheSameBlock]
 HELD the player may finish at once with no digs, and long after the dig window (fork test test_C4_2_thePlayerMayFinishAtAnyTime)
 
-No transaction was sent in this run.
-RESULT C4.2: REFUSED as expected (25 attacks refused, 5 checks held); NOT TESTED: 1 (the reveal-requested stage)
+Transactions sent by the security wallet in this run:
+  start S5: 0x2b2c60f2a674ea41260edd4130f3746f215c044d90ab1568c4da1899129c54f6 block 12286723 success gas 3479515 of 4256692
+  dig 1 of S5: 0xe057a0f55f3b32d7dc4bb3409033c7faf7bb6ed3c3fd09a1979cf59516d6d4a7 block 12286725 success gas 1682629 of 2036584
+  requestReveal S3: 0x3717e7037884435c3ad9913f0ab6c3233e413e8680950e51137642b8fe48952e block 12286729 success gas 178828 of 400000
+RESULT C4.2: REFUSED as expected (32 attacks refused, 8 checks held)

@@ -2,11 +2,12 @@
 
 import { ZamaSDK } from "@zama-fhe/sdk";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { type PublicClient, createPublicClient, http } from "viem";
+import { type PublicClient, createPublicClient } from "viem";
 import { sepolia } from "viem/chains";
 import { abi, address } from "@/data/abi/SoloHunt";
 import { type HuntChain, PublicDecryptError, UnknownHuntError, checkHunt, parseHuntId, readHunt } from "@/lib/game/reveal";
-import { buildPublicZamaConfig, rpcUrl } from "@/lib/game/zama";
+import { chainTransport } from "@/lib/game/rpc";
+import { buildPublicZamaConfig } from "@/lib/game/zama";
 import { type CheckRun, freshRun, unknownRun } from "./types";
 
 const ANY_COUNT = 2n ** 256n - 1n;
@@ -52,7 +53,7 @@ async function start(live: LiveRun, idParam: string | null) {
   const asked = live.snapshot.run.huntId;
   if (asked === null) return;
   try {
-    client ??= createPublicClient({ chain: sepolia, transport: http(rpcUrl) }) as PublicClient;
+    client ??= createPublicClient({ chain: sepolia, transport: chainTransport() }) as PublicClient;
     const huntCount = await client.readContract({ address, abi, functionName: "huntCount" });
     publish(live, { huntCount });
     const huntId = parseHuntId(idParam, huntCount);
@@ -81,7 +82,7 @@ async function start(live: LiveRun, idParam: string | null) {
 }
 
 function rpcClient(): PublicClient {
-  client ??= createPublicClient({ chain: sepolia, transport: http(rpcUrl) }) as PublicClient;
+  client ??= createPublicClient({ chain: sepolia, transport: chainTransport() }) as PublicClient;
   return client;
 }
 

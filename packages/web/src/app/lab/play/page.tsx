@@ -19,14 +19,14 @@ export default async function PlayLab({ searchParams }: { searchParams: Promise<
   if (preview === null) {
     return (
       <GameProviders>
-        <LivePlay sound={sound} />
+        <LivePlay sound={sound} startTime />
       </GameProviders>
     );
   }
   const asked = Number(typeof query.speed === "string" ? query.speed : "4");
   return (
     <>
-      <RecordedPlay preview={preview} speed={SPEEDS.includes(asked) ? asked : 4} sound={sound} />
+      <RecordedPlay preview={preview} speed={SPEEDS.includes(asked) ? asked : 4} sound={sound} startTime />
       <ColourProbe />
     </>
   );

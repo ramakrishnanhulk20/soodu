@@ -14,9 +14,11 @@ interface HuntPickerProps {
   inputRef: RefObject<HTMLInputElement | null>;
   /** The button's word; the peek page says "Peek". */
   label?: string;
+  /** What the number names; a round's check says "Round". */
+  noun?: string;
 }
 
-export function HuntPicker({ current, parse, onAsk, onRefuse, inputRef, label = "Check" }: HuntPickerProps) {
+export function HuntPicker({ current, parse, onAsk, onRefuse, inputRef, label = "Check", noun = "Hunt" }: HuntPickerProps) {
   const [text, setText] = useState(current ?? "");
 
   useEffect(() => {
@@ -40,8 +42,8 @@ export function HuntPicker({ current, parse, onAsk, onRefuse, inputRef, label = 
         inputMode="numeric"
         autoComplete="off"
         spellCheck={false}
-        placeholder="Hunt #"
-        aria-label="Hunt number"
+        placeholder={`${noun} #`}
+        aria-label={`${noun} number`}
         value={text}
         onChange={(event) => setText(event.target.value)}
       />

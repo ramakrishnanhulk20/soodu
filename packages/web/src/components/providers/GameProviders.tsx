@@ -5,10 +5,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ZamaProvider, useZamaSDK } from "@zama-fhe/react-sdk";
 import type { ZamaConfig, ZamaSDK } from "@zama-fhe/sdk";
 import { type ReactNode, createContext, useContext, useEffect, useRef, useState } from "react";
-import { type Address, type EIP1193Provider, type PublicClient, createPublicClient, createWalletClient, custom, getAddress, http } from "viem";
+import { type Address, type EIP1193Provider, type PublicClient, createPublicClient, createWalletClient, custom, getAddress } from "viem";
 import { sepolia } from "viem/chains";
 import { GameContext, useGameEngine } from "@/lib/game/useGame";
-import { buildZamaConfig, rpcUrl } from "@/lib/game/zama";
+import { chainTransport } from "@/lib/game/rpc";
+import { buildZamaConfig } from "@/lib/game/zama";
 
 /** The signed-in player as the game sees them, available only while the Zama SDK is mounted for them. */
 export type GameWallet = {
@@ -63,7 +64,17 @@ export function GameProviders({ children }: { children: ReactNode }) {
   );
 }
 
-type Wired = { wallet: GameWallet; sdk: ZamaSDK };
+export type Wired = { wallet: GameWallet; sdk: ZamaSDK };
+
+const WiredContext = createContext<Wired | null>(null);
+
+/**
+ * The signed-in player's wallet together with the Zama SDK built for it, or null until both exist. A hook that
+ * encrypts or opens private values takes them from here as one pair, so the SDK is never another wallet's.
+ */
+export function useGameWired(): Wired | null {
+  return useContext(WiredContext);
+}
 
 const WiringSetter = createContext<(wired: Wired | null) => void>(() => undefined);
 
@@ -77,9 +88,11 @@ function GameEngineHost({ children }: { children: ReactNode }) {
   const game = useGameEngine({ signInReady, wallet: wired?.wallet ?? null, sdk: wired?.sdk ?? null });
   return (
     <GameContext.Provider value={game}>
-      <WiringSetter.Provider value={setWired}>
-        <ZamaForWallet>{children}</ZamaForWallet>
-      </WiringSetter.Provider>
+      <WiredContext.Provider value={wired}>
+        <WiringSetter.Provider value={setWired}>
+          <ZamaForWallet>{children}</ZamaForWallet>
+        </WiringSetter.Provider>
+      </WiredContext.Provider>
     </GameContext.Provider>
   );
 }
@@ -119,7 +132,7 @@ function ZamaForWallet({ children }: { children: ReactNode }) {
       const provider = (await current.getEthereumProvider()) as unknown as EIP1193Provider;
       if (cancelled) return;
       const player = getAddress(address);
-      const publicClient = createPublicClient({ chain: sepolia, transport: http(rpcUrl) }) as PublicClient;
+      const publicClient = createPublicClient({ chain: sepolia, transport: chainTransport() }) as PublicClient;
       const walletClient = createWalletClient({ account: player, chain: sepolia, transport: custom(provider) });
       const config = buildZamaConfig({ provider, publicClient, walletClient });
       setBuilt({ player, config, wallet: { player, publicClient, walletChainId: () => embeddedRef.current?.chainId } });

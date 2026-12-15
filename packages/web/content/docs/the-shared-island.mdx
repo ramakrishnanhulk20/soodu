@@ -1,0 +1,153 @@
+---
+title: The shared island
+description: One treasure for everybody, one pot, and clues that stay with the player who paid for them.
+---
+
+The shared island is Soodu's second game, and it is a race. One treasure is buried per round, for everybody. You buy a book of six shovels for 5 cUSDT and dig for clues only you can read. The first counted dig on the treasure's square wins the whole pot. Closing the round pays it and opens the next round, with a new treasure, in one transaction.
+
+The [landing page](/#island) shows the open round as it stands: the pot, the books racing and the rounds already won, read from Sepolia in your browser. The pot sits there as the encrypted number the chain holds until you press **Open the pot**.
+
+<Cards>
+  <Card title="Play the shared island" href="/island">
+    The same guest wallet and the same test money as the solo hunt.
+  </Card>
+  <Card title="Check a round" href="/round/4">
+    Round 4, checked in your browser: the winner, the pot, the treasure and every published clue.
+  </Card>
+</Cards>
+
+## Why this needs encryption more than the solo hunt does
+
+In a solo hunt a leaked clue hurts one player. On the island every clue is worth money to every other player, because all of them are digging for the same square. On a public chain the last player to arrive would read everyone's clues and walk to the treasure.
+
+Here each clue is stored with one permission, for the player who dug for it. A rival holding a book in the same round is refused that clue, the square it was for, and the treasure, by Zama's access list. That refusal is tested on the live contract.
+
+## What differs from the solo hunt
+
+| | Solo hunt | Shared island |
+| --- | --- | --- |
+| The treasure | One per hunt, for one player | One per round, for everybody |
+| What 5 cUSDT buys | One hunt of six digs | A book of six digs in the open round. You may hold any number of books |
+| The prize | A fixed table, paid by the bank | The pot: 4.5 cUSDT from every counted book, plus what earlier rounds set aside |
+| Who knows about a win | The player alone, until they publish | Everybody at once: a public marker names the winning book |
+| Who closes it | The player | Anyone, with Zama's signed marker |
+| Extra digs to hide a win | Every hunt is played out to six | None. A win is public by design, so there is nothing to hide |
+| A bank | Yes, with a house edge | None. The island pays out only what it received |
+| Time limit | About 60 minutes to dig | None. A book lasts as long as its round is open |
+
+## A round, message by message
+
+<Mermaid
+  chart={`sequenceDiagram
+  autonumber
+  actor P as A player's browser
+  actor A as Anyone
+  participant T as cUSDT
+  participant I as SharedIsland
+  participant Z as Zama (coprocessors, key holders)
+  P->>T: encrypted 5 cUSDT, transfer and call
+  T->>I: fee arrived
+  I->>Z: counted = fee exact and treasure unfound
+  Note over I: book created, pot public
+  loop up to six digs
+    P->>I: dig(book, encrypted square)
+    I->>Z: clue and marker, computed on ciphertexts
+    I-->>P: only the player may open this clue
+    Note over I: marker public, 0 or the winning book
+  end
+  A->>Z: open the marker
+  Z-->>A: the winning book and signatures
+  A->>I: settle, signatures checked on chain
+  I->>T: pay the whole pot to the finder
+  Note over I: the next round opens with a new treasure
+  Note over I,Z: 96 blocks later
+  A->>I: request reveal, then confirm with signatures`}
+/>
+
+### Open
+
+A round opens with a treasure drawn on chain, encrypted from the moment it exists, exactly as in a solo hunt. Its pot starts at whatever earlier rounds set aside for it. Only one round is open at a time.
+
+### Buy a book
+
+You send 5 cUSDT to the island in one call, with the amount encrypted in your browser. The island creates your book and works out, still under encryption, whether it is **counted**: the fee was exactly 5 cUSDT and the treasure was still unfound when the fee landed.
+
+- A counted fee adds 4.5 cUSDT to this round's pot and 0.5 cUSDT to the next round's.
+- A fee that is not counted comes straight back, whole. Its book gets a clue that says nothing on every dig and can never win.
+
+The island never states in the clear whether a book was counted. The pot is public, though, so anyone can see it move by 4.5 or not at all. The site checks exactly that before it calls your book counted.
+
+### Dig
+
+Your browser encrypts the square and sends it. The island computes two things on numbers it cannot read:
+
+- your clue, which only you may open, by the same rule as the solo hunt;
+- the round's **marker**, which anyone may open.
+
+The marker is one number. It is 0 while the treasure is unfound, and from the first counted dig on the treasure's square it is that book's number, for good. It never holds a distance, a square or a clue. A later hit by someone else leaves it as it was.
+
+A hit and a miss run the same encrypted operations at the same cost, so the transaction itself says nothing. The win becomes public only through the marker.
+
+### Settle
+
+Once the marker is not 0, anyone may close the round. They ask Zama's key holders to open the marker, which comes back with their signatures, and hand both to the island. The island checks the signatures on chain, pays the whole pot to the player of the book the marker names, and opens the next round.
+
+The pot goes to the finder whoever sends the settle. The finder's own page sends it right after the winning dig; every other visitor's page offers a **Close the round** button.
+
+### Reveal and publish
+
+96 blocks after the settle, about 19 minutes, anyone may make the round's treasure public, with Zama's signatures checked on chain as in a solo hunt. From then on each player may publish their own book, which opens its squares, its clues and its counted flag to everyone. Publishing is the player's choice and cannot be undone.
+
+[Check a round](/docs/check-a-round) describes what the round's page verifies from there.
+
+## The life of a round
+
+<Mermaid
+  chart={`stateDiagram-v2
+  [*] --> Open: openRound, or the settle of the round before
+  Open --> Open: a book, a dig, a sponsor deposit
+  Open --> Won: settle, by anyone, with the key holders' signed marker
+  Won --> RevealRequested: requestReveal, by anyone, 96 blocks after the settle
+  RevealRequested --> Revealed: confirmReveal, by anyone, with the key holders' signatures
+  RevealRequested --> RevealRequested: publish a book, by its player only
+  Revealed --> Revealed: publish a book, by its player only
+  Revealed --> [*]`}
+/>
+
+Every move not on this diagram reverts.
+
+## Who can read what
+
+| Value | While the round is open | After the reveal | After a player publishes their book |
+| --- | --- | --- | --- |
+| The treasure's square | Nobody | Everyone | Everyone |
+| The pot | Everyone | Everyone | Everyone |
+| The marker: found or not, and by which book | Everyone | Everyone | Everyone |
+| Who bought a book, and how many digs each book has made | Everyone | Everyone | Everyone |
+| The squares a book dug | Nobody but its player, who chose them | The same | Everyone, for that book |
+| A book's clues | Its player alone | Its player alone | Everyone, for that book |
+| Whether a book was counted | Sealed, though the pot shows it | The same | Everyone, for that book |
+
+The island makes public what a race has to show: how much is at stake and whether it is over. Everything that would help a rival find the treasure stays sealed until the round is finished.
+
+## The money
+
+There is no bank and no house cut. Nine tenths of each counted fee goes into the pot being played for and one tenth starts the next pot, so every round after the first opens with something in it. The island can pay out only sums of what it received.
+
+The contract also has a `sponsor` function that adds test money to the open pot in public. No screen sends it. It is there so a pot worth racing for can be set up with free test money.
+
+We have used it once. On 6 December 2026 the team put 100 test cUSDT into round 5's pot, which took it from 5 to 105. The [deposit](https://sepolia.etherscan.io/tx/0x68bfc7ae4d8c43a0389e37fd3a61fe9bdf1105322643445caafc6f2d9722a502) names its sender and its amount in public, as every deposit does.
+
+## What the owner can do
+
+Pause new books and new rounds, and return a token sent to the island by mistake, which can never be cUSDT. That is the whole list. Digs, settles, payouts, reveals and publishing keep working while paused, and no function lets the owner move a pot or read a sealed value. The contract cannot be upgraded.
+
+## Limits worth knowing
+
+- A script digs faster than a person, and one person can hold many books. A race lost to a script is still lost.
+- Players can share their clues with each other outside the game. Encryption stops a rival from taking your clue. It cannot stop you from giving it away.
+- When two hits land in the same block, the block's proposer decided which came first. It could not see which digs were hits.
+- A book bought moments before a rival's winning dig stays in that rival's pot, and its unused shovels are void. Only a fee that lands after the winning dig comes back. The buy card says this before you pay.
+- If the owner pauses while every counted book has used its shovels, nobody can enter to find the treasure until the pause is lifted. The owner still cannot take the pot.
+
+The full list, with the standards the island is held to and how each was tested, is part two of the [threat model](/docs/security).

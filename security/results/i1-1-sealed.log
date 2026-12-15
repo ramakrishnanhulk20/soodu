@@ -1,0 +1,27 @@
+I1.1 a rival cannot open another player's squares, clues or counted flag, nor the treasure; a free book learns nothing
+Run at 2026-11-25T06:07:17.908Z on Sepolia (11155111). Script: security/attacks/i1-1-sealed.ts
+
+  book 3 bought in round 2 with nothing (zero handle, empty proof, no relayer request)  entry https://sepolia.etherscan.io/tx/0x373aa391f44a7b7e6e4f5629cc9ab0095af29bc6646bba070c56c1f4791d0cf7
+HELD the free book did not move the pot: 0.5 cUSDT before, 0.5 after
+HELD both clues of the free book are the constant 7: opposite corners of the island, and no word about the treasure [7, 7]
+HELD the free digs left the marker as it was (0), by the key holders' signed values [KMSVerifier returned true]
+HELD Zama's access list, read for 2 books of other players: the rival is on none of their 8 squares, clues and counted flags, and they are public only where the player published (0 handles) and sealed otherwise (8)
+HELD the open round's treasure: the rival is not on its access list and it is not public
+REFUSED the rival user-decrypts the open round's treasure: refused by Zama's access list [NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x4a83..0200!]
+REFUSED anyone public-decrypts the open round's treasure: not allowed for public decryption [DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x4a83..0200 is not allowed for public decryption]
+REFUSED the rival user-decrypts book 1's first clue: refused by Zama's access list [NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0xf661..0200!]
+REFUSED anyone public-decrypts book 1's first clue: not allowed for public decryption [DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0xf661..0200 is not allowed for public decryption]
+REFUSED the rival user-decrypts book 1's first square: refused by Zama's access list [NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x8960..0200!]
+REFUSED anyone public-decrypts book 1's first square: not allowed for public decryption [DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x8960..0200 is not allowed for public decryption]
+REFUSED the rival user-decrypts book 1's counted flag: refused by Zama's access list [NotEntitledError NOT_ENTITLED <- FhevmErrorBase: User 0x8eD8..6cF6 is not authorized to decrypt handle 0x2172..0000!]
+REFUSED anyone public-decrypts book 1's counted flag: not allowed for public decryption [DecryptionFailedError DECRYPTION_FAILED <- FhevmErrorBase: Handle 0x2172..0000 is not allowed for public decryption]
+HELD 5 markers stored against digs, each signed by the key holders: every one reads 0 or its round's winning book (values seen: 0, 1) [KMSVerifier returned true]
+REFUSED the rival publishes its own book while its round is open: reverted NotRevealed
+REFUSED the rival publishes book 2 of another player: reverted NotPlayer
+REFUSED the rival requests the reveal of the open round: reverted NotSettled
+
+Transactions sent by the security wallet in this run:
+  buy a free book: 0x373aa391f44a7b7e6e4f5629cc9ab0095af29bc6646bba070c56c1f4791d0cf7 block 12207699 success gas 2908275 of 3560319
+  free dig 1: 0x822754bb5bafcf32eeb8b938e51fa942d1020ee6be79418e08cff113444d8bc7 block 12207709 success gas 1765993 of 2137411
+  free dig 2: 0x828fec84b2b9bfdbf4f37d3bbc1f992e2cac2aac5fea001b368af331a3a949f1 block 12207711 success gas 1765989 of 2137406
+RESULT I1.1: REFUSED as expected (11 attacks refused, 6 checks held)

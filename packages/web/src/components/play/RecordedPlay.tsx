@@ -22,7 +22,7 @@ const NOTHING: GameActions = {
   newHunt: () => undefined,
 };
 
-function Replay({ views, initialSpeed, sound }: { views: RecordedView[]; initialSpeed: number; sound: boolean }) {
+function Replay({ views, initialSpeed, sound, startTime }: { views: RecordedView[]; initialSpeed: number; sound: boolean; startTime: boolean }) {
   const [speed, setSpeed] = useState(initialSpeed);
   const [index, setIndex] = useState(0);
   const speedRef = useRef(speed);
@@ -45,7 +45,9 @@ function Replay({ views, initialSpeed, sound }: { views: RecordedView[]; initial
       last = now;
       let next = 0;
       while (next + 1 < total && views[next + 1].t <= position) next++;
-      setIndex((current) => (current === next ? current : next));
+      // One view per frame, in order: the screen reacts to changes between views (a hunt starting, a clue landing),
+      // so a fast replay or a frame that came late must not jump over one.
+      setIndex((current) => (next < current ? 0 : next > current ? current + 1 : current));
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -65,7 +67,7 @@ function Replay({ views, initialSpeed, sound }: { views: RecordedView[]; initial
 
   return (
     <div ref={wrapRef} data-view-index={index} data-view-total={total}>
-      <PlayScreen view={views[index].view} actions={NOTHING} sound={sound} />
+      <PlayScreen view={views[index].view} actions={NOTHING} sound={sound} startTime={startTime} viewTime={views[index].t} />
       <div ref={barRef} className="pl-replay">
         <span>{`Replay of hunt #${huntId ?? "?"} · ${speed}x · view ${index + 1} of ${total}`}</span>
         <span className="pl-replay-buttons">
@@ -81,7 +83,7 @@ function Replay({ views, initialSpeed, sound }: { views: RecordedView[]; initial
 }
 
 /** Review modes for the lab: one saved view held still, or the whole saved hunt played back on its own times. */
-export function RecordedPlay({ preview, speed, sound = false }: { preview: string; speed: number; sound?: boolean }) {
+export function RecordedPlay({ preview, speed, sound = false, startTime = false }: { preview: string; speed: number; sound?: boolean; startTime?: boolean }) {
   const [views, setViews] = useState<RecordedView[] | null>(null);
 
   useEffect(() => {
@@ -95,7 +97,7 @@ export function RecordedPlay({ preview, speed, sound = false }: { preview: strin
   }, []);
 
   if (views === null || views.length === 0) return <div className="pl-root" />;
-  if (preview === "replay") return <Replay views={views} initialSpeed={speed} sound={sound} />;
+  if (preview === "replay") return <Replay views={views} initialSpeed={speed} sound={sound} startTime={startTime} />;
   const number = Math.min(views.length - 1, Math.max(0, Math.trunc(Number(preview)) || 0));
   return (
     <div data-view-index={number} data-view-total={views.length}>

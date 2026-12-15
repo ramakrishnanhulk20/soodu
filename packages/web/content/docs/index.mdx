@@ -7,6 +7,8 @@ One treasure is buried under a 16 by 16 island. You get six shovels. Each dig te
 
 On a normal blockchain this game cannot exist. The treasure would sit in public storage, and the first person to read it would win every hunt. Soodu runs on the [Zama Protocol](https://docs.zama.org/protocol), so the game contract computes on encrypted numbers: it draws the treasure, compares your dig with it and works out your clue without anyone, the team included, ever seeing the values.
 
+Soodu has two games on that one rule. In a **solo hunt** the treasure is yours alone, and a bank pays you by how fast you find it. On the **shared island** one treasure is buried for everybody: each player buys a book of six shovels, every clue stays with the player who paid for it, and the first to dig the treasure's square takes the whole pot.
+
 <Cards>
   <Card title="Play a hunt" href="/play">
     No wallet, no faucet. One tap makes you a guest and hands you 100 test cUSDT.
@@ -17,6 +19,12 @@ On a normal blockchain this game cannot exist. The treasure would sit in public 
   <Card title="Try to peek" href="/peek">
     Your browser tries to read a sealed hunt from the live contract. It gets refused.
   </Card>
+  <Card title="Play the shared island" href="/island">
+    One treasure for everybody and one pot. Your clues stay yours, even in a race.
+  </Card>
+  <Card title="Check a round" href="/round/4">
+    Your browser checks who won a round, what was paid and every published clue.
+  </Card>
 </Cards>
 
 ## The two-minute path
@@ -26,8 +34,9 @@ On a normal blockchain this game cannot exist. The treasure would sit in public 
 3. Under the Soodu logo, switch to **Chain sees**. That is everything Sepolia holds about your hunt: random-looking numbers.
 4. From there, follow **Try to peek**. Your browser attacks your own hunt and Zama's access list refuses every attempt.
 5. Finish the hunt. About 19 minutes later anyone can reveal the treasure, and [Check a hunt](/hunt) replays it and ticks every clue.
+6. Open [the shared island](/island). The pot, and whether the treasure has been found, are public: Zama opens them and your browser checks the signatures. Everything else about the round is sealed.
 
-A finished example is ready if you would rather not wait: [hunt 23](/hunt/23) was played in a browser, found the treasure on dig 5, and checks out fair.
+Finished examples are ready if you would rather not wait. [Hunt 23](/hunt/23) was played in a browser, found the treasure on dig 5, and checks out fair. [Round 4](/round/4) of the shared island was won on the sixth dig of book 8, and its winner, its pot, its treasure and all six clues check out fair.
 
 ## Where each judging criterion shows
 
@@ -35,10 +44,10 @@ The Season 5 bounty is judged on six things. Each one has a place in the product
 
 | Criterion | What Soodu does | Where to see it |
 | --- | --- | --- |
-| Gameplay and UX | A stranger digs within a minute: no wallet prompt, no faucet, no reading. Every wait says what is happening and how long it takes. | [Play](/play) |
-| Confidentiality design | The treasure, every dug square, every clue and every prize are encrypted. If any were public the game would be solved on sight. | **Chain sees** on the play screen, [Try to peek](/peek), [What stays locked](/docs/what-stays-locked) |
-| Fairness | The treasure is drawn on chain, encrypted, before the first dig. After the hunt it is revealed with Zama's signatures, and each clue is recomputed by the contract's own rule. | [Check a hunt](/hunt/23), [Fairness](/docs/fairness) |
-| Functionality | A full round runs on Sepolia from a browser: start, six digs, finish, private payout, reveal, publish, check. | [Hunt 23](/hunt/23), the landing page's live hunt log, [Run it yourself](/docs/run-it) |
+| Gameplay and UX | A stranger has a wallet and a live hunt about 70 seconds after one tap (72 in our recorded run), and the game shows each player their own measured wait: no wallet prompt, no faucet, no reading. Every wait says what is happening and how long it takes. Two ways to play: alone against a bank, or against everyone for one pot. | [Play](/play), [The shared island](/island) |
+| Confidentiality design | The treasure, every dug square, every clue and every prize are encrypted. If any were public the game would be solved on sight. On the shared island a rival's clue would be worth money, and it is sealed from them too. | **Chain sees** on the play screen, [Try to peek](/peek), [What stays locked](/docs/what-stays-locked), [The shared island](/docs/the-shared-island) |
+| Fairness | The treasure is drawn on chain, encrypted, before the first dig. After the hunt it is revealed with Zama's signatures, and each clue is recomputed by the contract's own rule. A round's winner is read from public markers that Zama's key holders signed. | [Check a hunt](/hunt/23), [Check a round](/round/4), [Fairness](/docs/fairness) |
+| Functionality | A full hunt runs on Sepolia from a browser: start, six digs, finish, private payout, reveal, publish, check. So does a full round of the shared island: book, digs, settle, payout, reveal, publish, check. | [Hunt 23](/hunt/23), [round 4](/round/4), the landing page's live hunt log, [Run it yourself](/docs/run-it) |
 | Demo quality | A three-minute video, recorded by a person. | Linked from [the repository's README](https://github.com/ramakrishnanhulk20/soodu#readme) |
 | Code quality | Contracts, tests, attack scripts and a written threat model. | [Run it yourself](/docs/run-it), [Security](/docs/security) |
 

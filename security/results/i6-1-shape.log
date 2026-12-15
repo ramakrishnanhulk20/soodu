@@ -1,0 +1,39 @@
+C6.1 on the island a dig's and an entry's public shape does not depend on any secret
+Run at 2026-12-07T05:02:40.773Z on Sepolia (11155111). Script: security/attacks/i6-1-shape.ts
+
+  the island has seen 9 entries and 22 digs up to block 12286704
+  dig book 1 dig 1: gas used 1765981, calldata 135 zero + 253 other bytes, execution 1740393, first metered call in its block  0xfa69945d92aaa550ee4fedf0c32e6a0be15e1bbaa9f6778e7a63f1c69f774f78
+  dig book 1 dig 2: gas used 1765977, calldata 135 zero + 253 other bytes, execution 1740389, not first metered call in its block  0x8f94835c05e8dab332e00e366ebb6428b73c16579d50110e8f1dbc9a33993a02
+  dig book 1 dig 3: gas used 1765993, calldata 134 zero + 254 other bytes, execution 1740393, first metered call in its block  0xa76f56b8bd5f503921e5939a6c097b0f8f49aa02b6130b88c110f39b045c9e27
+  dig book 3 dig 1: gas used 1765993, calldata 134 zero + 254 other bytes, execution 1740393, first metered call in its block  0x822754bb5bafcf32eeb8b938e51fa942d1020ee6be79418e08cff113444d8bc7
+  dig book 3 dig 2: gas used 1765989, calldata 134 zero + 254 other bytes, execution 1740389, not first metered call in its block  0x828fec84b2b9bfdbf4f37d3bbc1f992e2cac2aac5fea001b368af331a3a949f1
+  dig book 4 dig 1: gas used 1765977, calldata 135 zero + 253 other bytes, execution 1740389, not first metered call in its block  0xc2d37c48b641a1ff039e1e38a37a3410d2e5c86e124822070589a5792bae4617
+  dig book 4 dig 2: gas used 1765981, calldata 135 zero + 253 other bytes, execution 1740393, first metered call in its block  0xffd2f6969e5cadd46231d8d9d0409e40c36f967720a0602e570e4caacc6287bb
+  dig book 4 dig 3: gas used 1765969, calldata 136 zero + 252 other bytes, execution 1740393, first metered call in its block  0x189eea38a3c3949b89cde3c05bbf00881eb54f166175295c7873ac29f5f91eb7
+  dig book 4 dig 4: gas used 1765993, calldata 134 zero + 254 other bytes, execution 1740393, first metered call in its block  0x1b9897921b372063d31960706fcad0ba78295c8fa63b667af998a2be14d86388
+  dig book 4 dig 5: gas used 1765981, calldata 135 zero + 253 other bytes, execution 1740393, first metered call in its block  0xaae5c99329a2daf1da3b659e3618e571b0c84c8f5ed7f37fe9871815be3c68e7
+  dig book 5 dig 1: gas used 1765993, calldata 134 zero + 254 other bytes, execution 1740393, first metered call in its block  0xf4c7d1cb288a012cd3e7aa0614ab3f5eb8567b7f3c7010c469ec1b9934fc9d21
+  dig book 5 dig 2: gas used 1765993, calldata 134 zero + 254 other bytes, execution 1740393, first metered call in its block  0xd3a6327799d51ddaeed293f25f420bd47be232f17d1253e8dfc50b3cddeabd95
+  dig book 5 dig 3: gas used 1765981, calldata 135 zero + 253 other bytes, execution 1740393, first metered call in its block  0xae96b0ecbb956f7f0e642b5d7ca2ede17532263a0a4fde649a48b48bf8ce6672
+  dig book 5 dig 4: gas used 1765933, calldata 139 zero + 249 other bytes, execution 1740393, first metered call in its block  0xc03b3d3a21f5d72b0b0b61b31d967e3f23a7bdcb8970179d409213484ed0afa7
+HELD dig (388 bytes of calldata): all 14 emitted the same sequence of events, same emitters, same topics, same data sizes (41 events each) [book 1 dig 1, book 1 dig 2, book 1 dig 3, book 3 dig 1, book 3 dig 2, book 4 dig 1, book 4 dig 2, book 4 dig 3, book 4 dig 4, book 4 dig 5, book 5 dig 1, book 5 dig 2, book 5 dig 3, book 5 dig 4]
+HELD dig (388 bytes of calldata), first metered call in its block: all 11 used exactly the same execution gas, 1740393 [book 1 dig 1, book 1 dig 3, book 3 dig 1, book 4 dig 2, book 4 dig 3, book 4 dig 4, book 4 dig 5, book 5 dig 1, book 5 dig 2, book 5 dig 3, book 5 dig 4]
+HELD dig (388 bytes of calldata), not the first metered call in its block: all 3 used exactly the same execution gas, 1740389 [book 1 dig 2, book 3 dig 2, book 4 dig 1]
+  entry book 1: gas used 3287159, calldata 180 zero + 272 other bytes, execution 3261087, first metered call in its block  0x2c588d1e07b1687e99e3690c8209da73a6c20c02c7c893657cbc51cddb05de57
+  entry (452 bytes of calldata, the first cUSDT the island ever received): only one so far, nothing to compare it with
+  entry book 2: gas used 3084842, calldata 178 zero + 274 other bytes, execution 3058746, first metered call in its block  0xc7851153aa7698edcf2e4661a053ce48e0dfcf89582eeabd763d592c3839816d
+  entry book 4: gas used 3084850, calldata 177 zero + 275 other bytes, execution 3058742, not first metered call in its block  0x06c1b89139ef4c5b8817722780713a0eb6003f652e14e08f7fc7f2b0e456e61c
+  entry book 6: gas used 3084842, calldata 178 zero + 274 other bytes, execution 3058746, first metered call in its block  0x8719f408f4d700819a2d83d3d1f543feb5188750ce42f2f046e1bf819747e2a1
+HELD entry (452 bytes of calldata): all 3 emitted the same sequence of events, same emitters, same topics, same data sizes (48 events each) [book 2, book 4, book 6]
+HELD entry (452 bytes of calldata), first metered call in its block: all 2 used exactly the same execution gas, 3058746 [book 2, book 6]
+  entry (452 bytes of calldata): execution gas seen 3058742, 3058746 (spread 4)
+  entry book 3: gas used 2908275, calldata 170 zero + 26 other bytes, execution 2886179, first metered call in its block  0x373aa391f44a7b7e6e4f5629cc9ab0095af29bc6646bba070c56c1f4791d0cf7
+  entry book 5: gas used 2908275, calldata 170 zero + 26 other bytes, execution 2886179, first metered call in its block  0xdada1fa4ac73a5e5d01f836f0012801b369761d6c1bed47a08bc525a2d828923
+HELD entry (196 bytes of calldata): all 2 emitted the same sequence of events, same emitters, same topics, same data sizes (48 events each) [book 3, book 5]
+HELD entry (196 bytes of calldata), first metered call in its block: all 2 used exactly the same execution gas, 2886179 [book 3, book 5]
+  entry (196 bytes of calldata): execution gas seen 2886179 (spread 0)
+  what this does not show: which of these digs were hits. The marker says so in public for counted books, by design; the point here is that nothing else in the transaction does.
+  nor does it say which of the entries compared were counted: this script opens no pot. A counted entry and an uncounted one are compared on the mock stack, where they use the same compute (npm run measure:island), and on a fork of Sepolia, where Zama's real token emits the same events for both (test_entryTraceIsTheSameForAnExactAndAWrongFee).
+
+No transaction was sent in this run.
+RESULT C6.1: HELD as expected (0 attacks refused, 7 checks held)

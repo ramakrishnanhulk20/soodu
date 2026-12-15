@@ -17,7 +17,9 @@ export default function DocsRootLayout({ children }: { children: ReactNode }) {
           sidebar={{ defaultOpenLevel: 1 }}
           links={[
             { type: "custom", children: <Out href="/play">Play a hunt</Out> },
+            { type: "custom", children: <Out href="/island">Play the shared island</Out> },
             { type: "custom", children: <Out href="/hunt">Check a hunt</Out> },
+            { type: "custom", children: <Out href="/round">Check a round</Out> },
             { type: "custom", children: <Out href="/peek">Try to peek</Out> },
           ]}
         >

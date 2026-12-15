@@ -21,6 +21,9 @@ const BODIES: Record<Kind, string> = {
 
 export type ActionsView = HuntActionView & HuntActions;
 
+/** Other words for the publish panel: a round's page publishes a book, not a hunt. */
+export type PublishCopy = { title: string; body: string; button: string };
+
 /** Which panel a kind gets right now, or null for none. A finished action shows none, so the panel fades out. */
 function faceOf(kind: Kind, view: ActionsView): Face | null {
   switch (view.phase) {
@@ -46,23 +49,26 @@ interface PanelProps {
   confirming: boolean;
   onConfirming: (next: boolean) => void;
   reduced: boolean;
+  publishCopy: PublishCopy | null;
 }
 
-function Panel({ kind, face, view, confirming, onConfirming, reduced }: PanelProps) {
+function Panel({ kind, face, view, confirming, onConfirming, reduced, publishCopy }: PanelProps) {
   const failed = face === "failed";
+  const own = kind === "publish" ? publishCopy : null;
+  const title = own?.title ?? TITLES[kind];
   return (
     <motion.section
       className="ck-panel ck-actions"
       data-face={face}
       data-kind={kind}
       role={failed ? "alert" : undefined}
-      aria-label={TITLES[kind]}
+      aria-label={title}
       initial={{ opacity: 0, y: reduced ? 0 : 12 }}
       animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE_OUT_EXPO } }}
       exit={{ opacity: 0, transition: { duration: 0.3, ease: EASE_OUT_CUBIC } }}
     >
-      <h2 className="ck-actions-title">{failed ? (view.error?.message ?? "") : TITLES[kind]}</h2>
-      {!failed && <p className="ck-actions-body">{BODIES[kind]}</p>}
+      <h2 className="ck-actions-title">{failed ? (view.error?.message ?? "") : title}</h2>
+      {!failed && <p className="ck-actions-body">{own?.body ?? BODIES[kind]}</p>}
 
       {face === "ask" && kind === "reveal" && (
         <div className="ck-actions-row">
@@ -74,7 +80,7 @@ function Panel({ kind, face, view, confirming, onConfirming, reduced }: PanelPro
       {face === "ask" && kind === "publish" && !confirming && (
         <div className="ck-actions-row">
           <button type="button" className="btn btn-large" onClick={() => onConfirming(true)}>
-            Publish my hunt
+            {own?.button ?? "Publish my hunt"}
           </button>
         </div>
       )}
@@ -123,14 +129,14 @@ function Panel({ kind, face, view, confirming, onConfirming, reduced }: PanelPro
  * The reveal and publish panels of a hunt, drawn from a HuntActionView. It holds no wallet and sends nothing:
  * whoever renders it hands in the view, so the lab can preview the player's side without a wallet.
  */
-export function ActionsPanel({ view }: { view: ActionsView }) {
+export function ActionsPanel({ view, publishCopy = null }: { view: ActionsView; publishCopy?: PublishCopy | null }) {
   const reduced = useReducedMotion() === true;
   const [confirming, setConfirming] = useState(false);
   return (
     <AnimatePresence>
       {KINDS.map((kind) => {
         const face = faceOf(kind, view);
-        return face === null ? null : <Panel key={kind} kind={kind} face={face} view={view} confirming={confirming} onConfirming={setConfirming} reduced={reduced} />;
+        return face === null ? null : <Panel key={kind} kind={kind} face={face} view={view} confirming={confirming} onConfirming={setConfirming} reduced={reduced} publishCopy={publishCopy} />;
       })}
     </AnimatePresence>
   );

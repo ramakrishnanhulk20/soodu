@@ -7,16 +7,19 @@ import { verifyContract } from "@nomicfoundation/hardhat-verify/verify";
 import { config as loadEnv } from "dotenv";
 import hre from "hardhat";
 
-type Name = "SoloHunt" | "Outfitter";
+type Name = "SoloHunt" | "Outfitter" | "SharedIsland";
 type Explorer = "etherscan" | "blockscout" | "sourcify";
 type Entry = { address: string; txHash: string; constructorArgs: string[] };
 type Deployment = { chainId: number; contracts: Partial<Record<Name, Entry>>; verification: Record<Explorer, Record<Name, string>> };
 
 const SEPOLIA_CHAIN_ID = 11_155_111;
-const NAMES: readonly Name[] = ["SoloHunt", "Outfitter"];
+const ALL_NAMES: readonly Name[] = ["SoloHunt", "Outfitter", "SharedIsland"];
+/** Deployed by its own script (npm run deploy:island), so a record without it is still complete. */
+const OPTIONAL: ReadonlySet<Name> = new Set(["SharedIsland"]);
 const SOURCES: Record<Name, string> = {
   SoloHunt: "contracts/SoloHunt.sol:SoloHunt",
   Outfitter: "contracts/Outfitter.sol:Outfitter",
+  SharedIsland: "contracts/SharedIsland.sol:SharedIsland",
 };
 const BLOCKSCOUT_API = "https://eth-sepolia.blockscout.com/api/v2/smart-contracts";
 const SOURCIFY_API = `https://sourcify.dev/server/v2/contract/${SEPOLIA_CHAIN_ID}`;
@@ -82,6 +85,8 @@ async function main(): Promise<boolean> {
     console.log("deployments/sepolia.json is not a Sepolia record.");
     return false;
   }
+  const NAMES = ALL_NAMES.filter((name) => !OPTIONAL.has(name) || !!record.contracts[name]?.address);
+  for (const explorer of ["etherscan", "blockscout", "sourcify"] as const) record.verification[explorer] ??= {} as Record<Name, string>;
   const entries = {} as Record<Name, Entry>;
   for (const name of NAMES) {
     const entry = record.contracts[name];

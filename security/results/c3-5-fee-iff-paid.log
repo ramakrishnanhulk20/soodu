@@ -1,5 +1,5 @@
 C3.5 the fee is kept if and only if the hunt is paid
-Run at 2026-11-23T09:38:02.164Z on Sepolia (11155111). Script: security/attacks/c3-5-fee-iff-paid.ts
+Run at 2026-12-06T19:07:59.205Z on Sepolia (11155111). Script: security/attacks/c3-5-fee-iff-paid.ts
 
 REFUSED keeping the fee of a start that sent nothing (zero handle, empty proof, no relayer request): the token refunded all of it, so an unpaid hunt costs the player nothing and earns the bank nothing [hunt 4, sent nothing (zero handle, empty proof, no relayer request): balance 100 before, 100 after the start; start https://sepolia.etherscan.io/tx/0x22ebe6eca341b1ea8398504acb2588836150df82d2464ab23201f289366bc6d2]
 HELD hunt 4 (unpaid, 0 digs) finished and paid exactly zero [balance 100 after the finish; finish https://sepolia.etherscan.io/tx/0x722e7a1a0df5499aae054fee1ebf291eacbad26879b5b074d865fd8f09cfdc2e]

@@ -28,6 +28,7 @@ import {
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
 import { expectedAddress, redact, rpcUrl, securityKey } from "./env.js";
+import { readTransport } from "./rpc.js";
 import { type Scope, halt, openScope } from "./scope.js";
 
 const RECEIPT_TIMEOUT_MS = 300_000;
@@ -65,6 +66,10 @@ export function gameArtifact(): ReturnType<typeof artifact> {
 
 export function outfitterArtifact(): ReturnType<typeof artifact> {
   return artifact("Outfitter");
+}
+
+export function islandArtifact(): ReturnType<typeof artifact> {
+  return artifact("SharedIsland");
 }
 
 export const cusdtAbi = parseAbi([
@@ -233,6 +238,7 @@ export type Chain = {
   scope: Scope;
   gameAbi: Abi;
   outfitterAbi: Abi;
+  islandAbi: Abi;
   /** The game's ABI plus every error raised below it, for decoding. */
   callAbi: Abi;
   wallet: PrivateKeyAccount;
@@ -258,7 +264,7 @@ export type Chain = {
 };
 
 export async function openChain(): Promise<Chain> {
-  const publicClient = createPublicClient({ chain: sepolia, transport: http(rpcUrl, { timeout: 60_000, retryCount: 3 }) }) as PublicClient;
+  const publicClient = createPublicClient({ chain: sepolia, transport: readTransport() }) as PublicClient;
   const scope = await openScope(publicClient);
 
   const key = securityKey();
@@ -272,7 +278,11 @@ export async function openChain(): Promise<Chain> {
 
   const gameAbi = gameArtifact().abi;
   const outfitterAbi = outfitterArtifact().abi;
-  const callAbi = [...gameAbi, ...outfitterAbi.filter((item) => item.type === "error"), ...foreignErrorsAbi] as Abi;
+  const islandAbi = islandArtifact().abi;
+  // An error both games declare decodes the same from either list, so the island's are added only when new.
+  const named = new Set(gameAbi.filter((item) => item.type === "error").map((item) => item.name));
+  const islandErrors = islandAbi.filter((item) => item.type === "error" && !named.has(item.name));
+  const callAbi = [...gameAbi, ...outfitterAbi.filter((item) => item.type === "error"), ...islandErrors, ...foreignErrorsAbi] as Abi;
   const rows: TxRow[] = [];
   let nonce: number | undefined;
 
@@ -281,6 +291,7 @@ export async function openChain(): Promise<Chain> {
     scope,
     gameAbi,
     outfitterAbi,
+    islandAbi,
     callAbi,
     wallet,
     walletClient,

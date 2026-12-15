@@ -41,6 +41,11 @@ const ORDER = [
   "c3-4-winnings-once",
   "c6-2-padding",
   "c5-2-bounded-loop",
+  "i3-5-owner",
+  "i4-1-transitions",
+  "i1-1-sealed",
+  "i2-settle",
+  "i6-1-shape",
   "tidy",
   "check-results",
 ];

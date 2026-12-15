@@ -10,6 +10,12 @@ const NAMES = ["SECURITY_TESTNET_KEY", "SECURITY_TESTNET_ADDRESS", "SEPOLIA_RPC_
 type Name = (typeof NAMES)[number];
 
 export const DEFAULT_RPC_URL = "https://ethereum-sepolia-rpc.publicnode.com";
+/**
+ * A keyless endpoint that keeps history. publicnode keeps neither old logs nor old state, and answers "not
+ * found" for a pruned receipt or transaction instead of an error, so a fallback behind it would never get a
+ * turn (checked 6 December 2026). The attack scripts read history, so this one is asked first.
+ */
+export const HISTORY_RPC_URL = "https://sepolia.gateway.tenderly.co";
 
 function fromFile(): Partial<Record<Name, string>> {
   const path = fileURLToPath(new URL("../../../.env", import.meta.url));

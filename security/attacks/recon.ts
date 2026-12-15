@@ -1,7 +1,7 @@
 // Before any attack: is this Sepolia, are the targets the contracts in the deployment record, and is the
 // code that is live the source this audit read? Sends nothing.
 import { type Hex, formatEther, getAddress, isAddressEqual, toFunctionSelector } from "viem";
-import { type Chain, cusdtAbi, gameArtifact, openChain, outfitterArtifact } from "./lib/chain.js";
+import { type Chain, cusdtAbi, gameArtifact, islandArtifact, openChain, outfitterArtifact } from "./lib/chain.js";
 import { rpcIsDefault } from "./lib/env.js";
 import { Attack } from "./lib/report.js";
 
@@ -56,9 +56,10 @@ async function main(): Promise<void> {
 
   const gameCode = await sameAsSource(chain, "SoloHunt", scope.game, gameArtifact());
   const outfitterCode = await sameAsSource(chain, "Outfitter", scope.outfitter, outfitterArtifact());
+  const islandCode = await sameAsSource(chain, "SharedIsland", scope.island, islandArtifact());
 
   // C3.7 says there is no withdrawal: every selector the live dispatcher answers must be in the audited ABI.
-  for (const [name, code, abi] of [["SoloHunt", gameCode, chain.gameAbi], ["Outfitter", outfitterCode, chain.outfitterAbi]] as const) {
+  for (const [name, code, abi] of [["SoloHunt", gameCode, chain.gameAbi], ["Outfitter", outfitterCode, chain.outfitterAbi], ["SharedIsland", islandCode, chain.islandAbi]] as const) {
     const expected = new Set(abi.filter((item) => item.type === "function").map((item) => toFunctionSelector(item).slice(2)));
     const ops = opcodes(code);
     const live = new Set<string>();
@@ -86,6 +87,18 @@ async function main(): Promise<void> {
   const [decimals, rate] = await Promise.all([chain.read<number>(scope.cusdt, cusdtAbi, "decimals"), chain.read<bigint>(scope.cusdt, cusdtAbi, "rate")]);
   attack.check(isAddressEqual(underlying, scope.usdt) && decimals === 6 && rate === 1n, "cUSDT still wraps the mock USDT, with 6 decimals at a rate of 1 (C3.2's deploy-time checks hold today)", `underlying ${underlying}, decimals ${decimals}, rate ${rate}`);
   attack.note(`state: paused ${paused}, digWindow ${digWindow}, ENTRY_FEE ${fee}, MAX_PRIZE ${maxPrize}, UNPAID_CLUE ${unpaidClue}, PAYOUT_GAS ${payoutGas}, huntCount ${huntCount}, depositsTotal ${deposits}, capacityLeft ${capacity}`);
+
+  const readIsland = <T>(name: string, args: readonly unknown[] = []): Promise<T> => chain.read<T>(scope.island, chain.islandAbi, name, args);
+  const [islandOwner, islandPaused, islandDelay, islandMinDelay, islandFee, potShare, nextShare, islandPayoutGas, rounds, openRound, books, islandCusdt, islandUsdt] = await Promise.all([
+    readIsland<Hex>("owner"), readIsland<boolean>("paused"), readIsland<bigint>("revealDelay"), readIsland<bigint>("MIN_REVEAL_DELAY"),
+    readIsland<bigint>("ENTRY_FEE"), readIsland<bigint>("POT_SHARE"), readIsland<bigint>("NEXT_SHARE"), readIsland<bigint>("PAYOUT_GAS"),
+    readIsland<bigint>("roundCount"), readIsland<bigint>("openRoundId"), readIsland<number>("bookCount"), readIsland<Hex>("cusdt"), readIsland<Hex>("usdt"),
+  ]);
+  attack.check(isAddressEqual(islandCusdt, scope.cusdt) && isAddressEqual(islandUsdt, scope.usdt), "the island's cUSDT and mock USDT are the two tokens in the deployment record", `${getAddress(islandCusdt)}, ${getAddress(islandUsdt)}`);
+  attack.check(isAddressEqual(islandOwner, scope.deployer), "the island's owner is the deployer in the deployment record", islandOwner);
+  attack.check(islandDelay >= 96n && islandMinDelay === 96n, "the island's revealDelay is at least 96 blocks and its MIN_REVEAL_DELAY is 96", `revealDelay ${islandDelay}`);
+  attack.check(potShare + nextShare === islandFee, "the island keeps nothing of a fee: the pot's share and the next pot's share add up to the whole fee", `${potShare} + ${nextShare} = ${islandFee}`);
+  attack.note(`island state: paused ${islandPaused}, ENTRY_FEE ${islandFee}, PAYOUT_GAS ${islandPayoutGas}, rounds opened ${rounds}, open round ${openRound}, books bought ${books}`);
 
   const balance = await publicClient.getBalance({ address: chain.wallet.address });
   const nonce = await publicClient.getTransactionCount({ address: chain.wallet.address });

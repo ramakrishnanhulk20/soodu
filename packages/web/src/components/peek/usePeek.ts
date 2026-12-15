@@ -2,13 +2,14 @@
 
 import { ZamaSDK } from "@zama-fhe/sdk";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { type Address, type PublicClient, createPublicClient, createWalletClient, http } from "viem";
+import { type Address, type PublicClient, createPublicClient, createWalletClient } from "viem";
 import { type PrivateKeyAccount, generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
 import { abi, address } from "@/data/abi/SoloHunt";
 import { type PeekTarget, askAccessList, findSealedHunt, readTarget, tryPrivately, tryPublicly } from "@/lib/game/peek";
 import { UnknownHuntError, parseHuntId } from "@/lib/game/reveal";
-import { buildStrangerZamaConfig, rpcUrl } from "@/lib/game/zama";
+import { chainTransport } from "@/lib/game/rpc";
+import { buildStrangerZamaConfig } from "@/lib/game/zama";
 import { type CardId, type CardRun, EMPTY_RUN, cardsOf } from "./model";
 
 export type PeekPhase = "loading" | "ready" | "none" | "unknown" | "failed";
@@ -31,7 +32,7 @@ let stranger: PrivateKeyAccount | null = null;
 let sdk: ZamaSDK | null = null;
 
 function publicClient(): PublicClient {
-  client ??= createPublicClient({ chain: sepolia, transport: http(rpcUrl) }) as PublicClient;
+  client ??= createPublicClient({ chain: sepolia, transport: chainTransport() }) as PublicClient;
   return client;
 }
 
@@ -46,7 +47,7 @@ function strangerAccount(): PrivateKeyAccount {
 
 function strangerSdk(): ZamaSDK {
   if (sdk === null) {
-    const walletClient = createWalletClient({ account: strangerAccount(), chain: sepolia, transport: http(rpcUrl) });
+    const walletClient = createWalletClient({ account: strangerAccount(), chain: sepolia, transport: chainTransport() });
     sdk = new ZamaSDK(buildStrangerZamaConfig({ publicClient: publicClient(), walletClient }));
   }
   return sdk;

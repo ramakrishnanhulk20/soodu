@@ -2,12 +2,13 @@
 
 import { ZamaSDK } from "@zama-fhe/sdk";
 import { useEffect, useSyncExternalStore } from "react";
-import { type PublicClient, createPublicClient, http } from "viem";
+import { type PublicClient, createPublicClient } from "viem";
 import { sepolia } from "viem/chains";
 import { SOLO_HUNT } from "@/lib/game/contracts";
 import { type HuntChain, type HuntCheck, PublicDecryptError, UnknownHuntError, checkHunt, parseHuntId, readHunt } from "@/lib/game/reveal";
 import { timings } from "@/lib/game/timing";
-import { buildPublicZamaConfig, rpcUrl } from "@/lib/game/zama";
+import { chainTransport } from "@/lib/game/rpc";
+import { buildPublicZamaConfig } from "@/lib/game/zama";
 import { NO_HUNT, chainLines, checkLines, createStore, cspCount, idParam, plain } from "./probe";
 
 type View = { status: "idle" | "reading" | "checking" | "done" | "failed"; message: string | null; chain: HuntChain | null; check: HuntCheck | null };
@@ -23,7 +24,7 @@ let sdk: ZamaSDK | null = null;
  * the SDK even exists.
  */
 async function verify(withZama: boolean): Promise<void> {
-  client ??= createPublicClient({ chain: sepolia, transport: http(rpcUrl) }) as PublicClient;
+  client ??= createPublicClient({ chain: sepolia, transport: chainTransport() }) as PublicClient;
   store.set({ ...store.get(), status: "reading", message: null });
   try {
     const huntCount = await client.readContract({ ...SOLO_HUNT, functionName: "huntCount" });

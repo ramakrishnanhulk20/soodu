@@ -488,12 +488,22 @@ export const abi = [
   },
   {
     "inputs": [],
+    "name": "NoOpenRound",
+    "type": "error"
+  },
+  {
+    "inputs": [],
     "name": "NoPayoutPending",
     "type": "error"
   },
   {
     "inputs": [],
     "name": "NoShovelsLeft",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "NoSuchDig",
     "type": "error"
   },
   {
@@ -576,7 +586,17 @@ export const abi = [
   },
   {
     "inputs": [],
+    "name": "NotSettled",
+    "type": "error"
+  },
+  {
+    "inputs": [],
     "name": "NotToken",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "NotWon",
     "type": "error"
   },
   {
@@ -644,6 +664,16 @@ export const abi = [
   {
     "inputs": [],
     "name": "RevealTooEarly",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "RoundAlreadyOpen",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "RoundNotOpen",
     "type": "error"
   },
   {
@@ -776,7 +806,17 @@ export const abi = [
   },
   {
     "inputs": [],
+    "name": "UnknownBook",
+    "type": "error"
+  },
+  {
+    "inputs": [],
     "name": "UnknownHunt",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "UnknownRound",
     "type": "error"
   },
   {

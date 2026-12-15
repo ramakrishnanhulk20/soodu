@@ -12,6 +12,9 @@ export function Nav() {
         <a className="hero-nav-link" href="#how">
           How it works
         </a>
+        <a className="hero-nav-link" href="#island">
+          Shared island
+        </a>
         <a className="hero-nav-link" href="#verify">
           Verify
         </a>

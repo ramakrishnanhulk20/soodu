@@ -18,13 +18,13 @@ import {
   encodeFunctionData,
   isAddressEqual,
 } from "viem";
-import { CHAIN_ID, CUSDT, ENTRY_POINT, ERRORS_ABI, OUTFITTER, SOLO_HUNT, isAllowedTarget } from "./contracts.ts";
+import { CHAIN_ID, CUSDT, ENTRY_POINT, ERRORS_ABI, OUTFITTER, SHARED_ISLAND, SOLO_HUNT, isAllowedTarget } from "./contracts.ts";
 import { measure } from "./timing.ts";
 
 /** Privy's sponsored send, from `useSendTransaction`, handed in so this file stays free of React. */
 export type SponsoredSend = ReturnType<typeof useSendTransaction>["sendTransaction"];
 
-const TARGETS = { SoloHunt: SOLO_HUNT, Outfitter: OUTFITTER, cUSDT: CUSDT } as const;
+const TARGETS = { SoloHunt: SOLO_HUNT, Outfitter: OUTFITTER, cUSDT: CUSDT, SharedIsland: SHARED_ISLAND } as const;
 type Targets = typeof TARGETS;
 export type TargetName = keyof Targets;
 export type WriteName<T extends TargetName> = ContractFunctionName<Targets[T]["abi"], "nonpayable" | "payable">;
@@ -90,8 +90,8 @@ async function receiptOf(publicClient: PublicClient, hash: Hex): Promise<Transac
 
 /**
  * One player action as one sponsored contract call, in the five steps of ARCHITECTURE c "Sending a write":
- * encode with the target's ABI; refuse unless the RPC is Sepolia and the target is SoloHunt, the Outfitter
- * or cUSDT; simulate from the player's address; send through Privy with sponsorship and no wallet UI; read
+ * encode with the target's ABI; refuse unless the RPC is Sepolia and the target is SoloHunt, the Outfitter,
+ * cUSDT or SharedIsland; simulate from the player's address; send through Privy with sponsorship and no wallet UI; read
  * the receipt and judge the user operation. The transaction names chain 11155111 itself, and Privy signs
  * for the chain the request names, so the wallet cannot sign this call for another chain.
  * Throws SendError; a call that reverted inside the bundle is returned with `userOp.success` false.

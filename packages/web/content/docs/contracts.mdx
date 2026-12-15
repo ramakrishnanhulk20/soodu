@@ -3,13 +3,14 @@ title: Contracts and addresses
 description: Every address on Sepolia, the game's constants, and each function and event.
 ---
 
-Soodu runs on Ethereum Sepolia, chain id 11155111. Both of our contracts are verified, so the source you read on Etherscan is the code that runs.
+Soodu runs on Ethereum Sepolia, chain id 11155111. All three of our contracts are verified, so the source you read on Etherscan is the code that runs.
 
 ## Addresses
 
 | Contract | Address | Whose |
 | --- | --- | --- |
 | SoloHunt, the game | [`0x99c4de5428523De28A268669B50BB8a431D7AD81`](https://sepolia.etherscan.io/address/0x99c4de5428523De28A268669B50BB8a431D7AD81#code) | Soodu, deployed in block 12,141,395 |
+| SharedIsland, the shared island | [`0xFF32579cff9E2eC852b68722524f26b0017E12bD`](https://sepolia.etherscan.io/address/0xFF32579cff9E2eC852b68722524f26b0017E12bD#code) | Soodu, block 12,207,596 |
 | Outfitter, free test money | [`0xfc1087321B965EBD629771dAB8E69dD59787D96b`](https://sepolia.etherscan.io/address/0xfc1087321B965EBD629771dAB8E69dD59787D96b#code) | Soodu, block 12,141,397 |
 | cUSDT, confidential test dollar | [`0x4E7B06D78965594eB5EF5414c357ca21E1554491`](https://sepolia.etherscan.io/address/0x4E7B06D78965594eB5EF5414c357ca21E1554491) | Zama |
 | Mock USDT, what cUSDT wraps | [`0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0`](https://sepolia.etherscan.io/address/0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0) | Zama |
@@ -18,7 +19,7 @@ Soodu runs on Ethereum Sepolia, chain id 11155111. Both of our contracts are ver
 | FHEVMExecutor | [`0x92C920834Ec8941d2C77D188936E1f7A6f49c127`](https://sepolia.etherscan.io/address/0x92C920834Ec8941d2C77D188936E1f7A6f49c127) | Zama |
 | InputVerifier | [`0xBBC1fFCdc7C316aAAd72E807D9b0272BE8F84DA0`](https://sepolia.etherscan.io/address/0xBBC1fFCdc7C316aAAd72E807D9b0272BE8F84DA0) | Zama |
 
-SoloHunt is compiled with Solidity 0.8.27, 800 optimizer runs, for the Cancun EVM. It is not upgradeable.
+SoloHunt and SharedIsland are compiled with Solidity 0.8.27, 800 optimizer runs, for the Cancun EVM. Neither is upgradeable. The solo game comes first on this page, and the [shared island](#sharedisland) has its own section below.
 
 ## Constants
 
@@ -86,6 +87,69 @@ SoloHunt has an owner, and its powers are listed here in full: `pause` and `unpa
 | `outfit()` | Mints 100 mock USDT, wraps it and sends the caller 100 cUSDT |
 | `fundBank()` | Adds 100,000 cUSDT of cover to the game's bank, enough for 1,000 hunts |
 
+## SharedIsland
+
+The shared island is one contract. It shares no storage and no funds with SoloHunt, and uses the same clue library. [The shared island](/docs/the-shared-island) explains the game it runs.
+
+### Constants
+
+| Read | Value | Meaning |
+| --- | ---: | --- |
+| `ENTRY_FEE` | 5,000,000 | the price of a book: 5 cUSDT |
+| `POT_SHARE` | 4,500,000 | what a counted fee adds to the round's pot |
+| `NEXT_SHARE` | 500,000 | what a counted fee sets aside for the next round's pot |
+| `SHOVELS` | 6 | digs per book |
+| `UNCOUNTED_CLUE` | 7 | the clue every dig of an uncounted book gets |
+| `revealDelay` | 96 | blocks between the settle and the reveal, about 19 minutes |
+| `MAX_SPONSOR_PER_CALL` | 100,000,000,000 | the most one sponsor call may add: 100,000 cUSDT |
+
+Round numbers start at 1. Book numbers start at 1 and run across all rounds, so book 7 may be the first book of round 3.
+
+### What a player calls
+
+| Function | Who | What it does |
+| --- | --- | --- |
+| `cUSDT.confidentialTransferAndCall(island, fee, proof, "")` | Anyone | Buys a book in the open round. The island's callback creates the book and decides, under encryption, whether it is counted. The token refunds a fee that is not counted. Reverts if no round is open or new books are paused. |
+| `dig(bookId, square, proof)` | The book's player | Takes an encrypted square, stores an encrypted clue only the player may open, and stores the round's marker as it stands after this dig, which anyone may open. Reverts after six digs or once the round is closed. |
+| `settle(bookId, digIndex, winningBook, proof)` | Anyone | Closes a won round. `bookId` and `digIndex` say where a marker above 0 is stored. The island reads that handle from its own storage, checks Zama's signatures on the value, pays the pot to the player of the winning book and opens the next round. |
+| `claimPayout(roundId)` | Anyone | Pays a pot that could not be paid at the settle. It goes to the winner whoever calls. |
+| `requestReveal(roundId)` | Anyone, 96 blocks after the settle | Makes the round's treasure publicly decryptable. |
+| `confirmReveal(roundId, square, proof)` | Anyone | Checks Zama's signatures on chain and stores the treasure's square. |
+| `publish(bookId)` | The book's player, once its round's reveal has been requested | Makes the book's squares, clues and counted flag publicly decryptable. Cannot be undone. |
+| `openRound()` | Anyone, when no round is open | Opens a round. Needed only after a settle made while new rounds were paused. |
+| `sponsor(amount)` | Anyone | Adds mock USDT from the caller to the open round's pot, in public. No screen sends it. |
+
+### What anyone can read
+
+| Function | Returns |
+| --- | --- |
+| `openRoundId()` | The open round, or 0 |
+| `roundCount()`, `bookCount()` | How many rounds and books exist |
+| `roundOf(roundId)` | Stage (1 open, 2 won, 3 reveal requested, 4 revealed), winner, winning book, number of books, open and settle blocks, payout pending, and the treasure once revealed |
+| `roundHandlesOf(roundId)` | The encrypted treasure, and the handles of the marker and the pot, which anyone may decrypt |
+| `bookOf(bookId)` | Player, round, digs used, published |
+| `bookHandlesOf(bookId)` | The counted flag, and each dig's square, clue and marker, as handles |
+| `clueOf(treasure, square)` | The clue rule in the clear, the same as SoloHunt's |
+| `paused()` | Whether new books and new rounds are paused |
+
+### Events
+
+| Event | When |
+| --- | --- |
+| `RoundOpened(roundId, pot)` | A round opened. `pot` is the handle of its starting pot. |
+| `BookBought(roundId, bookId, player, pot)` | A book was created. `pot` is the pot's handle after it. It does not say whether the book was counted. |
+| `Dug(roundId, bookId, digIndex, clue, marker)` | A dig landed. Both values are handles: the clue for its player, the marker for anyone. |
+| `Sponsored(roundId, sponsor, amount, pot)` | A public deposit joined the pot. |
+| `RoundWon(roundId, winningBook, winner, payoutDeferred)` | The round was settled. `payoutDeferred` is true when the pot has to be claimed. |
+| `PayoutClaimed(roundId)` | A deferred pot was paid. |
+| `RevealRequested(roundId, treasure)` | The treasure's handle is now publicly decryptable. |
+| `TreasureRevealed(roundId, square)` | The signed treasure square was stored. |
+| `BookPublished(bookId)` | The player made the book public. |
+
+### The owner
+
+SharedIsland's owner has these powers in full: `pause` and `unpause`, which stop and resume new books and new rounds only; `rescueERC20`, which cannot move cUSDT; and a two-step ownership transfer. Digs, settles, payouts, reveals and publishing work while paused. No function lets the owner read a sealed value, change a round or move a pot.
+
 ## Gas and compute
 
 Measured on Sepolia. "Compute" is Zama's meter for encrypted operations, limited to 20,000,000 units per transaction.
@@ -102,4 +166,22 @@ Measured on Sepolia. "Compute" is Zama's meter for encrypted operations, limited
 
 A hit and a miss cost the same, by design.
 
-These figures are from 16 November 2026. Zama upgraded its compute meter on Sepolia two days later, and the calls that ask for encrypted math now cost 0.2% to 0.5% more for everyone: a dig on 23 November used 1,682,633 to 1,682,657 gas.
+The solo figures are from 16 November 2026. Zama upgraded its compute meter on Sepolia two days later, and the calls that ask for encrypted math now cost 0.2% to 0.5% more for everyone: a dig on 23 November used 1,682,633 to 1,682,657 gas.
+
+### The shared island
+
+Measured on Sepolia between 25 November and 6 December 2026. A sponsored send is the same call made through Privy, as the site makes it, and costs about 161,000 gas more whatever the call.
+
+| Action | Gas, plain wallet | Gas, sponsored send | Compute units |
+| --- | ---: | ---: | ---: |
+| Buy a book | 3,084,842 to 3,084,850 | 3,246,098 to 3,246,134 | 2,013,224 |
+| Dig | 1,765,933 to 1,765,993 | 1,927,160 to 1,927,208 | 1,662,224 |
+| Settle, with the pot paid and the next round opened | 2,623,770 to 2,623,782 | 2,785,305 to 2,785,341 | 609,096 |
+| Request reveal | 176,805 | 337,583 to 337,595 | 0 |
+| Confirm reveal | 384,152 | 545,639 to 545,663 | 0 |
+| Publish | 908,475 with three digs | 825,538 with two digs, 1,800,448 with six | 0 |
+| Sponsor a pot | 1,112,839, one deposit | not run | 719,064 |
+
+A hit and a miss cost the same here too, and so do a counted and an uncounted book.
+
+A settle needs a gas limit of about 4.74 million although it uses about 2.6 million. The contract insists on holding the payout's whole budget before it pays, and returns what the payout does not use. A client that sends its own settle should estimate first and never send with a limit below 5,000,000.

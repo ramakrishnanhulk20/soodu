@@ -47,5 +47,9 @@ export const CHAIN_VIEW = {
 export const FINISHED_REVEAL_NOTE =
   "In about 19 minutes the treasure is revealed with Zama's signatures, and anyone can check every clue against it.";
 
+/** The line on a start card that leads to the game's other mode. */
+export const ISLAND_WAY = { lead: "On the shared island, everyone digs for one treasure and one pot.", link: "Play the shared island", href: "/island" } as const;
+export const SOLO_WAY = { lead: "A solo hunt is yours alone: your own treasure, and a prize set by the dig you find it on.", link: "Play a solo hunt", href: "/play" } as const;
+
 // Privy's own code when a guest signs in with an account that already has a wallet.
 export const LINK_EXISTING_CODE = "linked_to_another_user";

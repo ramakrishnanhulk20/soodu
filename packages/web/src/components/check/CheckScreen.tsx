@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Mark } from "@/components/hero/Mark";
-import type { Layout } from "@/components/island/constants";
-import { FrameBus } from "@/lib/frameBus";
+import type { FrameBus } from "@/lib/frameBus";
 import { parseHuntId } from "@/lib/game/reveal";
-import { describeHunt, discreteAt } from "@/lib/timeline";
-import { CheckClock } from "./clock";
+import { describeHunt } from "@/lib/timeline";
+import type { CheckClock } from "./clock";
 import { CheckIsland } from "./CheckIsland";
 import { HuntPicker } from "./HuntPicker";
 import { Ledger } from "./Ledger";
 import { BLANK_VIEW, buildIslandPlan, ledgerOf, planKindOf } from "./model";
+import { useCheckStage } from "./stage";
 import { type CheckRun, unknownRun } from "./types";
 import "@/components/hero/hero-layout.css";
 import "@/components/play/textOnMainThread";
@@ -19,13 +19,6 @@ import "./check.css";
 
 // Larger than any hunt count, so a number is judged by its shape alone until the real count is known.
 const ANY_COUNT = 2n ** 256n - 1n;
-const TIMER_MS = 100;
-
-function layoutFor(width: number): Layout {
-  if (width < 1024) return "mobile";
-  if (width < 1280) return "laptop";
-  return "desktop";
-}
 
 interface CheckScreenProps {
   run: CheckRun;
@@ -46,36 +39,8 @@ interface CheckScreenProps {
 }
 
 export function CheckScreen({ run: given, idParam, huntCount, onAsk, onRetry, blank = false, actions, onClock, children }: CheckScreenProps) {
-  const [reduced, setReduced] = useState<boolean | null>(null);
-  const [layout, setLayout] = useState<Layout | null>(null);
   const [refused, setRefused] = useState(false);
-  const [landed, setLanded] = useState(0);
-  const [ended, setEnded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const landedRef = useRef(0);
-  const bus = useMemo(() => new FrameBus(), []);
-  const clock = useMemo(() => (reduced === null ? null : new CheckClock(reduced)), [reduced]);
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(query.matches);
-    const onChange = () => setReduced(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-
-  useEffect(() => {
-    let current: Layout | null = null;
-    const onResize = () => {
-      const next = layoutFor(window.innerWidth);
-      if (next === current) return;
-      current = next;
-      setLayout(next);
-    };
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
 
   useEffect(() => {
     setRefused(false);
@@ -83,51 +48,12 @@ export function CheckScreen({ run: given, idParam, huntCount, onAsk, onRetry, bl
 
   const run = useMemo(() => (refused ? unknownRun(null, given.measured) : given), [refused, given]);
   const asking = blank && !refused;
-  const view = useMemo(() => (asking ? BLANK_VIEW : ledgerOf(run, landed)), [asking, run, landed]);
 
   const kind = planKindOf(run);
   const planKey = kind === null ? null : `${kind}:${run.huntId}`;
   const plan = useMemo(() => (kind === null ? null : buildIslandPlan(run, kind)), [planKey]);
-
-  // A new plan starts the clock over; no plan puts the island back at rest. The ledger's landed count only goes up,
-  // so Replay never takes a ticked dig row back.
-  useEffect(() => {
-    if (clock === null) return;
-    landedRef.current = 0;
-    setLanded(0);
-    if (plan === null) clock.rest();
-    else clock.play(plan);
-    bus.emit(clock.frame());
-    setEnded(clock.status === "ended");
-  }, [clock, plan, bus]);
-
-  useEffect(() => {
-    if (clock === null) return;
-    return bus.subscribe((frame) => {
-      const now = discreteAt(frame.plan, frame.t).applied;
-      if (now > landedRef.current) {
-        landedRef.current = now;
-        setLanded(now);
-      }
-      setEnded(clock.status === "ended");
-    });
-  }, [bus, clock]);
-
-  // The scene stops drawing when the island scrolls off a phone screen. The timer keeps the clock, and so the
-  // ledger rows, moving all the same.
-  useEffect(() => {
-    if (clock === null) return;
-    const timer = window.setInterval(() => {
-      if (clock.status !== "playing") return;
-      clock.advance(TIMER_MS);
-      bus.emit(clock.frame());
-    }, TIMER_MS);
-    return () => window.clearInterval(timer);
-  }, [clock, bus]);
-
-  useEffect(() => {
-    if (clock !== null) onClock?.({ bus, clock });
-  }, [bus, clock, onClock]);
+  const { reduced, layout, bus, clock, landed, ended, replay } = useCheckStage(plan, onClock);
+  const view = useMemo(() => (asking ? BLANK_VIEW : ledgerOf(run, landed)), [asking, run, landed]);
 
   useEffect(() => {
     if (view.unknown || asking) inputRef.current?.focus();
@@ -142,12 +68,6 @@ export function CheckScreen({ run: given, idParam, huntCount, onAsk, onRetry, bl
     },
     [idParam, onAsk, onRetry],
   );
-  const replay = useCallback(() => {
-    clock?.replay();
-    if (clock) bus.emit(clock.frame());
-    setEnded(false);
-  }, [clock, bus]);
-
   const label = plan === null ? "The Soodu island, waiting for a hunt" : describeHunt(plan.hunt);
 
   return (

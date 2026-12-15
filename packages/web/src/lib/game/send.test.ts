@@ -18,6 +18,7 @@ import * as cusdt from "../../data/abi/cUSDT.ts";
 import * as entryPoint from "../../data/abi/EntryPoint.ts";
 import * as errors from "../../data/abi/errors.ts";
 import * as outfitter from "../../data/abi/Outfitter.ts";
+import * as sharedIsland from "../../data/abi/SharedIsland.ts";
 import * as soloHunt from "../../data/abi/SoloHunt.ts";
 import { isAllowedTarget } from "./contracts.ts";
 import { type SponsoredSend, SendError, findEvent, sendCall, userOpResult } from "./send.ts";
@@ -91,8 +92,8 @@ const finish = (publicClient: PublicClient, send: SponsoredSend) =>
 
 const refusedFor = (errorName: string) => (error: unknown) => error instanceof SendError && error.stage === "refused" && error.errorName === errorName;
 
-test("only the game, the Outfitter and cUSDT are send targets, whatever the letter case", () => {
-  for (const address of [soloHunt.address, outfitter.address, cusdt.address]) {
+test("only the game, the Outfitter, cUSDT and the island are send targets, whatever the letter case", () => {
+  for (const address of [soloHunt.address, outfitter.address, cusdt.address, sharedIsland.address]) {
     assert.equal(isAllowedTarget(address), true);
     assert.equal(isAllowedTarget(address.toLowerCase()), true);
     assert.equal(isAllowedTarget(`0x${address.slice(2).toUpperCase()}`), true);

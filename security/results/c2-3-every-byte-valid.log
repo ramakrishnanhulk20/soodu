@@ -1,5 +1,5 @@
 C2.3 every byte is a square, column in the low 4 bits
-Run at 2026-11-23T10:05:29.588Z on Sepolia (11155111). Script: security/attacks/c2-3-every-byte-valid.ts
+Run at 2026-12-07T05:00:10.111Z on Sepolia (11155111). Script: security/attacks/c2-3-every-byte-valid.ts
 
 HELD column 3, row 10 is the byte 0xA3 when the row goes in the high 4 bits
 HELD live clueOf(0xA3, the same square) is 5 [got 5]
@@ -17,7 +17,7 @@ HELD live clueOf(0xff, 0xff) answers a clue (5) and does not revert
 HELD live clueOf(0x00, 0xff) answers a clue (0) and does not revert
 HELD live clueOf(0xff, 0x00) answers a clue (0) and does not revert
 HELD live clueOf(0xf0, 0x0f) answers a clue (0) and does not revert
-  squares the security wallet really dug on the live game, each accepted with no range check: 0x9c, 0x55, 0x7a, 0xb2, 0x02, 0x00, 0x11, 0x31, 0x2c
+  squares the security wallet really dug on the live game, each accepted with no range check: 0x9c, 0x55, 0x7a, 0xb2, 0x02, 0x00, 0x11, 0x31, 0x2c, 0xbe, 0x3a
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
 Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C2_Clue -vv --match-test test_C2_3
@@ -26,11 +26,11 @@ No files changed, compilation skipped
 Ran 1 test for contracts/C2_C6_Rules.t.sol:C2_Clue
 [PASS] test_C2_3_theEncodingExampleAndTheCorners() (gas: 73942)
 Logs:
-  fork block: 12194995
+  fork block: 12286694
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.50s (263.20µs CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 5.16s (472.90µs CPU time)
 
-Ran 1 test suite in 4.50s (4.50s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 5.16s (5.16s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 
 HELD the example square, its four neighbours and the four corners give the clues the encoding predicts on the deployed contract (fork test test_C2_3_theEncodingExampleAndTheCorners)
   what this does not cover: the browser's encoder. The page is not built yet; the threat model says it will call clueOf instead of keeping its own copy.

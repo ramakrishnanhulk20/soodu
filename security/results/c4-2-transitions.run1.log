@@ -1,0 +1,79 @@
+C4.2 only the transitions in the table are possible
+Run at 2026-12-07T04:38:17.740Z on Sepolia (11155111). Script: security/attacks/c4-2-transitions.ts
+
+  live: hunt 28 (S4), 1 digs, started at block 12286589, head 12286596, dig deadline 12286889
+HELD hunt 28 is live
+REFUSED live: a stranger digs it: reverted NotPlayer
+REFUSED live: the owner digs it: reverted NotPlayer
+REFUSED live: a stranger finishes it before the dig deadline: reverted NotYetFinishable
+REFUSED live: the owner finishes it before the dig deadline: reverted NotYetFinishable
+REFUSED live: anyone requests the reveal: reverted NotFinished
+REFUSED live: anyone confirms a reveal: reverted NotRevealRequested
+REFUSED live: the player publishes it: reverted NotRevealed
+REFUSED live: a stranger publishes it: reverted NotPlayer
+REFUSED live: anyone claims a payout: reverted NoPayoutPending
+HELD live -> finished by the player is allowed at any time (eth_call, not sent)
+  finished: hunt 6 (UW), finished at block 12145585, reveal allowed from 12145681
+SUCCEEDED CHECK FAILED: hunt 6 is finished and its reveal has not been requested
+REFUSED finished: the player digs it: reverted NotLive
+REFUSED finished: the player finishes it again: reverted NotLive
+REFUSED finished: a stranger finishes it again: reverted NotLive
+REFUSED finished: anyone claims a payout that was not deferred: reverted NoPayoutPending
+REFUSED finished: anyone confirms a reveal that was not requested: reverted NotRevealRequested
+SUCCEEDED finished: the player publishes before the reveal is requested: the call went through, expected NotRevealed
+SUCCEEDED CHECK FAILED: finished -> reveal requested by anyone is allowed once the delay has passed (eth_call, not sent) [NotFinished]
+REFUSED finished: anyone requests the reveal at block 12145680, one before the delay ends (eth_call pinned to that block): reverted RevealTooEarly
+  reveal requested: hunt 16 (S1), requestReveal https://sepolia.etherscan.io/tx/0x3a2199dde978eed5387f0f50e9aa483e1584a6b39624ac0fa937ec4526a3d0cc
+REFUSED reveal requested: the player digs it: reverted NotLive
+REFUSED reveal requested: the player finishes it: reverted NotLive
+REFUSED reveal requested: anyone requests the reveal a second time: reverted NotFinished
+REFUSED reveal requested: a stranger publishes it: reverted NotPlayer
+REFUSED reveal requested: the owner publishes it: reverted NotPlayer
+REFUSED reveal requested: anyone claims a payout: reverted NoPayoutPending
+HELD reveal requested: a confirmation with no proof is refused [reverted EmptyDecryptionProof]
+HELD publish by the player is allowed once the reveal is requested (eth_call, not sent)
+  revealed: hunt 2 of 0x187Fd7bF90833d865A8833944b84Fa96dC808858, treasure 0x7a, confirmed in tx 0x18a99a4b7702490bb853a735be3909e168d4dd9df40755d029468602d34f5a03
+REFUSED revealed: the genuine confirmation sent a second time, same square and proof: reverted NotRevealRequested
+REFUSED revealed: a second confirmation with a different square: reverted NotRevealRequested
+REFUSED revealed: anyone requests the reveal again: reverted NotFinished
+REFUSED revealed: its player digs it (eth_call from their address): reverted NotLive
+REFUSED revealed: its player finishes it (eth_call from their address): reverted NotLive
+REFUSED revealed: a stranger publishes it: reverted NotPlayer
+REFUSED revealed and published: its player publishes it again (eth_call from their address): reverted AlreadyPublished
+HELD a genuine proof for hunt 2's treasure does not confirm hunt 16 [reverted KMSInvalidSigner(0x4bbCec108B5519DEea3d177a49d92e78E2569fD3)]
+
+The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
+Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C4_Transitions -vv
+No files changed, compilation skipped
+
+Ran 4 tests for contracts/C4_Transitions.t.sol:C4_Transitions
+[PASS] test_C1_5_theConstructorRefusesADelayOf95() (gas: 23480418)
+Logs:
+  fork block: 12286598
+
+[PASS] test_C1_5_theTreasureGoesPublicOnlyFromFinishPlus96() (gas: 10991131)
+Logs:
+  fork block: 12286598
+
+[PASS] test_C4_2_digWindowClosesAndAStrangerMayFinishOnTheSameBlock() (gas: 7725530)
+Logs:
+  fork block: 12286598
+
+[PASS] test_C4_2_thePlayerMayFinishAtAnyTime() (gas: 11806483)
+Logs:
+  fork block: 12286598
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 265.38s (371.91s CPU time)
+
+Ran 1 test suite in 265.39s (265.38s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+
+REFUSED building the game with a reveal delay of 95 blocks: refused on the fork of the live game [fork test test_C1_5_theConstructorRefusesADelayOf95]
+REFUSED requestReveal on each of the 96 blocks from the finish, a publish before it, three forged confirmations, a stranger's publish and a second publish: refused on the fork of the live game [fork test test_C1_5_theTreasureGoesPublicOnlyFromFinishPlus96]
+REFUSED a dig on the deadline block, and a stranger's finish one block before it: the dig window closes and the stranger's finish opens on the same block, never both: refused on the fork of the live game [fork test test_C4_2_digWindowClosesAndAStrangerMayFinishOnTheSameBlock]
+HELD the player may finish at once with no digs, and long after the dig window (fork test test_C4_2_thePlayerMayFinishAtAnyTime)
+
+No transaction was sent in this run.
+RESULT C4.2: ATTACK SUCCEEDED, 3 finding(s) (31 attacks refused, 6 checks held)
+  FINDING CHECK FAILED: hunt 6 is finished and its reveal has not been requested
+  FINDING finished: the player publishes before the reveal is requested: the call went through, expected NotRevealed
+  FINDING CHECK FAILED: finished -> reveal requested by anyone is allowed once the delay has passed (eth_call, not sent)

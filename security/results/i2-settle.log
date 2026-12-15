@@ -1,0 +1,43 @@
+I2 the pot goes to the first counted hit, once, and nobody can forge, redirect, starve or delay it
+Run at 2026-11-25T06:10:43.328Z on Sepolia (11155111). Script: security/attacks/i2-settle.ts
+
+  the security wallet 0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6 holds 86 cUSDT
+HELD the wallet found the treasure on dig 5 over 1 counted book(s) (clues 0, 2, 2, 4, 5); the marker, signed by the key holders, names its book 4 [winning dig https://sepolia.etherscan.io/tx/0xaae5c99329a2daf1da3b659e3618e571b0c84c8f5ed7f37fe9871815be3c68e7]
+HELD the pot rose by exactly 4.5 cUSDT for each of the wallet's 1 counted book(s): 0.5 cUSDT to 5 cUSDT
+HELD four free digs after the win, two of them on the treasure square: every marker still names book 4, and the free book's clues are all 7 [KMSVerifier returned true]
+HELD the round's newest marker is no longer the one the winning proof was made for
+HELD a stranger's settle with the first proof, made before those four digs, would still go through [eth_call succeeded]
+HELD an exact fee paid after the winning dig came back in full: the wallet still holds 81 cUSDT and the pot is still 5 cUSDT [late entry https://sepolia.etherscan.io/tx/0x8719f408f4d700819a2d83d3d1f543feb5188750ce42f2f046e1bf819747e2a1]
+REFUSED a settle with the winning proof and the next book's number: reverted KMSInvalidSigner(0xf2b247d960931A417115C62AEaEbCAa82248797B)
+REFUSED a settle of the winning dig with a value of zero: reverted NotWon
+REFUSED a settle against a later marker with the first marker's proof: reverted KMSInvalidSigner(0xA303e7533E13564518F0cAa50a1af1c6dBBff7CB)
+REFUSED a settle naming the free book as winner, with the later markers' own proof: reverted KMSInvalidSigner(0xe135c77E798dE90677646F388827bDf6012234b1)
+REFUSED a settle against the wallet's first, losing dig with the winning proof: reverted KMSInvalidSigner(0x89cbdC1D343f144bDC678279e036590Fe8424c82)
+REFUSED a settle for a dig the book never made: reverted NoSuchDig
+REFUSED a settle for a book that does not exist: reverted UnknownBook
+REFUSED a settle through book 1 of the round before: reverted RoundNotOpen
+REFUSED a settle given 3,500,000 gas, enough to reach the payment and too little to make it: reverted PayoutOutOfGas
+HELD settle closed round 2 for book 4 and paid at once [settle https://sepolia.etherscan.io/tx/0x7dbf4ef20f6c7d2780d2c0b626b7a3295ec5be434bf38210f74c3a669421b1fc]
+HELD cUSDT moved out of the island exactly once in the settle, to the winner
+HELD the winner's decrypted balance rose by exactly the pot: 81 cUSDT to 86 cUSDT, the pot was 5 cUSDT
+HELD round 3 opened in the settle with 0.5 cUSDT in its pot: a tenth of each counted fee of round 2, the wallet's 1 among them
+REFUSED a second settle of the same round: reverted RoundNotOpen
+REFUSED a claim of a payout that was never deferred: reverted NoPayoutPending
+REFUSED a reveal request right after the settle: reverted RevealTooEarly
+REFUSED the winner digging the closed round with a leftover book: reverted RoundNotOpen
+
+Transactions sent by the security wallet in this run:
+  buy counted book 1: 0x06c1b89139ef4c5b8817722780713a0eb6003f652e14e08f7fc7f2b0e456e61c block 12207718 success gas 3084850 of 3775578
+  dig 1 of book 4: 0xc2d37c48b641a1ff039e1e38a37a3410d2e5c86e124822070589a5792bae4617 block 12207720 success gas 1765977 of 2137396
+  dig 2 of book 4: 0xffd2f6969e5cadd46231d8d9d0409e40c36f967720a0602e570e4caacc6287bb block 12207723 success gas 1765981 of 2137392
+  dig 3 of book 4: 0x189eea38a3c3949b89cde3c05bbf00881eb54f166175295c7873ac29f5f91eb7 block 12207726 success gas 1765969 of 2137382
+  dig 4 of book 4: 0x1b9897921b372063d31960706fcad0ba78295c8fa63b667af998a2be14d86388 block 12207729 success gas 1765993 of 2137411
+  dig 5 of book 4: 0xaae5c99329a2daf1da3b659e3618e571b0c84c8f5ed7f37fe9871815be3c68e7 block 12207731 success gas 1765981 of 2137392
+  buy a free book after the win: 0xdada1fa4ac73a5e5d01f836f0012801b369761d6c1bed47a08bc525a2d828923 block 12207734 success gas 2908275 of 3560314
+  free dig 1 after the win: 0xf4c7d1cb288a012cd3e7aa0614ab3f5eb8567b7f3c7010c469ec1b9934fc9d21 block 12207736 success gas 1765993 of 2137411
+  free dig 2 after the win: 0xd3a6327799d51ddaeed293f25f420bd47be232f17d1253e8dfc50b3cddeabd95 block 12207738 success gas 1765993 of 2137406
+  free dig 3 after the win: 0xae96b0ecbb956f7f0e642b5d7ca2ede17532263a0a4fde649a48b48bf8ce6672 block 12207740 success gas 1765981 of 2137392
+  free dig 4 after the win: 0xc03b3d3a21f5d72b0b0b61b31d967e3f23a7bdcb8970179d409213484ed0afa7 block 12207743 success gas 1765933 of 2137339
+  pay an exact fee after the win: 0x8719f408f4d700819a2d83d3d1f543feb5188750ce42f2f046e1bf819747e2a1 block 12207746 success gas 3084842 of 3775562
+  settle: 0x7dbf4ef20f6c7d2780d2c0b626b7a3295ec5be434bf38210f74c3a669421b1fc block 12207749 success gas 2623782 of 5724062
+RESULT I2: REFUSED as expected (13 attacks refused, 10 checks held)

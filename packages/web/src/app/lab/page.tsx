@@ -36,8 +36,28 @@ export default function LabIndex() {
           </Link>
         </li>
         <li className="mt-3">
+          <Link href="/lab/race" className="text-[18px] font-semibold text-mauve transition-colors duration-150 hover:text-cream">
+            Island section for the landing page
+          </Link>
+        </li>
+        <li className="mt-3">
           <Link href="/lab/hunt?id=23&auto=verify" className="text-[18px] font-semibold text-mauve transition-colors duration-150 hover:text-cream">
             Hunt check probe
+          </Link>
+        </li>
+        <li className="mt-3">
+          <Link href="/lab/island" className="text-[18px] font-semibold text-mauve transition-colors duration-150 hover:text-cream">
+            Island engine probe
+          </Link>
+        </li>
+        <li className="mt-3">
+          <Link href="/lab/island/play" className="text-[18px] font-semibold text-mauve transition-colors duration-150 hover:text-cream">
+            Shared island screen
+          </Link>
+        </li>
+        <li className="mt-3">
+          <Link href="/lab/island/round/4?preview=4-s4-p1" className="text-[18px] font-semibold text-mauve transition-colors duration-150 hover:text-cream">
+            Round check
           </Link>
         </li>
       </ul>

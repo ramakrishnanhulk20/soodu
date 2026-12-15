@@ -1,13 +1,14 @@
 C1.5 the treasure cannot be made public before finish + 96 blocks
-Run at 2026-11-23T10:00:26.677Z on Sepolia (11155111). Script: security/attacks/c1-5-reveal-delay.ts
+Run at 2026-12-07T04:56:38.151Z on Sepolia (11155111). Script: security/attacks/c1-5-reveal-delay.ts
 
 HELD the live game's reveal delay is 96 blocks and its built-in minimum is 96 [revealDelay 96, MIN_REVEAL_DELAY 96]
   target: the wallet's own hunt 8, finished at block 12145742; the reveal is allowed from block 12145838
 REFUSED requestReveal sent for real before the due block (earlier run): mined in block 12145836 as a revert: RevealTooEarly [tx https://sepolia.etherscan.io/tx/0xe3f1f869414e6696926fb1667a2a6e0f65428a81a8fe29bff15009b59c3752da]
   the reveal of hunt 8 was already requested (stage Revealed)
-  the RPC no longer has block 12145835
-  the RPC no longer has block 12145836
-  the RPC no longer has block 12145837
+REFUSED requestReveal as of block 12145835 (finish + 93): reverted RevealTooEarly [eth_call pinned to that block]
+REFUSED requestReveal as of block 12145836 (finish + 94): reverted RevealTooEarly [eth_call pinned to that block]
+REFUSED requestReveal as of block 12145837 (finish + 95): reverted RevealTooEarly [eth_call pinned to that block]
+HELD requestReveal as of block 12145838 (finish + 96) would go through, for anyone [eth_call pinned to that block]
 HELD the reveal that did go through was mined in block 12145839, 97 blocks after the finish [requestReveal https://sepolia.etherscan.io/tx/0x52edaa4e53c16e8a5df0c0293aa54ec6a8e4337ab32eb05f285700cfe5efddfa]
 HELD it emitted RevealRequested with the stored treasure handle
 HELD after the request the treasure is public on Zama's access list
@@ -19,15 +20,15 @@ No files changed, compilation skipped
 Ran 1 test for contracts/C4_Transitions.t.sol:C4_Transitions
 [PASS] test_C1_5_theConstructorRefusesADelayOf95() (gas: 23480418)
 Logs:
-  fork block: 12194982
+  fork block: 12286677
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.94s (1.50s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 5.17s (1.69s CPU time)
 
-Ran 1 test suite in 4.94s (4.94s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 5.17s (5.17s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 
 REFUSED building the game with a reveal delay of 95 blocks: refused on the fork of the live game [fork test test_C1_5_theConstructorRefusesADelayOf95]
   the fork test test_C1_5_theTreasureGoesPublicOnlyFromFinishPlus96 (run by c4-2-transitions.ts, saved in its log) tries requestReveal on every one of the 96 blocks after a finish.
   what this does not cover: whether 96 blocks is enough for finality. That is arithmetic about Ethereum's epochs in the threat model, not something a script on one chain can attack.
 
 No transaction was sent in this run.
-RESULT C1.5: REFUSED as expected (2 attacks refused, 4 checks held)
+RESULT C1.5: REFUSED as expected (5 attacks refused, 5 checks held)

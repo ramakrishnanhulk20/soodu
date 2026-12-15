@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Self-audit attack scripts against Soodu's own SoloHunt and Outfitter on Sepolia",
+  "description": "Self-audit attack scripts against Soodu's own SoloHunt, SharedIsland and Outfitter on Sepolia",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "attack:all": "tsx attacks/all.ts",

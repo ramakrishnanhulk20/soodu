@@ -19,16 +19,19 @@
       "ZamaHost"
     ],
     "0x9ac89bcd": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x749b5939": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x4df8f40a": [
       "SoloHunt"
     ],
     "0xde085405": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x7e0bb782": [
       "SoloHunt"
@@ -43,10 +46,12 @@
       "ZamaHost"
     ],
     "0xd57e59c6": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x3ed89a2e": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0xadf169da": [
       "ZamaHost"
@@ -88,10 +93,12 @@
       "ZamaHost"
     ],
     "0x668fd6f3": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0xd93c0665": [
       "SoloHunt",
+      "SharedIsland",
       "ZamaHost"
     ],
     "0x8d518801": [
@@ -117,6 +124,7 @@
     ],
     "0x8dfc202b": [
       "SoloHunt",
+      "SharedIsland",
       "ZamaHost"
     ],
     "0x39a48202": [
@@ -163,6 +171,7 @@
     ],
     "0xcf6c44e9": [
       "SoloHunt",
+      "SharedIsland",
       "cUSDT"
     ],
     "0xbf18af43": [
@@ -192,11 +201,19 @@
     "0xafb1633c": [
       "ZamaHost"
     ],
+    "0xdb79e350": [
+      "SharedIsland"
+    ],
     "0x2dfc4552": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0xc6905a4a": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
+    ],
+    "0xafaa1816": [
+      "SharedIsland"
     ],
     "0xda0357f7": [
       "ZamaHost"
@@ -217,19 +234,29 @@
       "ZamaHost"
     ],
     "0xa717dfcc": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x24e8e742": [
       "ZamaHost"
     ],
     "0xb2c9bc88": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0xb4bf5656": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
+    ],
+    "0xba329a9b": [
+      "SharedIsland"
     ],
     "0x21f2b69c": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
+    ],
+    "0x40e1d9a4": [
+      "SharedIsland"
     ],
     "0x037368a2": [
       "SoloHunt"
@@ -238,38 +265,54 @@
       "ZamaHost"
     ],
     "0x8a109193": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x1e4fbdf7": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x118cdaa7": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x84b3e2e5": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x742721f7": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x3ee5aeb5": [
       "SoloHunt",
+      "SharedIsland",
       "Outfitter"
     ],
     "0x89051165": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x6071e594": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0xc349402d": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
+    ],
+    "0xe2601fc0": [
+      "SharedIsland"
+    ],
+    "0x402bc007": [
+      "SharedIsland"
     ],
     "0x6dfcc650": [
       "cUSDT"
     ],
     "0x5274afe7": [
       "SoloHunt",
+      "SharedIsland",
       "Outfitter",
       "cUSDT"
     ],
@@ -293,6 +336,7 @@
     ],
     "0x0276b5d9": [
       "SoloHunt",
+      "SharedIsland",
       "cUSDT"
     ],
     "0x4b506ccd": [
@@ -310,8 +354,14 @@
     "0xa8f89880": [
       "ZamaHost"
     ],
+    "0x40a9799e": [
+      "SharedIsland"
+    ],
     "0x802cb149": [
       "SoloHunt"
+    ],
+    "0x2522613f": [
+      "SharedIsland"
     ],
     "0x2139cc2c": [
       "KMSVerifier"
@@ -326,23 +376,28 @@
       "ZamaHost"
     ],
     "0x27547619": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x6d34fada": [
       "Outfitter"
     ],
     "0x0b196999": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0x4e6fc906": [
       "SoloHunt",
+      "SharedIsland",
       "Outfitter"
     ],
     "0x73cac13b": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0xd27b4443": [
-      "SoloHunt"
+      "SoloHunt",
+      "SharedIsland"
     ],
     "0xb30a3242": [
       "ZamaHost"
@@ -837,12 +892,22 @@
     },
     {
       "inputs": [],
+      "name": "NoOpenRound",
+      "type": "error"
+    },
+    {
+      "inputs": [],
       "name": "NoPayoutPending",
       "type": "error"
     },
     {
       "inputs": [],
       "name": "NoShovelsLeft",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoSuchDig",
       "type": "error"
     },
     {
@@ -925,7 +990,17 @@
     },
     {
       "inputs": [],
+      "name": "NotSettled",
+      "type": "error"
+    },
+    {
+      "inputs": [],
       "name": "NotToken",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotWon",
       "type": "error"
     },
     {
@@ -993,6 +1068,16 @@
     {
       "inputs": [],
       "name": "RevealTooEarly",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RoundAlreadyOpen",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RoundNotOpen",
       "type": "error"
     },
     {
@@ -1125,7 +1210,17 @@
     },
     {
       "inputs": [],
+      "name": "UnknownBook",
+      "type": "error"
+    },
+    {
+      "inputs": [],
       "name": "UnknownHunt",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnknownRound",
       "type": "error"
     },
     {

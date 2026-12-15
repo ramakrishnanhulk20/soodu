@@ -8,7 +8,8 @@ every address, function, event and error named in it was checked against the ABI
 and the live contracts on Sepolia.
 
 Contents: a. the system, b. addresses and constants, c. sign-in and the wallet, d. each player action,
-e. errors, f. limits and timing, g. privacy rules, h. browser setup, i. what the landing page reads.
+e. errors, f. limits and timing, g. privacy rules, h. browser setup, i. what the landing page reads,
+j. the shared island, the second game, with its own address, actions, errors, limits and rules.
 
 ## a. The system
 
@@ -26,7 +27,7 @@ confidential USDT, an ERC-7984 token with 6 decimals) carries the fee in and the
 free test money. Reads and event logs come straight from a Sepolia RPC.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Browser
     UI["Soodu site"]
     ZSDK["Zama SDK: encrypt, permit, decrypt"]
@@ -36,6 +37,7 @@ flowchart LR
     EP["EntryPoint 0.7"]
     KER["Player address, EIP-7702 Kernel account"]
     GAME["SoloHunt"]
+    ISLE["SharedIsland"]
     OUT["Outfitter"]
     TOKEN["cUSDT, ERC-7984"]
     HOST["Zama host contracts: ACL, FHEVMExecutor, InputVerifier, HCULimit, KMSVerifier"]
@@ -46,12 +48,16 @@ flowchart LR
   BUN -->|"bundle transaction"| EP
   EP --> KER
   KER -->|"dig, finish, reveal, publish"| GAME
+  KER -->|"dig, settle, reveal, publish"| ISLE
   KER -->|"entry fee by transfer and call"| TOKEN
   KER -->|"outfit, fundBank"| OUT
   TOKEN -->|"start callback"| GAME
   GAME -->|"prize transfer"| TOKEN
+  TOKEN -->|"book callback"| ISLE
+  ISLE -->|"pot transfer"| TOKEN
   OUT -->|"mint and wrap"| TOKEN
   GAME --> HOST
+  ISLE --> HOST
   TOKEN --> HOST
   ZSDK -->|"input proofs, decryption"| REL["Zama relayer"]
   REL --> KMS["Zama KMS and coprocessors"]
@@ -283,7 +289,8 @@ only logs whose address is the expected contract.
 * On sign-out call `sdk.permits.clear`, which removes the transport key pair and every permit for that player.
 
 ```ts
-const rpcUrl = process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com";
+// rpcUrls: NEXT_PUBLIC_SEPOLIA_RPC_URL when set, then two public endpoints (lib/game/rpcUrls.ts).
+const rpcUrl = rpcUrls[0];
 const fheChain = { ...sepolia, network: rpcUrl } as const satisfies FheChain;
 const zamaConfig = createConfig({
   chains: [fheChain],
@@ -372,6 +379,12 @@ an earlier probe contract on 15 November. Gas and compute for each action are in
   `Funded`). It adds cover for 1,000 hunts. Then start again.
 * States: encrypting "Sealing your entry fee"; pending "Starting your hunt"; success "Hunt N started" and the
   board opens; failure from section e.
+* The measured wait: when the hunt exists, the banner "A treasure is buried" carries a second line with the
+  seconds this player waited, counted in the browser from the screen's own changes of phase
+  (`packages/web/src/lib/game/startClock.ts`). It adds the wallet's making (the tap on Play as guest to the
+  first ready screen, guests only) to the start (the press on Start a hunt to the hunt existing), and leaves out
+  the time between the two. A start that fails is not measured. Nothing is sent or stored. The saved real
+  session of a brand-new guest (hunt 22, 18 November 2026) gives 72 s: 4.2 for the wallet and 67.6 for the start.
 * Time: encrypting the fee took 12.6 to 13.3 s in a browser (hunts 17 and 18, 17 November), including the first
   download of Zama's keys, 2.8 s; 7.0 to 8.2 s in Node. Send to mined took 4.3 to 15.6 s through Privy.
 
@@ -735,7 +748,7 @@ Environment variables, every one public by design:
 | Name | What it is |
 | --- | --- |
 | `NEXT_PUBLIC_PRIVY_APP_ID` | The Privy app id. Public: Privy's dashboard shows it under App settings |
-| `NEXT_PUBLIC_SEPOLIA_RPC_URL` | The Sepolia RPC URL for reads, logs and the Zama SDK's `network`. Everything in a NEXT_PUBLIC_ name ships to every visitor, so this is a free key with a hard cap, never a paid key without one (threat model C7.3). Empty means `https://ethereum-sepolia-rpc.publicnode.com` |
+| `NEXT_PUBLIC_SEPOLIA_RPC_URL` | The Sepolia RPC URL for reads, logs and the Zama SDK's `network`. Everything in a NEXT_PUBLIC_ name ships to every visitor, so this is a free key with a hard cap, never a paid key without one (threat model C7.3). When set it is tried first. A free plan may refuse wide log reads (Alchemy's allows 10 blocks a read, measured 7 December 2026; the site reads logs 5,000 blocks at a time): after an endpoint's first such refusal the site stops sending it log reads that wide and they go to the next endpoint, while every other read stays with it (`withinLogLimit` in `lib/game/rpc.ts`). Empty means two public endpoints, `https://sepolia.gateway.tenderly.co` and then `https://ethereum-sepolia-rpc.publicnode.com`: every read goes through viem's fallback transport, so a read one endpoint refuses goes to the next. Two, because in December 2026 the second began refusing most reads of logs more than a few days old, which the check page needs |
 
 The contract addresses are not environment variables: the site builds them in from the ABI files, so they are
 fixed at build time (C8.2). No secret ever gets a NEXT_PUBLIC_ name.
@@ -836,10 +849,502 @@ values encoded as one uint256 word each in `proofHandles` order (the treasure, t
 or 0, the winnings), and `decryptionProof` returns true. Change any value and KMSVerifier refuses with
 `KMSInvalidSigner`.
 
-Today's file was taken at block 12146898 and holds 8 hunts: 2, 3, 4, 7, 8, 9, 10 and 11. The hero replays the
-paid ones: 2, 3, 8, 9, 10 and 11. The web app copies the file in with `npm run sync:replays` (in `packages/web`)
+The file was last taken at block 12202152, on 24 November 2026, and holds 10 hunts: 2, 3, 4, 7, 8, 9, 10, 11, 23
+and 24. The hero replays the paid ones: 2, 3, 8, 9, 10, 11, 23 and 24. The web app copies the file in with `npm run sync:replays` (in `packages/web`)
 to `packages/web/src/data/replays.json`. Run `npm run export:replays` and then `npm run sync:replays` again
 whenever more hunts are revealed and published.
+
+The page's island section reads the shared island live, in the visitor's browser, when it scrolls near: the open
+round, its books and every round already won, all from the island's storage at one block
+(`packages/web/src/lib/game/islandLog.ts`). It scans no logs and sends nothing to Zama's relayer. The pot is shown
+as its handle until the visitor presses Open the pot. Then the browser asks for one public decryption and checks
+the key holders' signatures with KMSVerifier by eth_call, the same path the island screen uses, and the two share
+the answer kept in the tab, so neither asks twice. The page loads no chain code before the section scrolls near
+and no Zama code before that press.
+
+## j. The shared island
+
+The second game. One treasure is buried per round, for everybody. A player buys a book of six shovels for
+5 cUSDT and digs for clues only they can read. The first counted dig on the treasure square takes the whole pot,
+and the next round opens with a new treasure. This section is the interface the island's screens are built
+against: the game at `/island` and the round check at `/round/<number>`. Sections c and h apply to it as written, with SharedIsland added to the contracts the site may send to,
+and so do the cUSDT, KMSVerifier, host and SDK tables of section e. On 6 December 2026 every address, function,
+event, error and constant named here was checked against `SharedIsland.json`, the deployment record and the live
+contract.
+
+### j1. What differs from the solo hunt
+
+| | Solo hunt | Island |
+| --- | --- | --- |
+| The treasure | one per hunt, for one player | one per round, for everybody |
+| What 5 cUSDT buys | one hunt of six digs | a book of six digs in the open round; a player may hold any number of books |
+| The prize | a fixed table, paid by the bank | the pot: 4.5 cUSDT from every counted book, what earlier rounds set aside, and any sponsor deposit |
+| Who knows about a win | the player alone, until they publish | everybody at once: a public marker names the winning book |
+| Who closes it | the player, with `finish` | anyone, with `settle` and the key holders' signed marker |
+| Padding digs | every hunt is played out to six | none: a win is public by design, so there is nothing for padding to hide |
+| A bank | yes | none: the island pays out only sums of what it received |
+| Time limit | a dig window of 300 blocks | none: a book lasts as long as its round is open |
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor P as A player's browser
+  actor A as Anyone
+  participant T as cUSDT
+  participant I as SharedIsland
+  participant Z as Zama (coprocessors, key holders)
+  P->>T: encrypted 5 cUSDT, transfer and call
+  T->>I: fee arrived
+  I->>Z: counted = fee exact and treasure unfound
+  Note over I: book created, pot public
+  loop up to six digs
+    P->>I: dig(book, encrypted square)
+    I->>Z: clue and marker, computed on ciphertexts
+    I-->>P: only the player may open this clue
+    Note over I: marker public, 0 or the winning book
+  end
+  A->>Z: open the marker
+  Z-->>A: the winning book and signatures
+  A->>I: settle, signatures checked on chain
+  I->>T: pay the whole pot to the finder
+  Note over I: the next round opens with a new treasure
+  Note over I,Z: 96 blocks later
+  A->>I: request reveal, then confirm with signatures
+```
+
+The stage `roundOf` returns moves only along these arrows. Books are bought and digs are accepted only in the
+open round, and at most one round is open. The owner can pause new books and new rounds and nothing else: digs,
+settles, payouts, reveals, publishing and sponsor deposits keep working while paused.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Open: openRound, or the settle of the round before
+  Open --> Open: a book, a dig, a sponsor deposit
+  Open --> Won: settle, by anyone, with the key holders' signed marker
+  Won --> RevealRequested: requestReveal, by anyone, 96 blocks after the settle
+  RevealRequested --> Revealed: confirmReveal, by anyone, with the key holders' signatures
+  RevealRequested --> RevealRequested: publish a book, by its player only
+  Revealed --> Revealed: publish a book, by its player only
+  Revealed --> [*]
+```
+
+### j2. Address, files and constants
+
+| Contract | Address on Sepolia | Where the address comes from |
+| --- | --- | --- |
+| SharedIsland | `0xFF32579cff9E2eC852b68722524f26b0017E12bD` | `packages/contracts/deployments/sepolia.json`, deployed in block 12207596 by `npm run deploy:island`, verified on Etherscan. Not upgradeable |
+
+cUSDT, the mock USDT, Zama's contracts and the EntryPoint are the ones in section b. Read the island's logs
+from block 12207596.
+
+The ABI file is `packages/contracts/deployments/abi/SharedIsland.json`, written by `npm run export:abi` like the
+others: the island's whole ABI from its build artifact, without the constructor. `errors.json` carries the
+island's errors too. `npm run sync:abi` in `packages/web` copies both into the site.
+
+Constants, as the deployed contract returns them:
+
+| Read | Value | Meaning |
+| --- | ---: | --- |
+| `SharedIsland.ENTRY_FEE` | 5,000,000 | the price of a book in cUSDT base units: 5 cUSDT |
+| `SharedIsland.POT_SHARE` | 4,500,000 | what a counted fee adds to the round's pot: 4.5 cUSDT |
+| `SharedIsland.NEXT_SHARE` | 500,000 | what a counted fee sets aside for the next round's pot: 0.5 cUSDT |
+| `SharedIsland.SHOVELS` | 6 | digs per book |
+| `SharedIsland.UNCOUNTED_CLUE` | 7 | the clue every dig of an uncounted book gets, outside 0 to 5 |
+| `SharedIsland.revealDelay` | 96 | blocks after the settle before the round's treasure may be made public, about 19 minutes |
+| `SharedIsland.PAYOUT_GAS` | 3,000,000 | gas the settle hands cUSDT for the payment |
+| `SharedIsland.MAX_SPONSOR_PER_CALL` | 100,000,000,000 | the most one sponsor call may add: 100,000 cUSDT |
+
+How values are written:
+
+* A round id is a uint256 that starts at 1. A book id is a uint32 that starts at 1 and runs across all rounds:
+  book 7 may be the first book of round 3. `bookOf(bookId).roundId` says which round a book belongs to.
+* The stage `roundOf` returns is a number: 1 open, 2 won, 3 reveal requested, 4 revealed. Stage 0 means the round
+  was never opened, and `roundOf` and `roundHandlesOf` revert `UnknownRound` for it. `bookOf` and `bookHandlesOf`
+  revert `UnknownBook` for a book never bought.
+* The marker is a 32-bit number: 0 while the round's treasure is unfound, then the id of the book whose dig
+  found it first. It never holds anything else.
+* A book is counted when its fee was exactly 5 cUSDT and the treasure was still unfound when the fee landed.
+  The counted flag is sealed, even from the player, until the book is published. An uncounted book costs
+  nothing, gets clue 7 on every dig and can never win.
+* Squares, clues and amounts are written as in section b. `SharedIsland.clueOf(treasure, square)` is the same
+  rule as the solo hunt's, from the same library.
+
+### j3. Read the island, with no sign-in
+
+* Read at one block: `openRoundId()`, `roundCount()`, `bookCount()` and `paused()`, then `roundOf(roundId)` and
+  `roundHandlesOf(roundId)` for the open round. `roundOf` returns `stage`, `winner`, `winningBook`, `books`,
+  `openBlock`, `settleBlock`, `payoutPending` and `clearTreasure`; `roundHandlesOf` returns the handles
+  `treasure`, `marker` and `pot`.
+* `openRoundId()` is 0 when no round is open. That happens only after a settle made while new rounds were
+  paused. Show "No round is open" and, when `paused()` is false, the button of j10.
+* The pot and the marker are public. One `sdk.decryption.decryptPublicValues([pot, marker])` call opens both,
+  with no permit and no sign-in, as the check page does in d10.
+* Check the answer before using it (threat model C9.1): eth_call
+  `KMSVerifier.verifyDecryptionEIP712KMSSignatures(handlesList, decryptedResult, decryptionProof)` with the two
+  handles, the two values encoded by the site as uint256 words in the same order, and the proof. True: show the
+  pot as N cUSDT, and the marker as "The treasure is still buried" for 0 or "Book m found the treasure" above
+  0, with the settle of j6 on offer. Anything else: show both as unverified and offer no settle.
+* The pot's handle changes with every book and every sponsor deposit, the marker's with every dig. The SDK
+  caches by handle, so read `roundHandlesOf` again on each new block and ask the relayer only for a handle not
+  seen before.
+* A verified answer is also kept for the life of the tab, in the browser's session storage under the handle,
+  with its values and its proof. A handle's value never changes, so a reload takes it from there instead of
+  asking the relayer. It is never trusted as stored: KMSVerifier must accept the stored values and proof
+  again, by eth_call, before anything is shown (C9.1). Only a verified answer is kept. A failed or unverified
+  one stands for a minute and is then asked for again. Measured in the browser on 6 December 2026: a reload in
+  the same tab made 0 relayer requests and showed the pot and the marker as verified.
+* The round so far, from logs of the SharedIsland address only (C9.2), filtered by `roundId`: `RoundOpened`,
+  `BookBought` (the player, the book, the pot handle after it), `Dug` (the book, the dig index, the marker
+  handle after it) and `Sponsored`. Check anything shown as fact against storage: `bookOf(bookId)` for the
+  player and the dig count.
+* The signed-in player's own books: `BookBought` logs with `player` equal to the wallet, then `bookOf` and
+  `bookHandlesOf` for each.
+* Time: the first public read of a pot took 5.4 s. A marker was readable 2.8 to 4.4 s after its dig was mined,
+  a pot 5.8 to 7.3 s after its entry (Node, 25 November 2026).
+* The keyless Sepolia endpoint refuses some reads when a page loads: on reloads of the island page, 14 of 144
+  reads came back 429 (6 December 2026). Each was waited out and sent again, and no error reached the screen.
+
+### j4. Buy a book
+
+* Before sending, read at one block:
+  * `paused()` is false; otherwise show "New books are paused" and no buy button.
+  * `openRoundId()` is not 0; otherwise j10.
+  * The marker of the open round opens to 0 (j3). Above 0 the round is won and not yet settled, and a fee sent
+    now comes straight back: offer the settle (j6) instead of a book.
+  * The opened balance is at least `ENTRY_FEE` (d2). When it is short, offer d1's "Get 100 test cUSDT" button.
+    The island's screen never sends an outfit by itself (j13).
+* Encrypt the fee for the token, as in d3:
+  `sdk.encrypt({ values: [{ type: "euint64", value: 5000000n }], contractAddress: cUSDT, userAddress: player })`.
+* Call: `cUSDT.confidentialTransferAndCall(to, encryptedAmount, inputProof, data)` with `to` the SharedIsland
+  address, the handle, the proof, and `data` empty (`"0x"`; anything else reverts `DataNotEmpty`). The
+  four-argument form, as in d3.
+* What happens on chain: cUSDT moves the fee to the island and calls
+  `SharedIsland.onConfidentialTransferReceived`, which creates the book in the open round and works out, under
+  encryption, whether it is counted. A counted fee adds 4.5 cUSDT to the pot and 0.5 cUSDT to the next round's.
+  cUSDT then refunds by that flag: an uncounted fee goes back whole.
+* Wait for: exactly one `BookBought` from SharedIsland with `player` equal to the player. It carries `roundId`,
+  `bookId` and `pot`, the pot handle after this book. `BookBought` says nothing about counting.
+* Counted or not, in public: open `BookBought.pot` (j3). It stands 4,500,000 above the pot before it when the
+  book was counted, and equal to it when not. The pot before it is the `pot` of the log just ahead of this one
+  in the round, by block and log index: `RoundOpened`, another `BookBought`, or `Sponsored`.
+* A book is not counted when the wallet could not pay exactly 5 cUSDT, or when a rival's winning dig landed
+  first. Tell the player "This book was not counted. Your 5 cUSDT came back." Its digs would all read 7, so
+  offer a new book while the marker is 0, and the settle when it is not.
+* A player may hold several books in one round, and books in several rounds. A book belongs to its round: once
+  the round is settled its unused shovels are void.
+* States: encrypting "Sealing your entry fee"; pending "Buying your book"; success "Book N: six shovels".
+* After a reload the page cannot see the counted flag again without the pots, so it keeps the answer in the
+  browser, keyed by chain, island address, player and book id, with the `BookBought.pot` handle it was worked
+  out from, and uses it only while that handle is still the one the book's log carries.
+* Time: encrypting the fee as in d3. Send to mined took 3.3 and 20.5 s from a plain wallet (two entries, 25
+  November 2026). In the browser through Privy's sponsored send (two entries, 6 December 2026): encrypting the
+  fee 15.0 and 15.7 s, send to mined 14.1 and 16.1 s, the counted check 8.5 s, the balance 4.7 s.
+
+### j5. Dig
+
+* Before sending: `bookOf(bookId)` shows `player` equal to the wallet and `digs` below 6, and
+  `roundOf(roundId).stage` is 1. There is no dig window.
+* Encrypt the square for the island and the player, with a fresh call for every dig:
+  `sdk.encrypt({ values: [{ type: "euint8", value: BigInt(square) }], contractAddress: SharedIsland, userAddress: player })`.
+* Call: `SharedIsland.dig(bookId, square, proof)` with the handle and the `inputProof`, which is never empty
+  (`EmptyProof`).
+* Wait for: exactly one `Dug` from SharedIsland with this `bookId` and `digIndex` equal to the `digs` read
+  before the send. `clue` is the clue handle, which only the player can open. `marker` is the round's marker
+  handle as it stands after this dig, which anyone can open.
+* Wait two confirmations, then check that `bookHandlesOf(bookId).clues[digIndex]` still equals `Dug.clue`. If it
+  does not, a reorganisation dropped the dig: read the book again and dig again.
+* Open the clue: `sdk.decryption.decryptValues([{ encryptedValue: clue, contractAddress: SharedIsland }])` gives
+  0 to 5, or 7 on an uncounted book. Use d5's bounded retry for a fresh handle.
+* Open the marker stored against this dig: `decryptPublicValues([Dug.marker])`, checked as in j3.
+  * 0: the treasure is still buried after this dig.
+  * This book's id: this dig found it. Settle at once (j6).
+  * Another book's id: that book found it first. Say so, and offer the settle.
+  A clue of 5 on a counted book always comes with a marker above 0: either this book won, or the treasure was
+  already found.
+* The player cannot open their own dug squares, only the island can. Keep each dug square in the browser as in
+  d4, keyed by chain, island address, player, book id and dig index, with the input handle, and use it only
+  while `bookHandlesOf(bookId).squares[digIndex]` equals that handle (C8.6).
+* No padding. A book may stop at any dig count.
+* States: encrypting "Sealing your square"; pending "Digging"; mined "Waiting for the dig to settle"; opening
+  "Reading your clue"; opened, the clue on the board.
+* After a reload in mid-round the book comes back whole: the kept squares, the kept counted flag, and each
+  clue opened again under the permit the player already holds, with no new signature. The marker and the pot
+  come from the tab's kept answers (j3). Measured on 6 December 2026: the relayer was asked for one private
+  decryption and nothing else, and the clue was back on screen in 7.7 s.
+* Time: encrypting as in d5. Send to mined took 14.3 to 51.8 s from a plain wallet (three digs, 25 November
+  2026). In the browser through Privy's sponsored send (6 December 2026): encrypting the square 8.2 and 9.0 s,
+  send to mined 4.8 and 10.0 s, the wait for two confirmations 13.0 s, opening the clue 4.5 s.
+
+### j6. Settle a found round
+
+* Who: anyone. The finder's page sends it by itself right after the winning dig. Every other visitor's page
+  offers it whenever the open round's marker opens above 0 (threat model I5.2); sending it needs a sign-in.
+  The pot always goes to the player of the winning book, whoever settles.
+* What to pass: a place where a marker above 0 is stored, its value, and the proof.
+  * The finder's page: its own `bookId` and `digIndex`, and the handle `Dug.marker`.
+  * Any other page: the newest `Dug` log of the round gives `bookId` and `digIndex`. Check that
+    `bookHandlesOf(bookId).markers[digIndex]` equals `roundHandlesOf(roundId).marker` before using them.
+  * Every stored marker of the round that opens above 0 settles it, not only the newest (I2.4). A dig that
+    lands after the proof was fetched changes nothing: send the settle with the proof already in hand.
+* Public decrypt: `sdk.decryption.decryptPublicValues([markerHandle])` returns `clearValues` and
+  `decryptionProof`; the winning book is `clearValues[markerHandle]`.
+* Check before sending (C9.1): the KMSVerifier eth_call of j3 with that one handle, the winning book as one
+  uint256 word, and the proof. It must return true.
+* Call: `SharedIsland.settle(bookId, digIndex, winningBook, proof)`, alone in its send.
+* Gas: a settle uses about 2.62M and needs a limit of about 4.74M. The key holders' signatures are checked and
+  the next round is drawn first, and only then does the contract insist on holding the payout's whole
+  3,000,000 budget (`PAYOUT_GAS` plus a 63rd of it plus 10,000); what the payout does not use comes back. From
+  a player's own wallet, estimate with viem's `estimateContractGas` and send with the estimate plus a tenth or
+  5,000,000, whichever is larger. Never send a settle with a fixed limit below 5,000,000, and never reuse d7's
+  4,200,000. A sponsored send cannot carry a limit (d7): the bundler's own estimate has to clear the check,
+  because a call short of it reverts `PayoutOutOfGas`. Measured once, on round 3's settle from the browser on
+  6 December 2026: the bundler gave the call 6,548,442 gas (7,460,388 for the whole bundle), the settle went
+  through on the first try and used 2,785,305. One sample is not a guarantee, so the resend below stays.
+* Wait for: `RoundWon` from SharedIsland with this `roundId`. It carries `winningBook`, `winner` and
+  `payoutDeferred`. The same receipt carries `RoundOpened` for the next round, unless new rounds are paused.
+* `RoundNotOpen`, in the simulation or as a revert, means someone settled first: read the round again and show
+  its result.
+* `PayoutOutOfGas` or `PayoutOutOfCompute`: send the settle again, on its own, once, as d7 does for a finish.
+* States: pending "The treasure is found. Closing the round."; success "Round N: book m found the treasure.
+  The pot is paid." and the next round on the board.
+* Time: 20.6 s from send to mined from a plain wallet (one settle, 25 November 2026). In the browser through
+  Privy's sponsored send: 5.3 s from send to mined, then 4.5 s to open the payout (one settle, 6 December 2026).
+
+### j7. The pot arrives, and a deferred payout
+
+* For everyone: the pot paid is the round's last pot handle, `roundHandlesOf(roundId).pot`, which stays public
+  after the settle.
+* For the winner: in the settle's receipt, take the `ConfidentialTransfer` from cUSDT with `from` SharedIsland
+  and `to` the winner, and open its `amount` with `decryptValues` and `contractAddress` cUSDT, after two
+  confirmations. It equals the pot. Then open the balance again (d2).
+* `RoundWon.payoutDeferred` true, or `roundOf(roundId).payoutPending` true: cUSDT refused the payment (a
+  deny-listed winner or a paused token) and the pot waits for the winner. Anyone may send
+  `SharedIsland.claimPayout(roundId)`. Wait for `PayoutClaimed` with this `roundId`. `NoPayoutPending` means it
+  was paid already. A cUSDT error leaves it waiting: show "This pot is waiting on cUSDT" and offer the claim
+  again on the next visit.
+* On every visit, read `payoutPending` for the rounds the signed-in player won, found from `RoundWon` logs with
+  `winner` equal to the wallet, and offer the claim.
+
+### j8. Reveal a finished round, and publish a book
+
+As d9, with a round id, and the delay counted from the settle.
+
+* Target block: `settleBlock + revealDelay`. A request sent earlier reverts `RevealTooEarly`.
+* Request: `SharedIsland.requestReveal(roundId)`; anyone may call. Wait for `RevealRequested` with this
+  `roundId`; its `treasure` is the handle anyone may now decrypt. If it reverts `NotSettled`, read `roundOf`
+  again: stage 1 means the round is still open, stage 3 or 4 means someone already asked.
+* Public decrypt of the treasure and the KMSVerifier check, as in d9.
+* Confirm: `SharedIsland.confirmReveal(roundId, square, proof)`; anyone may call. Wait for `TreasureRevealed`;
+  `roundOf` then shows stage 4 and `clearTreasure`. `NotRevealRequested` means someone confirmed first.
+* Publish, the book's player only and optional: `SharedIsland.publish(bookId)`, once the book's round is at
+  stage 3 or 4. Wait for `BookPublished`. It makes every dug square and clue of the book and its counted flag
+  decryptable by anyone, and cannot be undone. `AlreadyPublished` means it is done.
+* The screen's steps, in order: "Asking for the reveal", "Opening the treasure", "Checking Zama's signatures",
+  "Saving it on chain", and for a book "Publishing your book". A reveal pressed while signed out first makes a
+  guest wallet. These sends wait while the play screen or the island is sending from the same wallet.
+* Time: request 5.4 s, public decrypt and check 4.3 s, confirm 9.7 s, publish 5.6 to 7.5 s, each from a plain
+  wallet (25 November 2026). In the browser through Privy's sponsored send (round 3 and book 7, 6 December
+  2026): request 12.5 s from send to mined, public decrypt 3.6 s, KMSVerifier check 0.7 s, confirm 10.8 s,
+  31.3 s from the press to done; publish 14.5 s from send to mined. The reveal asked the relayer for one
+  public decryption, and the publish for nothing.
+
+### j9. Check a finished round in the browser
+
+* Input: a round id from the URL, accepted only as a whole number from 1 to `roundCount()`.
+* Read `roundOf(roundId)` and `roundHandlesOf(roundId)` at one block.
+  * Stage 1: the round is still being played. The check reads no logs and asks the relayer nothing.
+  * Stage 2: the treasure is sealed until `settleBlock + revealDelay`. Show the countdown. The winner and the
+    pot are checked already.
+  * Stage 3: the treasure's handle is public. It is opened and checked with everything else.
+  * Stage 4: the treasure is `clearTreasure`, which only a transaction whose own signature check passed could
+    store.
+* The round whole: its `RoundOpened`, `BookBought`, `Dug` and `Sponsored` logs from the SharedIsland address,
+  from `openBlock` to `settleBlock`, in order of block and log index, then `bookOf` and `bookHandlesOf` for
+  every book those logs name. A log stands only when storage backs it: a `Dug` log's clue and marker handles
+  must be the ones `bookHandlesOf` holds for that dig. The logs that stand must account for every book
+  `roundOf.books` counts and every dig those books hold, begin with the round's opening, and end on the stored
+  pot and marker. If they do not, the page gives no verdict: it says "The round could not be read in full" and
+  offers the check again.
+* One public decryption for everything, where it fits. One `decryptPublicValues` call may carry 2,048 cleartext
+  bits, and the SDK does not split a public call itself. The page lists the handles in this order and starts a
+  new call only when the next value would not fit: the pot (64 bits), the treasure at stage 3 (8), every dig's
+  marker in chain order (32 each), then for every published book its counted flag (2), its squares and its
+  clues (8 each). A round of four books and 24 digs, all published, is 1,224 bits: one call. Each call's answer
+  is checked with KMSVerifier on its own, with the values the page goes on to show, and a value outside its
+  type's range is refused. A call that fails the check leaves its values unverified, never fair.
+* The winner, without trusting the site. Every dig's stored marker stays public for good. The first marker
+  that is not 0 must name the book that made that very dig, must equal `roundOf.winningBook`, and every later
+  marker must carry the same number. That book's `player` must be `roundOf.winner`.
+* The pot: `roundHandlesOf(roundId).pot`, opened publicly and checked, is what the winner was paid.
+* A published book, once the treasure is public. On a counted book every clue must equal
+  `SharedIsland.clueOf(treasure, square)`. On an uncounted book every clue must be `UNCOUNTED_CLUE`. Both are
+  read from the contract in one multicall at the block of the first read, so the page keeps no copy of the
+  rule. The marker after each of the book's digs must also be what the contract's rule gives: the marker
+  before it when that is not 0; otherwise the book's own number when the book is counted and the square is the
+  treasure; otherwise 0. So a winning dig must be on the treasure square, and a counted dig on the treasure
+  cannot have been passed over.
+* A book that is not published: show its player and its dig count, and "The player has not published this
+  book". The round's verdict does not cover it, and the page says which books those are.
+* The verdict: none until the treasure is public. Then fair only when the winner check passed, the treasure,
+  the pot and every marker are verified, and every published book is fair.
+* Values the page has opened and verified are kept by handle until the page is reloaded, so a check run again
+  after a reveal or a publish asks only for what is new. While the round is at stage 2 or 3 the page reads the
+  stage and the block again every 30 seconds while its tab is visible, which asks the relayer nothing, and
+  checks again only when the stage has moved.
+* Measured in the browser on 6 December 2026, on round 3 (two digs): the check at stage 2 asked for one public
+  decryption; the reveal and the check after it for one more, the treasure's; the check after book 7 was
+  published for one more, that book's values only. Round 1, revealed with two published books, came out fair
+  the same way; its request count was not captured.
+* Labels: as in d10. A missing proof means unverified, never fair.
+
+### j10. Open a round, and sponsor a pot
+
+* `SharedIsland.openRound()`: anyone may call when `openRoundId()` is 0 and `paused()` is false. Wait for
+  `RoundOpened`. `RoundAlreadyOpen` means someone did it first: read again. The deploy script opened round 1,
+  and every settle opens the next round itself, so this is needed only after a settle made while paused.
+* `SharedIsland.sponsor(amount)` adds plain mock USDT from the caller to the open round's pot. The amount is
+  public, at most 100,000 cUSDT a call, and the caller must first approve the island for it on the mock USDT.
+  Wait for `Sponsored`. No screen sends it: it is there so the team's scripts can make a pot worth racing for
+  with free test money. A screen that offered it would also need the mock USDT's `mint` and `approve`, which
+  are not in the ABI files. A deposit made after the winning dig and before the settle goes to that winner.
+  One deposit has been sent on Sepolia: 100 cUSDT into round 5 on 6 December 2026, from the deployer, by
+  `npm run sponsor:island -- 100 --check --deployer` in `packages/contracts`. The pot, opened by anyone with
+  the key holders' signatures checked on chain, read 5 cUSDT before and 105 after.
+
+### j11. Errors
+
+Decode as in section e, with `errors.json`. `EnforcedPause` exists in SharedIsland and in Zama's ACL: on an
+entry, read `SharedIsland.paused()` to tell which one paused.
+
+| Error | Comes from | What the player is told | Next step |
+| --- | --- | --- | --- |
+| `EnforcedPause` | an entry or `openRound`, while `paused()` is true | "New books are paused for now. Your cUSDT was not spent." | Hide the buy button while paused. Digs and settles carry on |
+| `NoOpenRound` | an entry, `sponsor` | "No round is open right now." | Offer `openRound` (j10) |
+| `DataNotEmpty` | an entry | "Something went wrong buying the book." | A site bug: the entry must send empty data |
+| `NotToken`, `OperatorNotAllowed`, `BadPlayer` | the entry callback | "Something went wrong buying the book." | Never met through the site, which enters from the player's own wallet |
+| `UnknownBook` | dig, settle, publish, `bookOf`, `bookHandlesOf` | "There is no book with that number." | Read `bookCount` again |
+| `NotPlayer` | dig, publish | "Only this book's player can do that." | Check which wallet is signed in |
+| `RoundNotOpen` | dig | "This round is over. Unused shovels do not carry over." | Show the round's result and the open round |
+| `RoundNotOpen` | settle | nothing | Someone settled first: read the round again |
+| `NoShovelsLeft` | dig | "All six shovels of this book are used." | Offer another book |
+| `EmptyProof`, `SenderNotAllowedToUseHandle`, `Panic(uint256)` | dig | "That square did not seal properly. Trying again." | Bad input: encrypt the square afresh and send once more |
+| `NoSuchDig`, `NotWon` | settle | "Something went wrong closing the round." | A site bug: the dig must exist and the value must be above 0 |
+| `InvalidKMSSignatures`, and KMSVerifier's own errors such as `KMSInvalidSigner` | settle, `confirmReveal` | "Zama's signature did not check out." | Fetch a fresh public decryption of the stored handle and try again |
+| `PayoutOutOfGas`, `PayoutOutOfCompute` | settle | "Closing the round needs another try. Sending it again." | Send the settle again on its own, once (j6) |
+| `NoPayoutPending` | `claimPayout` | nothing | Already paid: treat as done |
+| `NotSettled` | `requestReveal` | "This round is not settled yet." | Stage 1: still open. Stage 3 or 4: carry on with the reveal |
+| `RevealTooEarly` | `requestReveal` | "The treasure opens at block N, in about M minutes." | Count down to `settleBlock + revealDelay` |
+| `NotRevealRequested` | `confirmReveal` | nothing | Stage 4 means someone confirmed it already: done |
+| `NotRevealed` | publish | "You can publish once the round's treasure is being revealed." | Count down, then `requestReveal` |
+| `AlreadyPublished` | publish | nothing | Already public: show the round's check page |
+| `RoundAlreadyOpen` | `openRound` | nothing | Someone opened it first: read again |
+| `UnknownRound` | `roundOf`, `roundHandlesOf` | "There is no round with that number." | On the check page, offer the list of rounds |
+| `ReentrancyGuardReentrantCall` | any | "Something went wrong." | Never met by a call from a player's wallet |
+| `ZamaProtocolUnsupported` | any | "This network is not supported." | Wrong chain: switch to Sepolia |
+
+Never met through the site, because only the owner, the deploy or a script can reach them: `BadAmount` and
+`SafeERC20FailedOperation` (sponsor), `CusdtNotRescuable`, `ZeroRecipient`, `ExpectedPause`,
+`OwnableUnauthorizedAccount`, `OwnableInvalidOwner`, `RenounceDisabled`, `RevealDelayTooShort`, `WrongDecimals`,
+`WrongRate`, `WrongUnderlying`. Should one appear, say "Something went wrong" and stop.
+
+### j12. Limits and timing
+
+Gas comes from Sepolia receipts: `npm run measure:island-gas` in `packages/contracts` finds every island
+transaction from the island's own events and prints its receipt (47 transactions up to block 12283769: 28 from
+plain wallets, and 19 from the browser through Privy's sponsored send on 6 December 2026). Compute comes from
+the Hardhat measurement, `npm run measure:island`. Both are in `docs/compute-costs.md` with the transactions
+linked.
+
+| Action | Gas used, plain wallet | Gas used, sponsored send | Zama compute, of 20,000,000 | Longest chain, of 5,000,000 |
+| --- | ---: | ---: | ---: | ---: |
+| entry | 3,084,842 to 3,084,850 | 3,246,098 to 3,246,134 | 2,013,224 | 739,000 |
+| dig, each | 1,765,933 to 1,765,993 | 1,927,160 to 1,927,208 | 1,662,224 | 698,032 |
+| settle, pot paid and the next round opened | 2,623,770 to 2,623,782 | 2,785,305 to 2,785,341 | 609,096 | 369,000 |
+| `claimPayout` | not run on Sepolia | not run | 586,032 | 369,000 |
+| `openRound` | 1,484,500 | not run | 23,064 to 23,096 | 23,000 |
+| `requestReveal` | 176,805 | 337,583 to 337,595 | 0 | 0 |
+| `confirmReveal` | 384,152 | 545,639 to 545,663 | 0 | 0 |
+| publish | 908,475 with 3 digs | 825,538 with 2 digs, 1,800,448 with 6 | 0 | 0 |
+| `sponsor` | 1,112,839, one deposit | not run | 719,064 | 531,032 |
+
+* The settle is the one action whose gas limit matters: about 4.74M needed, about 2.62M used, at least
+  5,000,000 sent from a plain wallet (j6). Every other send takes the wallet's or the bundler's own estimate.
+* A sponsored send costs about 161,000 gas more than the same call from a plain wallet, whatever the call:
+  160,778 to 161,571 on the five actions measured both ways. That is 5% on an entry, 9% on a dig and 6% on a
+  settle. The bundler's limits sat well above use: about 5,098,000 for an entry, 3,104,600 for a dig, 740,900
+  and 1,031,650 for the two reveal calls, and 7,460,400 for each of the two settles. Round 3's settle call
+  alone got 6,548,442 (j6).
+  Bundles paid about 0.101 gwei per gas, which Privy's sponsorship covers; plain wallets paid 12 to 17 wei.
+* The first cUSDT the island ever received cost its entry 3,287,159 gas, because cUSDT created the island's
+  balance instead of adding to it. That happened once, in book 1.
+* A hit and a miss cost the same compute, and so do a counted and an uncounted book, an exact and a wrong fee,
+  and an entry before and after the winning dig (`npm run measure:island`: one pair of numbers over six digs,
+  one over three entries). On Sepolia the 14 plain-wallet digs emitted the same 41 events, and those in the
+  same position in their block used the same execution gas to the unit (`security/results/i6-1-shape.log`).
+  The eight sponsored digs used 1,927,160 to 1,927,208 gas. The two that hit used 1,927,196 and 1,927,184,
+  inside the range of the six misses. The steps between them are multiples of 12, the price of a non-zero
+  byte against a zero byte in the encrypted input.
+* An entry is 10% of the per-transaction compute limit and 15% of the depth limit, a dig 8% and 14%.
+
+| Step | Measured on Sepolia, 25 November 2026, from Node |
+| --- | --- |
+| Entry, from send to mined | 3.3 and 20.5 s |
+| Dig, from send to mined | 14.3 to 51.8 s |
+| Settle, from send to mined | 20.6 s |
+| Public read of a pot, with the on-chain check | 5.4 s |
+| A marker readable after its dig was mined | 2.8 to 4.4 s |
+| A pot readable after its entry was mined | 5.8 to 7.3 s |
+| Reveal wait | 96 blocks after the settle, about 19 minutes |
+
+| Step | In the browser as a guest, through Privy's sponsored send, 6 December 2026 |
+| --- | --- |
+| Encrypting the entry fee | 15.0 and 15.7 s |
+| Entry, from send to mined | 14.1 and 16.1 s |
+| The counted check after an entry | 8.5 s |
+| Encrypting a square | 8.2 and 9.0 s |
+| Dig, from send to mined | 4.8 and 10.0 s |
+| Two confirmations after a dig | 13.0 s |
+| Opening a clue | 4.5 s, and 7.7 s after a reload |
+| Settle, from send to mined | 5.3 s |
+| Opening the payout | 4.5 s |
+| Opening the balance | 4.6 to 5.3 s |
+| Reveal, from the press to done | 31.3 s |
+| Publish, from send to mined | 14.5 s |
+
+The browser numbers are one guest on one afternoon: two books, three digs, one settle, one reveal and one
+publish. They are samples, not ranges.
+
+### j13. Rules the island's screen must keep
+
+These come from part two of the threat model, `docs/security/threat-model.md`.
+
+1. No padding. On the island a win is public by design, so the screen never digs for the player and a book
+   may stop at any dig count. C6.2 does not apply.
+2. Fresh encryption. Every dig is a new `sdk.encrypt` call. An input is never sent twice: the island would
+   store the same square handle twice, which tells everyone the same square was dug twice.
+3. Two confirmations before opening a clue or a payout (the island's non-goals: a dropped dig).
+4. The settle goes alone, one call in one send, under the gas rule of j6.
+5. Never sell a book into a round that is already won: read the marker first (j4).
+6. Say it before the player pays: a book is for this round only, and when someone else finds the treasure
+   first, its unused shovels are void and its fee stays in the winner's pot. Only a fee that lands after the
+   winning dig comes back.
+7. The island's screen never sends an outfit by itself. A top-up sent because a balance looked low would say
+   something about the player's solo hunts (C6.2 in part one). The button stays the player's own choice.
+8. The site signs one transaction per player action, on chain 11155111, to SharedIsland or cUSDT at the
+   addresses fixed at build time, and the decryption permit. The island's permit names SharedIsland and cUSDT,
+   lasts at most one day and is signed only after the player presses a button (C8.2, C8.4).
+9. A book is called "bought", never "counted", until the screen has checked it (j4). Players are counted by
+   `BookBought.player`, never by a transaction's sender.
+10. Nothing of an open round is shown as known except what is public: the pot, what public deposits added to
+    it, the marker, who bought books and how many digs each book has made. The deposits are summed from the
+    round's `Sponsored` events, and only once those events account for the stored pot. The screen never shows,
+    or hints that it could show, another player's squares or clues before that player publishes.
+11. "Verified" only from storage that a passing signature check wrote, or from a KMSVerifier check that
+    returned true (C9.1). Events only from the SharedIsland address on chain 11155111, checked against storage
+    (C9.2).
+12. Rules 11 to 13 of section g hold as written: no outside text as markup, opened values kept per chain,
+    contract, player, book and handle, and a write succeeded only by the island's own event and the user
+    operation's `success` flag.
 
 ## What this document does not cover
 
@@ -847,4 +1352,11 @@ whenever more hunts are revealed and published.
   that plays a hunt every day (threat model C7.2 and C7.5). Neither is built.
 * Privy's rate limit on quick sends from a browser is not measured yet. The browser times above come from two
   guest runs on 17 November (hunts 17 and 18: sign-in, outfit, start, one dig, three opens).
+* On the island through Privy's sponsored send, two settles have been measured (rounds 3 and 4). Not yet run in a
+  browser: a settle sent by a visitor who did not find the treasure, a settle that needs the resend,
+  `openRound`, an uncounted book, a book bought after another book found the treasure, a reveal pressed while
+  signed out, and a round check that needs more than one decryption call. A settle can always be sent from a
+  plain wallet with a limit of 5,000,000, by anyone.
+* `claimPayout` on the island has not run on Sepolia: no payout has been deferred there. It is covered on a
+  fork of Sepolia and on the local stack. `sponsor` has run once (j10), from a plain wallet.
 * Mainnet. Everything here is Sepolia and test money.

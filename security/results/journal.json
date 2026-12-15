@@ -415,6 +415,21 @@
           "gasLimit": "3816028",
           "calldataBytes": 36,
           "deferred": false
+        },
+        "reveal": {
+          "tx": "0x3a2199dde978eed5387f0f50e9aa483e1584a6b39624ac0fa937ec4526a3d0cc",
+          "block": "12284089",
+          "gasUsed": "178828",
+          "gasLimit": "400000",
+          "calldataBytes": 36
+        },
+        "confirm": {
+          "tx": "0x4c75fc4c776463e77756a522aafc9c2e4167130b268f4709a3a365ae55466397",
+          "block": "12286682",
+          "gasUsed": "384174",
+          "gasLimit": "471129",
+          "calldataBytes": 644,
+          "treasure": 72
         }
       },
       "S2": {
@@ -456,6 +471,142 @@
           "block": "12195001",
           "gasUsed": "1056418",
           "gasLimit": "3827454",
+          "calldataBytes": 36,
+          "deferred": false
+        }
+      },
+      "S3": {
+        "kind": "S3",
+        "huntId": "27",
+        "fee": "5 cUSDT",
+        "start": {
+          "tx": "0x4bfd9d03fe761061608bd60cf5c8931890ed7f5b5f93ebce213b0fe8d1885eb3",
+          "block": "12284054",
+          "gasUsed": "3479531",
+          "gasLimit": "4256702",
+          "calldataBytes": 452,
+          "emptyProof": false
+        },
+        "balanceHandles": {
+          "before": "0x93b7dc7825a03365512f884e38ba54a5a777251b13ff0000000000aa36a70500",
+          "afterStart": "0xbb20fb6419ed0f97974fcb02277fb7e7665015cc83ff0000000000aa36a70500",
+          "afterFinish": "0xa28315fde7249024bb813fff8324280767a12e77e3ff0000000000aa36a70500"
+        },
+        "digs": [
+          {
+            "tx": "0x27b5d0990a813899e42b45eaa3e63c301a367b2d03fe6f1fedbd8aad63bf0b74",
+            "block": "12284056",
+            "gasUsed": "1682657",
+            "gasLimit": "2036610",
+            "calldataBytes": 388,
+            "index": 0,
+            "square": 190,
+            "squareHandle": "0x09e7e7648066d20785d41c8a6590ef511a631b9abb000000000000aa36a70200",
+            "clueHandle": "0xe26a760d7613e0d6cc3332c4b09b10bf7813c0df18ff0000000000aa36a70200",
+            "clue": 2,
+            "replayedInput": false
+          }
+        ],
+        "starved": [],
+        "earlyReveal": [],
+        "finish": {
+          "tx": "0x33635330a8aad5e09f5ef702ed4fbfcf2d7ee9b69953b6b891abf083715ec4ed",
+          "block": "12286586",
+          "gasUsed": "1056414",
+          "gasLimit": "3801103",
+          "calldataBytes": 36,
+          "deferred": false
+        },
+        "reveal": {
+          "tx": "0x3717e7037884435c3ad9913f0ab6c3233e413e8680950e51137642b8fe48952e",
+          "block": "12286729",
+          "gasUsed": "178828",
+          "gasLimit": "400000",
+          "calldataBytes": 36
+        }
+      },
+      "S4": {
+        "kind": "S4",
+        "huntId": "28",
+        "fee": "5 cUSDT",
+        "start": {
+          "tx": "0xba0082ed4eb7cea055885bd115b05823b82bf33fb005f1805c98b4c5474cb6f9",
+          "block": "12286589",
+          "gasUsed": "3479531",
+          "gasLimit": "4256707",
+          "calldataBytes": 452,
+          "emptyProof": false
+        },
+        "balanceHandles": {
+          "before": "0xa28315fde7249024bb813fff8324280767a12e77e3ff0000000000aa36a70500",
+          "afterStart": "0x56a3620e333e1f34a9931715c4acb89d9f52d4f079ff0000000000aa36a70500",
+          "afterFinish": "0xe5deca5c10db49d572dc502b0d7ac0ae833178966aff0000000000aa36a70500"
+        },
+        "digs": [
+          {
+            "tx": "0x1312dcd4737bd7f5de8b3923a68383303e125f8ea41e480f72dedff28135fd28",
+            "block": "12286592",
+            "gasUsed": "1682657",
+            "gasLimit": "2036614",
+            "calldataBytes": 388,
+            "index": 0,
+            "square": 58,
+            "squareHandle": "0x160fcdf5ab8f55ff7aac3eed261ab09c3032eeed53000000000000aa36a70200",
+            "clueHandle": "0xd92ab288fb3fbaa69506f68ada41468edc09298897ff0000000000aa36a70200",
+            "clue": 1,
+            "replayedInput": false
+          }
+        ],
+        "starved": [],
+        "earlyReveal": [],
+        "finish": {
+          "tx": "0xc1f015e70041726b7bc90a7818de38076cf486934b4e4818c975d44bbda473bc",
+          "block": "12286709",
+          "gasUsed": "1056414",
+          "gasLimit": "3804470",
+          "calldataBytes": 36,
+          "deferred": false
+        }
+      },
+      "S5": {
+        "kind": "S5",
+        "huntId": "29",
+        "fee": "5 cUSDT",
+        "start": {
+          "tx": "0x2b2c60f2a674ea41260edd4130f3746f215c044d90ab1568c4da1899129c54f6",
+          "block": "12286723",
+          "gasUsed": "3479515",
+          "gasLimit": "4256692",
+          "calldataBytes": 452,
+          "emptyProof": false
+        },
+        "balanceHandles": {
+          "before": "0xe5deca5c10db49d572dc502b0d7ac0ae833178966aff0000000000aa36a70500",
+          "afterStart": "0x9b46fb240f6736fdbbc6c97a88034bd5b6687ace46ff0000000000aa36a70500",
+          "afterFinish": "0x43b3fd376c12a207b52ac96a662302ce11cbc3fe77ff0000000000aa36a70500"
+        },
+        "digs": [
+          {
+            "tx": "0xe057a0f55f3b32d7dc4bb3409033c7faf7bb6ed3c3fd09a1979cf59516d6d4a7",
+            "block": "12286725",
+            "gasUsed": "1682629",
+            "gasLimit": "2036584",
+            "calldataBytes": 388,
+            "index": 0,
+            "square": 133,
+            "squareHandle": "0xa6818e6c078099227de4528c587e6449b79687b758000000000000aa36a70200",
+            "clueHandle": "0x87058f68849b184bf25b74de010efd2672d024eaf5ff0000000000aa36a70200",
+            "clue": 0,
+            "replayedInput": false
+          }
+        ],
+        "starved": [],
+        "earlyReveal": [],
+        "finish": {
+          "tx": "0x3db08033fe509f2dbfb0f4e7b3162c8a328eb76b87c7e1f1c2dbad19c60c13ca",
+          "block": "12286755",
+          "gasUsed": "1056414",
+          "gasLimit": "3804477",
           "calldataBytes": 36,
           "deferred": false
         }

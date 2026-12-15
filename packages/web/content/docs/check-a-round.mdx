@@ -1,0 +1,81 @@
+---
+title: Check a round
+description: Let your own browser verify a round of the shared island, from who won and what was paid to where the treasure was and every published clue.
+---
+
+[Check a round](/round) takes a round number and verifies it in front of you. It needs no account and no wallet. Nothing on the page comes from our servers: your browser reads Sepolia and Zama's services directly.
+
+Every result card on [the island](/island) links to its round, and on a wide screen the island's pot panel links to the last finished one. The landing page's [island section](/#island) lists the rounds already won, each with a link to its page.
+
+## What you see
+
+The island on the left replays the published digs. The list on the right ticks one line at a time, each only when that piece of work has really finished, with the seconds it took:
+
+1. **Read the round from Sepolia.** The block the page read, the number of books and the number of digs.
+2. **Opened every public value in your browser.** The pot, every dig's marker, the treasure once it may be opened, and each published book's squares, clues and counted flag, decrypted through Zama.
+3. **Signed by Zama's key holders.** Zama's `KMSVerifier` contract confirms the key holders signed exactly those values.
+4. **Winner.** The book and its player, and why: its own dig turned the round's public marker from 0 to its number, and no later dig moved it.
+5. **Pot.** The amount paid to the winner.
+6. **Treasure.** The square, stored by the game only after its own check of the key holders' signatures.
+7. **Each book.** Its player, its digs, and whether it was published.
+8. **Each published dig.** The clue the player got, next to what the contract's own rule says for that square.
+
+If all of it agrees, the page says **Fair.**
+
+A live check of [round 4](/round/4) on 6 December 2026 took about 17 seconds: 2.4 to read Sepolia, 14.0 for Zama's relayer to open 20 values, 0.4 for the signature check. It asked the relayer for one public decryption.
+
+## How the winner is checked without trusting the site
+
+Every dig stores the marker as it stood after that dig, and those stay public for good. The page opens all of them and holds them to four rules:
+
+- the first marker that is not 0 names the very book that made that dig;
+- every later marker carries the same number;
+- that number is the winning book the contract recorded;
+- that book's player is the winner the contract recorded.
+
+For a published book it goes further. On a counted book every clue must equal the contract's public rule, `clueOf(treasure, square)`, and each marker must be what that rule gives: the winning dig has to be on the treasure's square, and a counted dig on the treasure cannot have been passed over. On a book that was not counted, every clue must be the fixed value that says nothing.
+
+The page holds no copy of the clue rule. It asks the contract that produced the clues.
+
+## What a round can show, by stage
+
+| Stage | What the page shows |
+| --- | --- |
+| Open | "Still being played." Nothing is read from Zama. |
+| Won, reveal not due | "Book N won.", with the winner and the pot already checked, and a countdown to the reveal in blocks and minutes. |
+| Won, reveal due | The same, with a **Reveal the treasure** button for anyone. |
+| Revealed, winner not published | The treasure's square. The page says the winning book is unpublished, so where it dug stays sealed and no verdict is given. |
+| Revealed, winner published | The full check, ending in "Fair." or "Not fair." |
+
+While a round waits for its reveal the page reads the chain again every 30 seconds, and checks again by itself when the stage moves.
+
+## Books that were not published
+
+Publishing is each player's own choice, so a finished round usually has books that stay sealed. The page lists them with "The player has not published this book" and says plainly which books its verdict does not cover. A sealed book's squares and clues are not checked. What is checked for every dig, published or not, is the public marker after it: no dig of a sealed book moved it.
+
+## Reveal a treasure
+
+96 blocks after a round is closed, about 19 minutes, anyone may reveal it. Press **Reveal the treasure**. If you are not signed in, the page makes you a guest wallet first, and the fee is paid for you. Then:
+
+1. the page asks the island to make the treasure public;
+2. Zama's key holders decrypt it and sign the answer;
+3. the page checks those signatures with Zama's verifier before it does anything else;
+4. the page hands the square and the signatures to the island, which checks them again on chain and stores the square.
+
+In the measured run that took 31 seconds from the press to done.
+
+## Publish your book
+
+Only the wallet that bought a book sees the button for it, for example **Publish book 8**. The page says what it does first: it makes every square the book dug, every clue and whether its fee was counted public, so anyone can check them, and it cannot be undone. A measured publish took 14.5 seconds.
+
+You do not have to publish. A round's winner, pot and treasure are checked either way.
+
+## When it cannot finish
+
+| Message | What it means |
+| --- | --- |
+| No such round. | The number is not a round the island has. |
+| The round could not be read in full. Try again. | The chain's logs and the contract's storage did not account for every book and dig yet. The page gives no verdict and offers the check again. |
+| Sepolia did not answer. Try again. | The public Sepolia endpoint failed. Nothing was decided. |
+| Zama's relayer did not open the values. Try again in a minute. | Zama's service was slow or down. Nothing is marked as checked. |
+| Not fair. | A value was not signed, the winner did not match the markers, or a published clue did not match the rule. |

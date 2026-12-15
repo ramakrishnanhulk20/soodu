@@ -27,13 +27,13 @@ type Load = { phase: "idle" | "loading" | "ready" | "failed"; log: HuntLog | nul
 
 /** Reads the log with viem loaded on demand, so the landing page carries no chain code until this section is near. */
 async function loadLog(): Promise<HuntLog> {
-  const [{ createPublicClient, http }, { sepolia }, { readHuntLog }, { rpcUrl }] = await Promise.all([
+  const [{ createPublicClient }, { sepolia }, { readHuntLog }, { chainTransport }] = await Promise.all([
     import("viem"),
     import("viem/chains"),
     import("@/lib/game/huntLog"),
     import("@/lib/game/rpc"),
   ]);
-  const client = createPublicClient({ chain: sepolia, transport: http(rpcUrl) });
+  const client = createPublicClient({ chain: sepolia, transport: chainTransport() });
   return readHuntLog(client as Parameters<typeof readHuntLog>[0], SHOWN);
 }
 

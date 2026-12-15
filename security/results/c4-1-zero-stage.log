@@ -1,7 +1,7 @@
 C4.1 a hunt that was never created cannot be touched
-Run at 2026-11-23T09:38:17.193Z on Sepolia (11155111). Script: security/attacks/c4-1-zero-stage.ts
+Run at 2026-12-06T19:08:16.152Z on Sepolia (11155111). Script: security/attacks/c4-1-zero-stage.ts
 
-  huntCount is 24; ids tried: 0, 25, 1024, 115792089237316195423570985008687907853269984665640564039457584007913129639935
+  huntCount is 26; ids tried: 0, 27, 1026, 115792089237316195423570985008687907853269984665640564039457584007913129639935
 REFUSED dig (hunt 0, as the security wallet): reverted NotLive
 REFUSED finish (hunt 0, as the security wallet): reverted NotLive
 REFUSED claimPayout (hunt 0, as the security wallet): reverted NoPayoutPending
@@ -22,46 +22,46 @@ REFUSED confirmReveal (hunt 0, as the zero address): reverted NotRevealRequested
 REFUSED publish (hunt 0, as the zero address): reverted NotRevealed
 REFUSED huntOf (hunt 0): reverted UnknownHunt
 REFUSED handlesOf (hunt 0): reverted UnknownHunt
-REFUSED dig (hunt 25, as the security wallet): reverted NotLive
-REFUSED finish (hunt 25, as the security wallet): reverted NotLive
-REFUSED claimPayout (hunt 25, as the security wallet): reverted NoPayoutPending
-REFUSED requestReveal (hunt 25, as the security wallet): reverted NotFinished
-REFUSED confirmReveal (hunt 25, as the security wallet): reverted NotRevealRequested
-REFUSED publish (hunt 25, as the security wallet): reverted NotPlayer
-REFUSED dig (hunt 25, as a stranger): reverted NotLive
-REFUSED finish (hunt 25, as a stranger): reverted NotLive
-REFUSED claimPayout (hunt 25, as a stranger): reverted NoPayoutPending
-REFUSED requestReveal (hunt 25, as a stranger): reverted NotFinished
-REFUSED confirmReveal (hunt 25, as a stranger): reverted NotRevealRequested
-REFUSED publish (hunt 25, as a stranger): reverted NotPlayer
-REFUSED dig (hunt 25, as the zero address): reverted NotLive
-REFUSED finish (hunt 25, as the zero address): reverted NotLive
-REFUSED claimPayout (hunt 25, as the zero address): reverted NoPayoutPending
-REFUSED requestReveal (hunt 25, as the zero address): reverted NotFinished
-REFUSED confirmReveal (hunt 25, as the zero address): reverted NotRevealRequested
-REFUSED publish (hunt 25, as the zero address): reverted NotRevealed
-REFUSED huntOf (hunt 25): reverted UnknownHunt
-REFUSED handlesOf (hunt 25): reverted UnknownHunt
-REFUSED dig (hunt 1024, as the security wallet): reverted NotLive
-REFUSED finish (hunt 1024, as the security wallet): reverted NotLive
-REFUSED claimPayout (hunt 1024, as the security wallet): reverted NoPayoutPending
-REFUSED requestReveal (hunt 1024, as the security wallet): reverted NotFinished
-REFUSED confirmReveal (hunt 1024, as the security wallet): reverted NotRevealRequested
-REFUSED publish (hunt 1024, as the security wallet): reverted NotPlayer
-REFUSED dig (hunt 1024, as a stranger): reverted NotLive
-REFUSED finish (hunt 1024, as a stranger): reverted NotLive
-REFUSED claimPayout (hunt 1024, as a stranger): reverted NoPayoutPending
-REFUSED requestReveal (hunt 1024, as a stranger): reverted NotFinished
-REFUSED confirmReveal (hunt 1024, as a stranger): reverted NotRevealRequested
-REFUSED publish (hunt 1024, as a stranger): reverted NotPlayer
-REFUSED dig (hunt 1024, as the zero address): reverted NotLive
-REFUSED finish (hunt 1024, as the zero address): reverted NotLive
-REFUSED claimPayout (hunt 1024, as the zero address): reverted NoPayoutPending
-REFUSED requestReveal (hunt 1024, as the zero address): reverted NotFinished
-REFUSED confirmReveal (hunt 1024, as the zero address): reverted NotRevealRequested
-REFUSED publish (hunt 1024, as the zero address): reverted NotRevealed
-REFUSED huntOf (hunt 1024): reverted UnknownHunt
-REFUSED handlesOf (hunt 1024): reverted UnknownHunt
+REFUSED dig (hunt 27, as the security wallet): reverted NotLive
+REFUSED finish (hunt 27, as the security wallet): reverted NotLive
+REFUSED claimPayout (hunt 27, as the security wallet): reverted NoPayoutPending
+REFUSED requestReveal (hunt 27, as the security wallet): reverted NotFinished
+REFUSED confirmReveal (hunt 27, as the security wallet): reverted NotRevealRequested
+REFUSED publish (hunt 27, as the security wallet): reverted NotPlayer
+REFUSED dig (hunt 27, as a stranger): reverted NotLive
+REFUSED finish (hunt 27, as a stranger): reverted NotLive
+REFUSED claimPayout (hunt 27, as a stranger): reverted NoPayoutPending
+REFUSED requestReveal (hunt 27, as a stranger): reverted NotFinished
+REFUSED confirmReveal (hunt 27, as a stranger): reverted NotRevealRequested
+REFUSED publish (hunt 27, as a stranger): reverted NotPlayer
+REFUSED dig (hunt 27, as the zero address): reverted NotLive
+REFUSED finish (hunt 27, as the zero address): reverted NotLive
+REFUSED claimPayout (hunt 27, as the zero address): reverted NoPayoutPending
+REFUSED requestReveal (hunt 27, as the zero address): reverted NotFinished
+REFUSED confirmReveal (hunt 27, as the zero address): reverted NotRevealRequested
+REFUSED publish (hunt 27, as the zero address): reverted NotRevealed
+REFUSED huntOf (hunt 27): reverted UnknownHunt
+REFUSED handlesOf (hunt 27): reverted UnknownHunt
+REFUSED dig (hunt 1026, as the security wallet): reverted NotLive
+REFUSED finish (hunt 1026, as the security wallet): reverted NotLive
+REFUSED claimPayout (hunt 1026, as the security wallet): reverted NoPayoutPending
+REFUSED requestReveal (hunt 1026, as the security wallet): reverted NotFinished
+REFUSED confirmReveal (hunt 1026, as the security wallet): reverted NotRevealRequested
+REFUSED publish (hunt 1026, as the security wallet): reverted NotPlayer
+REFUSED dig (hunt 1026, as a stranger): reverted NotLive
+REFUSED finish (hunt 1026, as a stranger): reverted NotLive
+REFUSED claimPayout (hunt 1026, as a stranger): reverted NoPayoutPending
+REFUSED requestReveal (hunt 1026, as a stranger): reverted NotFinished
+REFUSED confirmReveal (hunt 1026, as a stranger): reverted NotRevealRequested
+REFUSED publish (hunt 1026, as a stranger): reverted NotPlayer
+REFUSED dig (hunt 1026, as the zero address): reverted NotLive
+REFUSED finish (hunt 1026, as the zero address): reverted NotLive
+REFUSED claimPayout (hunt 1026, as the zero address): reverted NoPayoutPending
+REFUSED requestReveal (hunt 1026, as the zero address): reverted NotFinished
+REFUSED confirmReveal (hunt 1026, as the zero address): reverted NotRevealRequested
+REFUSED publish (hunt 1026, as the zero address): reverted NotRevealed
+REFUSED huntOf (hunt 1026): reverted UnknownHunt
+REFUSED handlesOf (hunt 1026): reverted UnknownHunt
 REFUSED dig (hunt 2^256-1, as the security wallet): reverted NotLive
 REFUSED finish (hunt 2^256-1, as the security wallet): reverted NotLive
 REFUSED claimPayout (hunt 2^256-1, as the security wallet): reverted NoPayoutPending

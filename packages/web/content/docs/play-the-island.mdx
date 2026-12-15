@@ -1,0 +1,91 @@
+---
+title: Play the shared island
+description: Buy a book, dig for the pot, and what happens when you or someone else finds the treasure.
+---
+
+You need a browser and nothing else. [The shared island](/island) uses the same guest wallet and the same test cUSDT as the solo hunt, so if you have played a hunt in this browser you are already set.
+
+The times on this page were measured in a browser as a guest on 6 December 2026. They are samples from one afternoon, not promises.
+
+## 1. Look before you sign in
+
+The island shows the open round to everyone, with no sign-in:
+
+- the round's number and its **pot**, with the line "Opened by Zama, checked in your browser". Your browser asks Zama's key holders to open the pot and checks their signatures itself before it shows the figure. When part of the pot came as a public deposit rather than from book fees, a second line says how much;
+- how many books are in this round;
+- on a wide screen, who bought them and how many digs each book has made, as dots, and the last finished round with a link to its check.
+
+It never shows another player's squares or clues. Nobody can read those, the site included.
+
+## 2. Become a player
+
+Press **Play as guest**, or sign in with Google or email. If your balance is short of 5 cUSDT the screen offers **Get 100 test cUSDT**. On the island that button is always yours to press: the site never tops you up by itself.
+
+## 3. Buy a book
+
+The card says what a book costs and what its rule is before you pay:
+
+> Of your 5 cUSDT, 4.5 goes into this pot and 0.5 starts the next one. A book is for this round only. If someone else finds the treasure first, your unused shovels are void and your fee stays in their pot.
+
+Press **Buy a book · 5 cUSDT**. Three things happen, and the card names each one:
+
+| Step | What happens | Measured |
+| --- | --- | --- |
+| Sealing your entry fee | The site checks the round is still unfound, then your browser encrypts 5 cUSDT | 15 to 16 s |
+| Buying your book | The fee is sent to Sepolia, and the island creates your book | 14 to 16 s |
+| Checking that your book was counted | Your browser opens the pot again. It must have grown by your 4.5 cUSDT | 8.5 s |
+
+Until that last check passes, the line under your shovels says "bought". Only then does it say "in the pot".
+
+You may buy more than one book in a round. Each is six more shovels.
+
+### If your book was not counted
+
+A book is counted when its fee was exactly 5 cUSDT and the treasure was still unfound when the fee landed. If a rival's winning dig landed just ahead of your fee, your book is not counted and the screen says so: "This book was not counted. Your 5 cUSDT came back." Its shovels read nothing, so there is no point digging with it. The site reads the round's public marker before every buy to keep this from happening, and it can still happen in the seconds between that read and your fee arriving.
+
+## 4. Dig
+
+Tap a square, then press the button that names it, for example **Dig H5**.
+
+| Step | What happens | Measured |
+| --- | --- | --- |
+| Sealing your square | Your browser encrypts the square for the island | 8 to 9 s |
+| Digging | The dig is sent to Sepolia; the fee is paid for you | 5 to 10 s |
+| Waiting for the dig to settle | The site waits two blocks, so a clue cannot vanish in a chain hiccup | 13 s |
+| Reading your clue | Zama's key holders open the clue for your key only | 4.5 s |
+| Checking for the treasure | Your browser opens the round's public marker and checks the signatures on it | about 5 s |
+
+The clue words and distances are the solo hunt's: Cold, Cool, Warm, Hot, Burning, Found. After each clue the island darkens the squares your own clues have ruled out, and a counter shows how many are left. Other players' clues are not part of that picture, because you cannot read them.
+
+There is no time limit and no forced digging. A book lasts as long as its round is open, and you may stop at any dig.
+
+## 5. When the treasure is found
+
+### You found it
+
+Your page closes the round by itself: "The treasure is found. Closing the round." One transaction checks Zama's signatures on the marker, pays you the whole pot and opens the next round. In the measured run that took 5.3 seconds from send to mined, and another 4.5 to open the payment.
+
+The payment arrives encrypted, like every cUSDT transfer. The amount on your result card is what your own key opened, not the pot's public figure, so you can see the two agree.
+
+### Someone else found it
+
+The screen says which book found it and offers **Close the round**. Anyone may press it, and the pot goes to the finder whoever does. Your unused shovels are void from that moment, and the next round is open.
+
+### Either way
+
+The result card has **Check round N**. About 19 minutes after the round closed, anyone can reveal its treasure there, and you can publish your book so every clue you were given can be checked. See [Check a round](/docs/check-a-round).
+
+## You see, and the chain sees
+
+The switch under the Soodu logo works as it does in a solo hunt. **Chain sees** shows what Sepolia holds about your book: random-looking numbers for each square and each clue. On the island two values are public and that view says so: the pot and the found marker.
+
+## If something goes wrong
+
+- If you reload in the middle of a round, your book comes back whole: your squares, your clues and whether it was counted. In the measured reload the clue was back on screen in 7.7 seconds, with no new signature.
+- If closing a round does not land on the first try, the site sends it once more by itself. If that fails too, the screen says so and offers the button again. The round can be closed by anyone, so a stuck page never holds a pot.
+- If the token refuses a payout, for example while it is paused, the round still closes and the pot waits for its winner. The result card then offers **Claim the pot**.
+- While the solo game is sending from the same wallet, the island's own sends wait their turn and the screen says why.
+
+## What this costs you
+
+Nothing but test money. Privy pays every network fee. On Sepolia a book costs about 3.2 million gas, a dig about 1.9 million and closing a round about 2.8 million, each sent as a sponsored transaction. [Contracts and addresses](/docs/contracts) has the table.

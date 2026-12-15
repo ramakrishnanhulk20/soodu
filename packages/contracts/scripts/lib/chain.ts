@@ -24,9 +24,9 @@ import {
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
+import { DEFAULT_RPC_URL, currentFirst } from "./rpc.js";
 
 export const SEPOLIA_CHAIN_ID = 11_155_111;
-const DEFAULT_RPC_URL = "https://ethereum-sepolia-rpc.publicnode.com";
 const RECEIPT_TIMEOUT_MS = 300_000;
 const READ_ATTEMPTS = 10;
 const READ_RETRY_MS = 2_000;
@@ -111,6 +111,13 @@ export function playerKey(options: Map<string, string | true>): { key: Hex; sour
   return { key: asKey(fromEnv, "PLAYER_PRIVATE_KEY"), source: "PLAYER_PRIVATE_KEY" };
 }
 
+/** The deployer key from .env, for a send the team makes in its own name, such as a deposit into the island's pot. */
+export function deployerKey(): Hex {
+  const fromEnv = setting("DEPLOYER_PRIVATE_KEY");
+  if (!fromEnv) stop("DEPLOYER_PRIVATE_KEY is not set. Nothing was sent.");
+  return asKey(fromEnv, "DEPLOYER_PRIVATE_KEY");
+}
+
 export type Deployment = { game: Address; outfitter: Address; cusdt: Address };
 
 export function loadDeployment(): Deployment {
@@ -133,7 +140,18 @@ export function loadDeployment(): Deployment {
   };
 }
 
-export function loadAbi(name: "SoloHunt" | "Outfitter"): Abi {
+/** The shared island's address from the same record. It is deployed by its own script, after the solo hunt. */
+export function loadIsland(): Address {
+  const path = fileURLToPath(new URL("../../deployments/sepolia.json", import.meta.url));
+  if (!existsSync(path)) stop("No deployments/sepolia.json. Nothing was sent.");
+  const record = JSON.parse(readFileSync(path, "utf8")) as { chainId?: unknown; contracts?: { SharedIsland?: { address?: unknown } } };
+  if (record.chainId !== SEPOLIA_CHAIN_ID) stop("deployments/sepolia.json is not a Sepolia record. Nothing was sent.");
+  const value = record.contracts?.SharedIsland?.address;
+  if (typeof value !== "string" || !isAddress(value)) stop("deployments/sepolia.json has no SharedIsland. Run npm run deploy:island first. Nothing was sent.");
+  return getAddress(value);
+}
+
+export function loadAbi(name: "SoloHunt" | "Outfitter" | "SharedIsland"): Abi {
   const path = fileURLToPath(new URL(`../../artifacts/contracts/${name}.sol/${name}.json`, import.meta.url));
   if (!existsSync(path)) stop(`No ${name} build found. Run npm run compile first.`);
   return (JSON.parse(readFileSync(path, "utf8")) as { abi: Abi }).abi;
@@ -179,7 +197,8 @@ export const zamaInputErrors = new Set([
 ]);
 
 export async function sepoliaClient(): Promise<PublicClient> {
-  const publicClient = createPublicClient({ chain: sepolia, transport: http(rpcUrl) });
+  // Reads fall through to an endpoint that keeps history; sends go to rpcUrl alone (sender, below).
+  const publicClient = createPublicClient({ chain: sepolia, transport: currentFirst(rpcUrl) });
   const chainId = await publicClient.getChainId();
   if (chainId !== SEPOLIA_CHAIN_ID) stop(`Connected to chain ${chainId}, not Sepolia (${SEPOLIA_CHAIN_ID}). Nothing was sent.`);
   return publicClient as PublicClient;

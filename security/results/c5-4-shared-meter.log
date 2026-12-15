@@ -1,5 +1,5 @@
 C5.4 a dig squeezed out by other work in the same transaction reverts whole
-Run at 2026-11-23T10:00:01.215Z on Sepolia (11155111). Script: security/attacks/c5-4-shared-meter.ts
+Run at 2026-12-07T04:56:08.528Z on Sepolia (11155111). Script: security/attacks/c5-4-shared-meter.ts
 
 The command needs SEPOLIA_RPC_URL and the fork inputs in the environment; npm run attack sets them.
 Local fork of Sepolia (nothing is sent to the chain): cd security && forge test --match-contract C5_Liveness -vv --match-test test_C5_4 --isolate
@@ -8,14 +8,14 @@ No files changed, compilation skipped
 Ran 1 test for contracts/C5_Liveness.t.sol:C5_Liveness
 [PASS] test_C5_4_aDigAfterSomeonesHeavyWorkRevertsWhole() (gas: 87713914)
 Logs:
-  fork block: 12194968
+  fork block: 12286674
   burn sizes after which the dig still went through: 31
   burn sizes after which the dig reverted whole: 6
   first burn size (64-bit multiplications) that leaves no room for a dig: 31
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 21.42s (18.15s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 23.75s (20.47s CPU time)
 
-Ran 1 test suite in 21.42s (21.42s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 23.75s (23.75s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
 
 REFUSED a dig sent after heavy encrypted work in the same transaction, at 37 burn sizes: it either goes through and counts, or the whole transaction reverts with no shovel used and nothing stored: refused on the fork of the live game [fork test test_C5_4_aDigAfterSomeonesHeavyWorkRevertsWhole]
   a dig's own use of the meter is measured in c5-1-compute.ts; the finish after a burn is refused with PayoutOutOfCompute in c3-3-payout.ts.

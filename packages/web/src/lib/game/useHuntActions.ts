@@ -56,9 +56,9 @@ let publicSdk: ZamaSDK | null = null;
 /**
  * The session the engine's actions take. Only openTreasure reads the SDK, for a public decryption, which never
  * signs, so it gets a signerless SDK built on first use. The player's own SDK is reachable only from inside the
- * Zama provider, which is not there until the wallet is.
+ * Zama provider, which is not there until the wallet is. An island round's reveal and publish use it too.
  */
-function sessionFor(wallet: GameWallet, send: SponsoredSend): GameSession {
+export function sessionFor(wallet: GameWallet, send: SponsoredSend): GameSession {
   return {
     player: wallet.player,
     walletChainId: wallet.walletChainId,

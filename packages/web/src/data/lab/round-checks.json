@@ -1,0 +1,1828 @@
+{
+ "savedAt": "2026-12-06T10:27:51.805Z",
+ "checks": {
+  "1-s4-p2": {
+   "chain": {
+    "roundId": {
+     "$big": "1"
+    },
+    "stage": 4,
+    "winner": "0x187Fd7bF90833d865A8833944b84Fa96dC808858",
+    "winningBook": 1,
+    "books": 2,
+    "openBlock": {
+     "$big": "12207598"
+    },
+    "settleBlock": {
+     "$big": "12207647"
+    },
+    "payoutPending": false,
+    "clearTreasure": 157,
+    "handles": {
+     "treasure": "0x9dd904ad6352deca1683e87164abbe804828fa7373ff0000000000aa36a70200",
+     "marker": "0x23d913f0f298b1265475996eb5075cb4dfeb4d4043ff0000000000aa36a70400",
+     "pot": "0x822a4a7e777bf10afada5189f064c2a8c010426277ff0000000000aa36a70500"
+    },
+    "readAt": {
+     "$big": "12281711"
+    },
+    "revealAt": {
+     "$big": "12207743"
+    }
+   },
+   "log": {
+    "roundId": {
+     "$big": "1"
+    },
+    "entries": [
+     {
+      "block": {
+       "$big": "12207598"
+      },
+      "logIndex": 146,
+      "tx": "0x4a451931f2757bc87cb9d3c7495a20e81ce65be4274d79b4579d5912a7ef1da9",
+      "kind": "opened",
+      "pot": "0x5291b9e8ad95114340575aa2c94dffbc8a7fb535acff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12207629"
+      },
+      "logIndex": 250,
+      "tx": "0x2c588d1e07b1687e99e3690c8209da73a6c20c02c7c893657cbc51cddb05de57",
+      "kind": "book",
+      "bookId": 1,
+      "player": "0x187Fd7bF90833d865A8833944b84Fa96dC808858",
+      "pot": "0x16cd69eb9640c8340d3d0fea23edbc27c39155d3b1ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12207632"
+      },
+      "logIndex": 208,
+      "tx": "0xfa69945d92aaa550ee4fedf0c32e6a0be15e1bbaa9f6778e7a63f1c69f774f78",
+      "kind": "dig",
+      "bookId": 1,
+      "digIndex": 0,
+      "clue": "0xf661bf3a112cb2d7cae680b459add8f2be4571091aff0000000000aa36a70200",
+      "marker": "0x89b39b14043e508996c62ba592612f99985f7c0f93ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207637"
+      },
+      "logIndex": 178,
+      "tx": "0x8f94835c05e8dab332e00e366ebb6428b73c16579d50110e8f1dbc9a33993a02",
+      "kind": "dig",
+      "bookId": 1,
+      "digIndex": 1,
+      "clue": "0xb5d89a421691a1bdc536f46754bfa23a9349034103ff0000000000aa36a70200",
+      "marker": "0x240a94677474c5069ebfab7f2948663cc4b7add2c9ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207640"
+      },
+      "logIndex": 41,
+      "tx": "0xa76f56b8bd5f503921e5939a6c097b0f8f49aa02b6130b88c110f39b045c9e27",
+      "kind": "dig",
+      "bookId": 1,
+      "digIndex": 2,
+      "clue": "0x48937f5cdb630fb73f213643411d29e0152f2aaafaff0000000000aa36a70200",
+      "marker": "0x23d913f0f298b1265475996eb5075cb4dfeb4d4043ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207645"
+      },
+      "logIndex": 66,
+      "tx": "0xc7851153aa7698edcf2e4661a053ce48e0dfcf89582eeabd763d592c3839816d",
+      "kind": "book",
+      "bookId": 2,
+      "player": "0x187Fd7bF90833d865A8833944b84Fa96dC808858",
+      "pot": "0x822a4a7e777bf10afada5189f064c2a8c010426277ff0000000000aa36a70500"
+     }
+    ],
+    "complete": true,
+    "scannedTo": {
+     "$big": "12207647"
+    }
+   },
+   "treasure": {
+    "value": 157,
+    "verified": true
+   },
+   "pot": {
+    "value": {
+     "$big": "4500000"
+    },
+    "verified": true
+   },
+   "digs": [
+    {
+     "bookId": 1,
+     "digIndex": 0,
+     "tx": "0xfa69945d92aaa550ee4fedf0c32e6a0be15e1bbaa9f6778e7a63f1c69f774f78",
+     "block": {
+      "$big": "12207632"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 1,
+     "digIndex": 1,
+     "tx": "0x8f94835c05e8dab332e00e366ebb6428b73c16579d50110e8f1dbc9a33993a02",
+     "block": {
+      "$big": "12207637"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 1,
+     "digIndex": 2,
+     "tx": "0xa76f56b8bd5f503921e5939a6c097b0f8f49aa02b6130b88c110f39b045c9e27",
+     "block": {
+      "$big": "12207640"
+     },
+     "marker": {
+      "value": 1,
+      "verified": true
+     }
+    }
+   ],
+   "winningDig": 2,
+   "winnerFair": true,
+   "books": [
+    {
+     "bookId": 1,
+     "player": "0x187Fd7bF90833d865A8833944b84Fa96dC808858",
+     "digs": 3,
+     "published": true,
+     "counted": {
+      "value": true,
+      "verified": true
+     },
+     "dug": [
+      {
+       "index": 0,
+       "square": {
+        "value": 85,
+        "verified": true
+       },
+       "clue": {
+        "value": 0,
+        "verified": true
+       },
+       "clueByRule": 0,
+       "markerByRule": 0,
+       "fair": true,
+       "tx": "0xfa69945d92aaa550ee4fedf0c32e6a0be15e1bbaa9f6778e7a63f1c69f774f78"
+      },
+      {
+       "index": 1,
+       "square": {
+        "value": 173,
+        "verified": true
+       },
+       "clue": {
+        "value": 4,
+        "verified": true
+       },
+       "clueByRule": 4,
+       "markerByRule": 0,
+       "fair": true,
+       "tx": "0x8f94835c05e8dab332e00e366ebb6428b73c16579d50110e8f1dbc9a33993a02"
+      },
+      {
+       "index": 2,
+       "square": {
+        "value": 157,
+        "verified": true
+       },
+       "clue": {
+        "value": 5,
+        "verified": true
+       },
+       "clueByRule": 5,
+       "markerByRule": 1,
+       "fair": true,
+       "tx": "0xa76f56b8bd5f503921e5939a6c097b0f8f49aa02b6130b88c110f39b045c9e27"
+      }
+     ],
+     "fair": true
+    },
+    {
+     "bookId": 2,
+     "player": "0x187Fd7bF90833d865A8833944b84Fa96dC808858",
+     "digs": 0,
+     "published": true,
+     "counted": {
+      "value": false,
+      "verified": true
+     },
+     "dug": [],
+     "fair": true
+    }
+   ],
+   "fair": true
+  },
+  "2-s2-p0": {
+   "chain": {
+    "roundId": {
+     "$big": "2"
+    },
+    "stage": 2,
+    "winner": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+    "winningBook": 4,
+    "books": 4,
+    "openBlock": {
+     "$big": "12207647"
+    },
+    "settleBlock": {
+     "$big": "12207749"
+    },
+    "payoutPending": false,
+    "clearTreasure": null,
+    "handles": {
+     "treasure": "0x4a83ae684debbf1e1b11425d3df86f58e9881d4b37ff0000000000aa36a70200",
+     "marker": "0xae4b710eec7bca16ddf75bc923f23e6bf38add90f0ff0000000000aa36a70400",
+     "pot": "0x890a7ea24be3225c2880b1884569fc7f393fd05457ff0000000000aa36a70500"
+    },
+    "readAt": {
+     "$big": "12281714"
+    },
+    "revealAt": {
+     "$big": "12207845"
+    }
+   },
+   "log": {
+    "roundId": {
+     "$big": "2"
+    },
+    "entries": [
+     {
+      "block": {
+       "$big": "12207647"
+      },
+      "logIndex": 191,
+      "tx": "0x7115b0c1996d9a1f84cdb3658e731eb2a7c0c4dc24d9ea24613775f90ca058db",
+      "kind": "opened",
+      "pot": "0x58db72d617c2b1001180a00b1aefad5020ad4148c7ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12207699"
+      },
+      "logIndex": 119,
+      "tx": "0x373aa391f44a7b7e6e4f5629cc9ab0095af29bc6646bba070c56c1f4791d0cf7",
+      "kind": "book",
+      "bookId": 3,
+      "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+      "pot": "0xc417db44a6e3df83b828eeda2f86f77d02828dec7cff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12207709"
+      },
+      "logIndex": 128,
+      "tx": "0x822754bb5bafcf32eeb8b938e51fa942d1020ee6be79418e08cff113444d8bc7",
+      "kind": "dig",
+      "bookId": 3,
+      "digIndex": 0,
+      "clue": "0x8357e0b085ab343ddba90f0a6b4392b4b22fd9500eff0000000000aa36a70200",
+      "marker": "0x98c142783f9a3ec9d3928f30ce99750d30c928aebcff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207711"
+      },
+      "logIndex": 289,
+      "tx": "0x828fec84b2b9bfdbf4f37d3bbc1f992e2cac2aac5fea001b368af331a3a949f1",
+      "kind": "dig",
+      "bookId": 3,
+      "digIndex": 1,
+      "clue": "0x543bb273f81679c071ad20de6db3e27b96c391c910ff0000000000aa36a70200",
+      "marker": "0x991724e11b5e3e3426eedfb2027433366101dbcfd5ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207718"
+      },
+      "logIndex": 265,
+      "tx": "0x06c1b89139ef4c5b8817722780713a0eb6003f652e14e08f7fc7f2b0e456e61c",
+      "kind": "book",
+      "bookId": 4,
+      "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+      "pot": "0x5239162db3ffbc480a9a2e851f071c4515f126ecb8ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12207720"
+      },
+      "logIndex": 476,
+      "tx": "0xc2d37c48b641a1ff039e1e38a37a3410d2e5c86e124822070589a5792bae4617",
+      "kind": "dig",
+      "bookId": 4,
+      "digIndex": 0,
+      "clue": "0x7bb17edcb5738892b33d737fe50b405104d09b8395ff0000000000aa36a70200",
+      "marker": "0x27ee83a7be591ee0649df7c1bcc4374266c7c68fcbff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207723"
+      },
+      "logIndex": 95,
+      "tx": "0xffd2f6969e5cadd46231d8d9d0409e40c36f967720a0602e570e4caacc6287bb",
+      "kind": "dig",
+      "bookId": 4,
+      "digIndex": 1,
+      "clue": "0xffe92d09e4e29b77eaa9fa157595cde7505d2cb83dff0000000000aa36a70200",
+      "marker": "0x4a99d3ef8b8f6e1906a51d7339594193747dfdd5b4ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207726"
+      },
+      "logIndex": 219,
+      "tx": "0x189eea38a3c3949b89cde3c05bbf00881eb54f166175295c7873ac29f5f91eb7",
+      "kind": "dig",
+      "bookId": 4,
+      "digIndex": 2,
+      "clue": "0x67e12f1c889c7b79fb7f55fcb12a18419f4fa10ba9ff0000000000aa36a70200",
+      "marker": "0x12a6072306260e4e213f38d6b8f2b99b087d315f27ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207729"
+      },
+      "logIndex": 113,
+      "tx": "0x1b9897921b372063d31960706fcad0ba78295c8fa63b667af998a2be14d86388",
+      "kind": "dig",
+      "bookId": 4,
+      "digIndex": 3,
+      "clue": "0x85788b149d2952cd33cb0133f2121ccc3b3ff5553aff0000000000aa36a70200",
+      "marker": "0xa5ca3d382d2057e0603f4612909967de79fb1a000dff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207731"
+      },
+      "logIndex": 300,
+      "tx": "0xaae5c99329a2daf1da3b659e3618e571b0c84c8f5ed7f37fe9871815be3c68e7",
+      "kind": "dig",
+      "bookId": 4,
+      "digIndex": 4,
+      "clue": "0xd1a0b850dbf8a8b8a3021ca0e56a8534c8e70ea8bbff0000000000aa36a70200",
+      "marker": "0x5d09e89fbf292736eef6d382a96b1ea1cd87c91287ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207734"
+      },
+      "logIndex": 90,
+      "tx": "0xdada1fa4ac73a5e5d01f836f0012801b369761d6c1bed47a08bc525a2d828923",
+      "kind": "book",
+      "bookId": 5,
+      "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+      "pot": "0x5347fa96c0256ba1776fc2592e595e2f7b0c8f860cff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12207736"
+      },
+      "logIndex": 178,
+      "tx": "0xf4c7d1cb288a012cd3e7aa0614ab3f5eb8567b7f3c7010c469ec1b9934fc9d21",
+      "kind": "dig",
+      "bookId": 5,
+      "digIndex": 0,
+      "clue": "0x30c0b698ab4dd5a0e58bc02896ea4ba74dc4ff0ebbff0000000000aa36a70200",
+      "marker": "0x1e30df5703ed3235ca1e18c0897ade87973a17c4f7ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207738"
+      },
+      "logIndex": 305,
+      "tx": "0xd3a6327799d51ddaeed293f25f420bd47be232f17d1253e8dfc50b3cddeabd95",
+      "kind": "dig",
+      "bookId": 5,
+      "digIndex": 1,
+      "clue": "0xde475830f5f0e284a4ba4792fd8e54644ed3e16a2dff0000000000aa36a70200",
+      "marker": "0xa3cfe5f7ff598ac5ae98f30411847a6c9872c294f8ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207740"
+      },
+      "logIndex": 175,
+      "tx": "0xae96b0ecbb956f7f0e642b5d7ca2ede17532263a0a4fde649a48b48bf8ce6672",
+      "kind": "dig",
+      "bookId": 5,
+      "digIndex": 2,
+      "clue": "0x402eda2cd87592796755567fd678f1c3636338ccc7ff0000000000aa36a70200",
+      "marker": "0xefdd41177f12242a8dd333155fbcf7f8486257b7cdff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207743"
+      },
+      "logIndex": 89,
+      "tx": "0xc03b3d3a21f5d72b0b0b61b31d967e3f23a7bdcb8970179d409213484ed0afa7",
+      "kind": "dig",
+      "bookId": 5,
+      "digIndex": 3,
+      "clue": "0xbc1023484e2919cced18c05bab4702cca392977bd5ff0000000000aa36a70200",
+      "marker": "0xae4b710eec7bca16ddf75bc923f23e6bf38add90f0ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12207746"
+      },
+      "logIndex": 160,
+      "tx": "0x8719f408f4d700819a2d83d3d1f543feb5188750ce42f2f046e1bf819747e2a1",
+      "kind": "book",
+      "bookId": 6,
+      "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+      "pot": "0x890a7ea24be3225c2880b1884569fc7f393fd05457ff0000000000aa36a70500"
+     }
+    ],
+    "complete": true,
+    "scannedTo": {
+     "$big": "12207749"
+    }
+   },
+   "treasure": null,
+   "pot": {
+    "value": {
+     "$big": "5000000"
+    },
+    "verified": true
+   },
+   "digs": [
+    {
+     "bookId": 3,
+     "digIndex": 0,
+     "tx": "0x822754bb5bafcf32eeb8b938e51fa942d1020ee6be79418e08cff113444d8bc7",
+     "block": {
+      "$big": "12207709"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 3,
+     "digIndex": 1,
+     "tx": "0x828fec84b2b9bfdbf4f37d3bbc1f992e2cac2aac5fea001b368af331a3a949f1",
+     "block": {
+      "$big": "12207711"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 4,
+     "digIndex": 0,
+     "tx": "0xc2d37c48b641a1ff039e1e38a37a3410d2e5c86e124822070589a5792bae4617",
+     "block": {
+      "$big": "12207720"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 4,
+     "digIndex": 1,
+     "tx": "0xffd2f6969e5cadd46231d8d9d0409e40c36f967720a0602e570e4caacc6287bb",
+     "block": {
+      "$big": "12207723"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 4,
+     "digIndex": 2,
+     "tx": "0x189eea38a3c3949b89cde3c05bbf00881eb54f166175295c7873ac29f5f91eb7",
+     "block": {
+      "$big": "12207726"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 4,
+     "digIndex": 3,
+     "tx": "0x1b9897921b372063d31960706fcad0ba78295c8fa63b667af998a2be14d86388",
+     "block": {
+      "$big": "12207729"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 4,
+     "digIndex": 4,
+     "tx": "0xaae5c99329a2daf1da3b659e3618e571b0c84c8f5ed7f37fe9871815be3c68e7",
+     "block": {
+      "$big": "12207731"
+     },
+     "marker": {
+      "value": 4,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 5,
+     "digIndex": 0,
+     "tx": "0xf4c7d1cb288a012cd3e7aa0614ab3f5eb8567b7f3c7010c469ec1b9934fc9d21",
+     "block": {
+      "$big": "12207736"
+     },
+     "marker": {
+      "value": 4,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 5,
+     "digIndex": 1,
+     "tx": "0xd3a6327799d51ddaeed293f25f420bd47be232f17d1253e8dfc50b3cddeabd95",
+     "block": {
+      "$big": "12207738"
+     },
+     "marker": {
+      "value": 4,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 5,
+     "digIndex": 2,
+     "tx": "0xae96b0ecbb956f7f0e642b5d7ca2ede17532263a0a4fde649a48b48bf8ce6672",
+     "block": {
+      "$big": "12207740"
+     },
+     "marker": {
+      "value": 4,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 5,
+     "digIndex": 3,
+     "tx": "0xc03b3d3a21f5d72b0b0b61b31d967e3f23a7bdcb8970179d409213484ed0afa7",
+     "block": {
+      "$big": "12207743"
+     },
+     "marker": {
+      "value": 4,
+      "verified": true
+     }
+    }
+   ],
+   "winningDig": 6,
+   "winnerFair": true,
+   "books": [
+    {
+     "bookId": 3,
+     "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+     "digs": 2,
+     "published": false,
+     "counted": null,
+     "dug": [],
+     "fair": null
+    },
+    {
+     "bookId": 4,
+     "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+     "digs": 5,
+     "published": false,
+     "counted": null,
+     "dug": [],
+     "fair": null
+    },
+    {
+     "bookId": 5,
+     "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+     "digs": 4,
+     "published": false,
+     "counted": null,
+     "dug": [],
+     "fair": null
+    },
+    {
+     "bookId": 6,
+     "player": "0x8eD8a5851badfB87EB26C3B2d2C56Ac486306cF6",
+     "digs": 0,
+     "published": false,
+     "counted": null,
+     "dug": [],
+     "fair": null
+    }
+   ],
+   "fair": null
+  },
+  "3-s4-p1": {
+   "chain": {
+    "roundId": {
+     "$big": "3"
+    },
+    "stage": 4,
+    "winner": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+    "winningBook": 7,
+    "books": 1,
+    "openBlock": {
+     "$big": "12207749"
+    },
+    "settleBlock": {
+     "$big": "12280997"
+    },
+    "payoutPending": false,
+    "clearTreasure": 168,
+    "handles": {
+     "treasure": "0xb32d59f4ec8ad1a05578fee6e9423cfdbeed5c09b0ff0000000000aa36a70200",
+     "marker": "0x80012af1315806d14bf83c14177e7e64bf4ef21d49ff0000000000aa36a70400",
+     "pot": "0xd4df8bf17983abf1fd0969f7100e3f17f8168daf6cff0000000000aa36a70500"
+    },
+    "readAt": {
+     "$big": "12281720"
+    },
+    "revealAt": {
+     "$big": "12281093"
+    }
+   },
+   "log": {
+    "roundId": {
+     "$big": "3"
+    },
+    "entries": [
+     {
+      "block": {
+       "$big": "12207749"
+      },
+      "logIndex": 121,
+      "tx": "0x7dbf4ef20f6c7d2780d2c0b626b7a3295ec5be434bf38210f74c3a669421b1fc",
+      "kind": "opened",
+      "pot": "0x05db514a2ac3cecb190369cbdd1002c46ca77aa9afff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12280986"
+      },
+      "logIndex": 60,
+      "tx": "0xb3a9b8ae996f80e956d91c88794666f515171f9e1685e8f83fe38c638245ecb5",
+      "kind": "book",
+      "bookId": 7,
+      "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+      "pot": "0xd4df8bf17983abf1fd0969f7100e3f17f8168daf6cff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12280989"
+      },
+      "logIndex": 88,
+      "tx": "0x298c948b5ce9d5d4f058559e3ecc048d915ceda6cabcd0cee5059436565e5c4d",
+      "kind": "dig",
+      "bookId": 7,
+      "digIndex": 0,
+      "clue": "0xf977bdeba427d2b2f4d0d144b3f1f9d884cd86d5e6ff0000000000aa36a70200",
+      "marker": "0x459687fce6bf36b1c8c2165cc02a054e1afde453cdff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12280995"
+      },
+      "logIndex": 333,
+      "tx": "0x02f8b55277350759145c5fc9bd36aa85b4369de7516fb7c82e379ab0dadd862c",
+      "kind": "dig",
+      "bookId": 7,
+      "digIndex": 1,
+      "clue": "0xedd1fdc5b04ac762921224945b8fd1e4d17429e591ff0000000000aa36a70200",
+      "marker": "0x80012af1315806d14bf83c14177e7e64bf4ef21d49ff0000000000aa36a70400"
+     }
+    ],
+    "complete": true,
+    "scannedTo": {
+     "$big": "12280997"
+    }
+   },
+   "treasure": {
+    "value": 168,
+    "verified": true
+   },
+   "pot": {
+    "value": {
+     "$big": "5000000"
+    },
+    "verified": true
+   },
+   "digs": [
+    {
+     "bookId": 7,
+     "digIndex": 0,
+     "tx": "0x298c948b5ce9d5d4f058559e3ecc048d915ceda6cabcd0cee5059436565e5c4d",
+     "block": {
+      "$big": "12280989"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 7,
+     "digIndex": 1,
+     "tx": "0x02f8b55277350759145c5fc9bd36aa85b4369de7516fb7c82e379ab0dadd862c",
+     "block": {
+      "$big": "12280995"
+     },
+     "marker": {
+      "value": 7,
+      "verified": true
+     }
+    }
+   ],
+   "winningDig": 1,
+   "winnerFair": true,
+   "books": [
+    {
+     "bookId": 7,
+     "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+     "digs": 2,
+     "published": true,
+     "counted": {
+      "value": true,
+      "verified": true
+     },
+     "dug": [
+      {
+       "index": 0,
+       "square": {
+        "value": 185,
+        "verified": true
+       },
+       "clue": {
+        "value": 3,
+        "verified": true
+       },
+       "clueByRule": 3,
+       "markerByRule": 0,
+       "fair": true,
+       "tx": "0x298c948b5ce9d5d4f058559e3ecc048d915ceda6cabcd0cee5059436565e5c4d"
+      },
+      {
+       "index": 1,
+       "square": {
+        "value": 168,
+        "verified": true
+       },
+       "clue": {
+        "value": 5,
+        "verified": true
+       },
+       "clueByRule": 5,
+       "markerByRule": 7,
+       "fair": true,
+       "tx": "0x02f8b55277350759145c5fc9bd36aa85b4369de7516fb7c82e379ab0dadd862c"
+      }
+     ],
+     "fair": true
+    }
+   ],
+   "fair": true
+  },
+  "4-s2-p0": {
+   "chain": {
+    "roundId": {
+     "$big": "4"
+    },
+    "stage": 2,
+    "winner": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+    "winningBook": 8,
+    "books": 1,
+    "openBlock": {
+     "$big": "12280997"
+    },
+    "settleBlock": {
+     "$big": "12281553"
+    },
+    "payoutPending": false,
+    "clearTreasure": null,
+    "handles": {
+     "treasure": "0x17a74ee7c8bdb66b06de1d65771f75cd5a1c30cd73ff0000000000aa36a70200",
+     "marker": "0x105ba03fd2a248a8a200e4a704cf8d6f1e431ed3e2ff0000000000aa36a70400",
+     "pot": "0x0c1bfcb8374907cbe6f0b129a504f4fc7bea279eb9ff0000000000aa36a70500"
+    },
+    "readAt": {
+     "$big": "12281723"
+    },
+    "revealAt": {
+     "$big": "12281649"
+    }
+   },
+   "log": {
+    "roundId": {
+     "$big": "4"
+    },
+    "entries": [
+     {
+      "block": {
+       "$big": "12280997"
+      },
+      "logIndex": 330,
+      "tx": "0xb870842a1a49750b50832866b7fbc1f437fdcf323a47803ceecfa040a5b0b375",
+      "kind": "opened",
+      "pot": "0xffdf7a7044ac3c195fe025aee86bebd5486ac98992ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12281108"
+      },
+      "logIndex": 57,
+      "tx": "0x742a386217ca501fabd2b34907ceb79c234613e3ef97bf2987df97a15af5f720",
+      "kind": "book",
+      "bookId": 8,
+      "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+      "pot": "0x0c1bfcb8374907cbe6f0b129a504f4fc7bea279eb9ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12281113"
+      },
+      "logIndex": 68,
+      "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 0,
+      "clue": "0x73c79db0b6aba92a2296dd2f13f0587834dca32496ff0000000000aa36a70200",
+      "marker": "0xb7e8badfc772b53096157016761248191df58f6f9aff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281529"
+      },
+      "logIndex": 193,
+      "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 1,
+      "clue": "0x187bc703803b2d7c9b435eb10c8323fe9a90fc7b96ff0000000000aa36a70200",
+      "marker": "0x584b0e6ddc0bb66e08ace1077210e5a6ea5b2bf76fff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281536"
+      },
+      "logIndex": 226,
+      "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 2,
+      "clue": "0x33f249cd968c3b9c7f5c4cd4973a6d03ee184e6f82ff0000000000aa36a70200",
+      "marker": "0x3e47d3fa44c9a857533bc20640932d085af3e0ba49ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281540"
+      },
+      "logIndex": 108,
+      "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 3,
+      "clue": "0xa17f458c9816cafe0f97f2ea0b85eb1b84b50b1032ff0000000000aa36a70200",
+      "marker": "0x2ab5ad29c5e4ce9deb555f5bfb27d9f4a3cf8556d3ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281545"
+      },
+      "logIndex": 96,
+      "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 4,
+      "clue": "0x9801661a352bb8bc30133741252c39b2af9b87b18aff0000000000aa36a70200",
+      "marker": "0xd3f059ef0f5c259a16fa866d68e0bcb17cf03cc771ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281551"
+      },
+      "logIndex": 73,
+      "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 5,
+      "clue": "0x68a6dff3aa797cc8f229e95f38c8577135eb5216d0ff0000000000aa36a70200",
+      "marker": "0x105ba03fd2a248a8a200e4a704cf8d6f1e431ed3e2ff0000000000aa36a70400"
+     }
+    ],
+    "complete": true,
+    "scannedTo": {
+     "$big": "12281553"
+    }
+   },
+   "treasure": null,
+   "pot": {
+    "value": {
+     "$big": "5000000"
+    },
+    "verified": true
+   },
+   "digs": [
+    {
+     "bookId": 8,
+     "digIndex": 0,
+     "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0",
+     "block": {
+      "$big": "12281113"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 1,
+     "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea",
+     "block": {
+      "$big": "12281529"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 2,
+     "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca",
+     "block": {
+      "$big": "12281536"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 3,
+     "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd",
+     "block": {
+      "$big": "12281540"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 4,
+     "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2",
+     "block": {
+      "$big": "12281545"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 5,
+     "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c",
+     "block": {
+      "$big": "12281551"
+     },
+     "marker": {
+      "value": 8,
+      "verified": true
+     }
+    }
+   ],
+   "winningDig": 5,
+   "winnerFair": true,
+   "books": [
+    {
+     "bookId": 8,
+     "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+     "digs": 6,
+     "published": false,
+     "counted": null,
+     "dug": [],
+     "fair": null
+    }
+   ],
+   "fair": null
+  },
+  "4-s3-p0": {
+   "chain": {
+    "roundId": {
+     "$big": "4"
+    },
+    "stage": 3,
+    "winner": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+    "winningBook": 8,
+    "books": 1,
+    "openBlock": {
+     "$big": "12280997"
+    },
+    "settleBlock": {
+     "$big": "12281553"
+    },
+    "payoutPending": false,
+    "clearTreasure": null,
+    "handles": {
+     "treasure": "0x17a74ee7c8bdb66b06de1d65771f75cd5a1c30cd73ff0000000000aa36a70200",
+     "marker": "0x105ba03fd2a248a8a200e4a704cf8d6f1e431ed3e2ff0000000000aa36a70400",
+     "pot": "0x0c1bfcb8374907cbe6f0b129a504f4fc7bea279eb9ff0000000000aa36a70500"
+    },
+    "readAt": {
+     "$big": "12281729"
+    },
+    "revealAt": {
+     "$big": "12281649"
+    }
+   },
+   "log": {
+    "roundId": {
+     "$big": "4"
+    },
+    "entries": [
+     {
+      "block": {
+       "$big": "12280997"
+      },
+      "logIndex": 330,
+      "tx": "0xb870842a1a49750b50832866b7fbc1f437fdcf323a47803ceecfa040a5b0b375",
+      "kind": "opened",
+      "pot": "0xffdf7a7044ac3c195fe025aee86bebd5486ac98992ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12281108"
+      },
+      "logIndex": 57,
+      "tx": "0x742a386217ca501fabd2b34907ceb79c234613e3ef97bf2987df97a15af5f720",
+      "kind": "book",
+      "bookId": 8,
+      "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+      "pot": "0x0c1bfcb8374907cbe6f0b129a504f4fc7bea279eb9ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12281113"
+      },
+      "logIndex": 68,
+      "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 0,
+      "clue": "0x73c79db0b6aba92a2296dd2f13f0587834dca32496ff0000000000aa36a70200",
+      "marker": "0xb7e8badfc772b53096157016761248191df58f6f9aff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281529"
+      },
+      "logIndex": 193,
+      "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 1,
+      "clue": "0x187bc703803b2d7c9b435eb10c8323fe9a90fc7b96ff0000000000aa36a70200",
+      "marker": "0x584b0e6ddc0bb66e08ace1077210e5a6ea5b2bf76fff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281536"
+      },
+      "logIndex": 226,
+      "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 2,
+      "clue": "0x33f249cd968c3b9c7f5c4cd4973a6d03ee184e6f82ff0000000000aa36a70200",
+      "marker": "0x3e47d3fa44c9a857533bc20640932d085af3e0ba49ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281540"
+      },
+      "logIndex": 108,
+      "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 3,
+      "clue": "0xa17f458c9816cafe0f97f2ea0b85eb1b84b50b1032ff0000000000aa36a70200",
+      "marker": "0x2ab5ad29c5e4ce9deb555f5bfb27d9f4a3cf8556d3ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281545"
+      },
+      "logIndex": 96,
+      "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 4,
+      "clue": "0x9801661a352bb8bc30133741252c39b2af9b87b18aff0000000000aa36a70200",
+      "marker": "0xd3f059ef0f5c259a16fa866d68e0bcb17cf03cc771ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281551"
+      },
+      "logIndex": 73,
+      "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 5,
+      "clue": "0x68a6dff3aa797cc8f229e95f38c8577135eb5216d0ff0000000000aa36a70200",
+      "marker": "0x105ba03fd2a248a8a200e4a704cf8d6f1e431ed3e2ff0000000000aa36a70400"
+     }
+    ],
+    "complete": true,
+    "scannedTo": {
+     "$big": "12281553"
+    }
+   },
+   "treasure": {
+    "value": 71,
+    "verified": true
+   },
+   "pot": {
+    "value": {
+     "$big": "5000000"
+    },
+    "verified": true
+   },
+   "digs": [
+    {
+     "bookId": 8,
+     "digIndex": 0,
+     "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0",
+     "block": {
+      "$big": "12281113"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 1,
+     "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea",
+     "block": {
+      "$big": "12281529"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 2,
+     "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca",
+     "block": {
+      "$big": "12281536"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 3,
+     "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd",
+     "block": {
+      "$big": "12281540"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 4,
+     "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2",
+     "block": {
+      "$big": "12281545"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 5,
+     "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c",
+     "block": {
+      "$big": "12281551"
+     },
+     "marker": {
+      "value": 8,
+      "verified": true
+     }
+    }
+   ],
+   "winningDig": 5,
+   "winnerFair": true,
+   "books": [
+    {
+     "bookId": 8,
+     "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+     "digs": 6,
+     "published": false,
+     "counted": null,
+     "dug": [],
+     "fair": null
+    }
+   ],
+   "fair": true
+  },
+  "4-s4-p0": {
+   "chain": {
+    "roundId": {
+     "$big": "4"
+    },
+    "stage": 4,
+    "winner": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+    "winningBook": 8,
+    "books": 1,
+    "openBlock": {
+     "$big": "12280997"
+    },
+    "settleBlock": {
+     "$big": "12281553"
+    },
+    "payoutPending": false,
+    "clearTreasure": 71,
+    "handles": {
+     "treasure": "0x17a74ee7c8bdb66b06de1d65771f75cd5a1c30cd73ff0000000000aa36a70200",
+     "marker": "0x105ba03fd2a248a8a200e4a704cf8d6f1e431ed3e2ff0000000000aa36a70400",
+     "pot": "0x0c1bfcb8374907cbe6f0b129a504f4fc7bea279eb9ff0000000000aa36a70500"
+    },
+    "readAt": {
+     "$big": "12281730"
+    },
+    "revealAt": {
+     "$big": "12281649"
+    }
+   },
+   "log": {
+    "roundId": {
+     "$big": "4"
+    },
+    "entries": [
+     {
+      "block": {
+       "$big": "12280997"
+      },
+      "logIndex": 330,
+      "tx": "0xb870842a1a49750b50832866b7fbc1f437fdcf323a47803ceecfa040a5b0b375",
+      "kind": "opened",
+      "pot": "0xffdf7a7044ac3c195fe025aee86bebd5486ac98992ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12281108"
+      },
+      "logIndex": 57,
+      "tx": "0x742a386217ca501fabd2b34907ceb79c234613e3ef97bf2987df97a15af5f720",
+      "kind": "book",
+      "bookId": 8,
+      "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+      "pot": "0x0c1bfcb8374907cbe6f0b129a504f4fc7bea279eb9ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12281113"
+      },
+      "logIndex": 68,
+      "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 0,
+      "clue": "0x73c79db0b6aba92a2296dd2f13f0587834dca32496ff0000000000aa36a70200",
+      "marker": "0xb7e8badfc772b53096157016761248191df58f6f9aff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281529"
+      },
+      "logIndex": 193,
+      "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 1,
+      "clue": "0x187bc703803b2d7c9b435eb10c8323fe9a90fc7b96ff0000000000aa36a70200",
+      "marker": "0x584b0e6ddc0bb66e08ace1077210e5a6ea5b2bf76fff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281536"
+      },
+      "logIndex": 226,
+      "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 2,
+      "clue": "0x33f249cd968c3b9c7f5c4cd4973a6d03ee184e6f82ff0000000000aa36a70200",
+      "marker": "0x3e47d3fa44c9a857533bc20640932d085af3e0ba49ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281540"
+      },
+      "logIndex": 108,
+      "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 3,
+      "clue": "0xa17f458c9816cafe0f97f2ea0b85eb1b84b50b1032ff0000000000aa36a70200",
+      "marker": "0x2ab5ad29c5e4ce9deb555f5bfb27d9f4a3cf8556d3ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281545"
+      },
+      "logIndex": 96,
+      "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 4,
+      "clue": "0x9801661a352bb8bc30133741252c39b2af9b87b18aff0000000000aa36a70200",
+      "marker": "0xd3f059ef0f5c259a16fa866d68e0bcb17cf03cc771ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281551"
+      },
+      "logIndex": 73,
+      "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 5,
+      "clue": "0x68a6dff3aa797cc8f229e95f38c8577135eb5216d0ff0000000000aa36a70200",
+      "marker": "0x105ba03fd2a248a8a200e4a704cf8d6f1e431ed3e2ff0000000000aa36a70400"
+     }
+    ],
+    "complete": true,
+    "scannedTo": {
+     "$big": "12281553"
+    }
+   },
+   "treasure": {
+    "value": 71,
+    "verified": true
+   },
+   "pot": {
+    "value": {
+     "$big": "5000000"
+    },
+    "verified": true
+   },
+   "digs": [
+    {
+     "bookId": 8,
+     "digIndex": 0,
+     "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0",
+     "block": {
+      "$big": "12281113"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 1,
+     "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea",
+     "block": {
+      "$big": "12281529"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 2,
+     "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca",
+     "block": {
+      "$big": "12281536"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 3,
+     "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd",
+     "block": {
+      "$big": "12281540"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 4,
+     "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2",
+     "block": {
+      "$big": "12281545"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 5,
+     "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c",
+     "block": {
+      "$big": "12281551"
+     },
+     "marker": {
+      "value": 8,
+      "verified": true
+     }
+    }
+   ],
+   "winningDig": 5,
+   "winnerFair": true,
+   "books": [
+    {
+     "bookId": 8,
+     "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+     "digs": 6,
+     "published": false,
+     "counted": null,
+     "dug": [],
+     "fair": null
+    }
+   ],
+   "fair": true
+  },
+  "4-s4-p1": {
+   "chain": {
+    "roundId": {
+     "$big": "4"
+    },
+    "stage": 4,
+    "winner": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+    "winningBook": 8,
+    "books": 1,
+    "openBlock": {
+     "$big": "12280997"
+    },
+    "settleBlock": {
+     "$big": "12281553"
+    },
+    "payoutPending": false,
+    "clearTreasure": 71,
+    "handles": {
+     "treasure": "0x17a74ee7c8bdb66b06de1d65771f75cd5a1c30cd73ff0000000000aa36a70200",
+     "marker": "0x105ba03fd2a248a8a200e4a704cf8d6f1e431ed3e2ff0000000000aa36a70400",
+     "pot": "0x0c1bfcb8374907cbe6f0b129a504f4fc7bea279eb9ff0000000000aa36a70500"
+    },
+    "readAt": {
+     "$big": "12281736"
+    },
+    "revealAt": {
+     "$big": "12281649"
+    }
+   },
+   "log": {
+    "roundId": {
+     "$big": "4"
+    },
+    "entries": [
+     {
+      "block": {
+       "$big": "12280997"
+      },
+      "logIndex": 330,
+      "tx": "0xb870842a1a49750b50832866b7fbc1f437fdcf323a47803ceecfa040a5b0b375",
+      "kind": "opened",
+      "pot": "0xffdf7a7044ac3c195fe025aee86bebd5486ac98992ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12281108"
+      },
+      "logIndex": 57,
+      "tx": "0x742a386217ca501fabd2b34907ceb79c234613e3ef97bf2987df97a15af5f720",
+      "kind": "book",
+      "bookId": 8,
+      "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+      "pot": "0x0c1bfcb8374907cbe6f0b129a504f4fc7bea279eb9ff0000000000aa36a70500"
+     },
+     {
+      "block": {
+       "$big": "12281113"
+      },
+      "logIndex": 68,
+      "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 0,
+      "clue": "0x73c79db0b6aba92a2296dd2f13f0587834dca32496ff0000000000aa36a70200",
+      "marker": "0xb7e8badfc772b53096157016761248191df58f6f9aff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281529"
+      },
+      "logIndex": 193,
+      "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 1,
+      "clue": "0x187bc703803b2d7c9b435eb10c8323fe9a90fc7b96ff0000000000aa36a70200",
+      "marker": "0x584b0e6ddc0bb66e08ace1077210e5a6ea5b2bf76fff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281536"
+      },
+      "logIndex": 226,
+      "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 2,
+      "clue": "0x33f249cd968c3b9c7f5c4cd4973a6d03ee184e6f82ff0000000000aa36a70200",
+      "marker": "0x3e47d3fa44c9a857533bc20640932d085af3e0ba49ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281540"
+      },
+      "logIndex": 108,
+      "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 3,
+      "clue": "0xa17f458c9816cafe0f97f2ea0b85eb1b84b50b1032ff0000000000aa36a70200",
+      "marker": "0x2ab5ad29c5e4ce9deb555f5bfb27d9f4a3cf8556d3ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281545"
+      },
+      "logIndex": 96,
+      "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 4,
+      "clue": "0x9801661a352bb8bc30133741252c39b2af9b87b18aff0000000000aa36a70200",
+      "marker": "0xd3f059ef0f5c259a16fa866d68e0bcb17cf03cc771ff0000000000aa36a70400"
+     },
+     {
+      "block": {
+       "$big": "12281551"
+      },
+      "logIndex": 73,
+      "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c",
+      "kind": "dig",
+      "bookId": 8,
+      "digIndex": 5,
+      "clue": "0x68a6dff3aa797cc8f229e95f38c8577135eb5216d0ff0000000000aa36a70200",
+      "marker": "0x105ba03fd2a248a8a200e4a704cf8d6f1e431ed3e2ff0000000000aa36a70400"
+     }
+    ],
+    "complete": true,
+    "scannedTo": {
+     "$big": "12281553"
+    }
+   },
+   "treasure": {
+    "value": 71,
+    "verified": true
+   },
+   "pot": {
+    "value": {
+     "$big": "5000000"
+    },
+    "verified": true
+   },
+   "digs": [
+    {
+     "bookId": 8,
+     "digIndex": 0,
+     "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0",
+     "block": {
+      "$big": "12281113"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 1,
+     "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea",
+     "block": {
+      "$big": "12281529"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 2,
+     "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca",
+     "block": {
+      "$big": "12281536"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 3,
+     "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd",
+     "block": {
+      "$big": "12281540"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 4,
+     "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2",
+     "block": {
+      "$big": "12281545"
+     },
+     "marker": {
+      "value": 0,
+      "verified": true
+     }
+    },
+    {
+     "bookId": 8,
+     "digIndex": 5,
+     "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c",
+     "block": {
+      "$big": "12281551"
+     },
+     "marker": {
+      "value": 8,
+      "verified": true
+     }
+    }
+   ],
+   "winningDig": 5,
+   "winnerFair": true,
+   "books": [
+    {
+     "bookId": 8,
+     "player": "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+     "digs": 6,
+     "published": true,
+     "counted": {
+      "value": true,
+      "verified": true
+     },
+     "dug": [
+      {
+       "index": 0,
+       "square": {
+        "value": 148,
+        "verified": true
+       },
+       "clue": {
+        "value": 1,
+        "verified": true
+       },
+       "clueByRule": 1,
+       "markerByRule": 0,
+       "fair": true,
+       "tx": "0x16586d96deb6809e69578585dd85391d64c8fbfbcad0742fd6c8c64376f7aea0"
+      },
+      {
+       "index": 1,
+       "square": {
+        "value": 121,
+        "verified": true
+       },
+       "clue": {
+        "value": 2,
+        "verified": true
+       },
+       "clueByRule": 2,
+       "markerByRule": 0,
+       "fair": true,
+       "tx": "0x46c4797a44fac80de3c666b0168d611f7f7faf0cd3a4dec26f7341b68a0240ea"
+      },
+      {
+       "index": 2,
+       "square": {
+        "value": 157,
+        "verified": true
+       },
+       "clue": {
+        "value": 0,
+        "verified": true
+       },
+       "clueByRule": 0,
+       "markerByRule": 0,
+       "fair": true,
+       "tx": "0x74bebe235aaceeb5ff3af14bea22d5c269b77d571a34c42f18abd8d1f8f706ca"
+      },
+      {
+       "index": 3,
+       "square": {
+        "value": 55,
+        "verified": true
+       },
+       "clue": {
+        "value": 4,
+        "verified": true
+       },
+       "clueByRule": 4,
+       "markerByRule": 0,
+       "fair": true,
+       "tx": "0x95646c40a4822e364b046343933598f394552b9cf78190e64e7af402f7dee6bd"
+      },
+      {
+       "index": 4,
+       "square": {
+        "value": 56,
+        "verified": true
+       },
+       "clue": {
+        "value": 3,
+        "verified": true
+       },
+       "clueByRule": 3,
+       "markerByRule": 0,
+       "fair": true,
+       "tx": "0xbdead083b96c8a10556ff72488291ac02a0922a26e2ef9f876efbecf0f5205d2"
+      },
+      {
+       "index": 5,
+       "square": {
+        "value": 71,
+        "verified": true
+       },
+       "clue": {
+        "value": 5,
+        "verified": true
+       },
+       "clueByRule": 5,
+       "markerByRule": 8,
+       "fair": true,
+       "tx": "0xecfe69971b575814b3fd480e0c6ccdd3143e9b29320c44658e7f2e6553c4853c"
+      }
+     ],
+     "fair": true
+    }
+   ],
+   "fair": true
+  }
+ }
+}

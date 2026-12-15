@@ -102,6 +102,9 @@ function FooterLinks() {
         <Link className="ck-foot-link" href="/peek" prefetch={false}>
           Try to peek
         </Link>
+        <Link className="ck-foot-link" href="/round" prefetch={false}>
+          Check a round
+        </Link>
         <a className="ck-foot-link" href={`${ETHERSCAN}/address/${SOLO_HUNT_ADDRESS}`} target="_blank" rel="noopener noreferrer">
           Contract on Etherscan
         </a>
@@ -121,16 +124,20 @@ interface LedgerProps {
   onRetry: () => void;
   /** The reveal and publish panels, drawn directly under the steps. */
   actions?: ReactNode;
+  /** The chip above the title. A round's check names its round here. */
+  eyebrow?: string;
+  /** The links under the ledger. A round's check brings its own. */
+  foot?: ReactNode;
 }
 
-export function Ledger({ view, huntId, reduced, onRetry, actions }: LedgerProps) {
+export function Ledger({ view, huntId, reduced, onRetry, actions, eyebrow, foot }: LedgerProps) {
   const notice = view.notice;
   const retry = notice !== null && (notice.kind === "relayer" || notice.kind === "network");
   return (
     <div className="ck-ledger-inner">
       <p className="hero-chip ck-eyebrow">
         <span className="hero-chip-dot" aria-hidden />
-        {huntId === null ? "HUNT · SEPOLIA" : `HUNT #${huntId} · SEPOLIA`}
+        {eyebrow ?? (huntId === null ? "HUNT · SEPOLIA" : `HUNT #${huntId} · SEPOLIA`)}
       </p>
       <Title text={view.title.text} verdict={view.title.verdict} reduced={reduced} />
       <p className="ck-subline">{view.subline}</p>
@@ -163,7 +170,7 @@ export function Ledger({ view, huntId, reduced, onRetry, actions }: LedgerProps)
         </div>
       )}
 
-      <FooterLinks />
+      {foot ?? <FooterLinks />}
     </div>
   );
 }

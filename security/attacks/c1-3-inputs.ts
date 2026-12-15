@@ -14,10 +14,16 @@ import { encrypt, makeSdk } from "./lib/zama.js";
 
 const attack = new Attack("C1.3", "c1-3-inputs", "a dig takes only a fresh input made for this game and this caller");
 
-/** Errors Zama's input verifier and executor raise for an input that is not what the game asked for. */
+/**
+ * Errors Zama's input verifier and executor raise for an input that is not what the game asked for. The three
+ * ECDSA ones come from the signature library the verifier uses: a signature with one bit changed either
+ * recovers some other address (InvalidSigner) or recovers none at all (ECDSAInvalidSignature), and which of
+ * the two depends on the bytes of that fresh signature.
+ */
 const INPUT_REFUSALS = [
   "DeserializingInputProofFail", "EmptyInputProof", "InvalidChainId", "InvalidIndex", "InvalidInputHandle", "InvalidHandleVersion",
   "NotASigner", "InvalidSigner", "SignatureThresholdNotReached", "ZeroSignature", "SignaturesVerificationFailed", "SignatureNotSorted", "InvalidType",
+  "ECDSAInvalidSignature", "ECDSAInvalidSignatureLength", "ECDSAInvalidSignatureS",
 ];
 
 async function main(): Promise<void> {

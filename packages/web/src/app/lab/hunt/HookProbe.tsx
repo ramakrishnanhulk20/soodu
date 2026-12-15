@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { type PublicClient, createPublicClient, http } from "viem";
+import { type PublicClient, createPublicClient } from "viem";
 import { sepolia } from "viem/chains";
 import { GameProviders, useGameWallet } from "@/components/providers/GameProviders";
 import { SOLO_HUNT } from "@/lib/game/contracts";
@@ -9,7 +9,7 @@ import { type HuntChain, UnknownHuntError, parseHuntId, readHunt } from "@/lib/g
 import { timings } from "@/lib/game/timing";
 import { useGame } from "@/lib/game/useGame";
 import { type HuntActionView, useHuntActions } from "@/lib/game/useHuntActions";
-import { rpcUrl } from "@/lib/game/zama";
+import { chainTransport } from "@/lib/game/rpc";
 import { NO_HUNT, chainLines, createStore, cspCount, idParam, plain } from "./probe";
 
 type Mode = "reveal" | "publish" | null;
@@ -37,7 +37,7 @@ let loading = false;
 let pressed = false;
 
 async function load(): Promise<void> {
-  client ??= createPublicClient({ chain: sepolia, transport: http(rpcUrl) }) as PublicClient;
+  client ??= createPublicClient({ chain: sepolia, transport: chainTransport() }) as PublicClient;
   try {
     const huntCount = await client.readContract({ ...SOLO_HUNT, functionName: "huntCount" });
     const huntId = parseHuntId(idParam(), huntCount);

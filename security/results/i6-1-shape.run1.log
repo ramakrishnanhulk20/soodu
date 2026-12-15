@@ -1,0 +1,19 @@
+C6.1 on the island a dig's and an entry's public shape does not depend on any secret
+Run at 2026-11-25T06:05:57.056Z on Sepolia (11155111). Script: security/attacks/i6-1-shape.ts
+
+  the island has seen 2 entries and 3 digs up to block 12207690
+  dig book 1 dig 1: gas used 1765981, calldata 135 zero + 253 other bytes, execution 1740393, first metered call in its block  0xfa69945d92aaa550ee4fedf0c32e6a0be15e1bbaa9f6778e7a63f1c69f774f78
+  dig book 1 dig 2: gas used 1765977, calldata 135 zero + 253 other bytes, execution 1740389, not first metered call in its block  0x8f94835c05e8dab332e00e366ebb6428b73c16579d50110e8f1dbc9a33993a02
+  dig book 1 dig 3: gas used 1765993, calldata 134 zero + 254 other bytes, execution 1740393, first metered call in its block  0xa76f56b8bd5f503921e5939a6c097b0f8f49aa02b6130b88c110f39b045c9e27
+HELD dig (388 bytes of calldata): all 3 emitted the same sequence of events, same emitters, same topics, same data sizes (41 events each)
+HELD dig (388 bytes of calldata), first metered call in its block: all 2 used exactly the same execution gas, 1740393 [book 1 dig 1, book 1 dig 3]
+HELD dig (388 bytes of calldata), not the first metered call in its block: all 1 used exactly the same execution gas, 1740389 [book 1 dig 2]
+  entry book 1: gas used 3287159, calldata 180 zero + 272 other bytes, execution 3261087, first metered call in its block  0x2c588d1e07b1687e99e3690c8209da73a6c20c02c7c893657cbc51cddb05de57
+  entry book 2: gas used 3084842, calldata 178 zero + 274 other bytes, execution 3058746, first metered call in its block  0xc7851153aa7698edcf2e4661a053ce48e0dfcf89582eeabd763d592c3839816d
+SUCCEEDED CHECK FAILED: entry (452 bytes of calldata): all 2 emitted the same sequence of events, same emitters, same topics, same data sizes (49 events each)
+  entry (452 bytes of calldata): 2 entries used 2 distinct execution-gas values, spread 202341: 3058746, 3261087. An entry's gas depends on public state (a first payment to or from a holder writes new token storage), so it is listed, not asserted; the fork test compares an exact and a wrong fee from the same state.
+  what this does not show: which of these digs were hits. The marker says so in public for counted books, by design; the point here is that nothing else in the transaction does.
+
+No transaction was sent in this run.
+RESULT C6.1: ATTACK SUCCEEDED, 1 finding(s) (0 attacks refused, 3 checks held)
+  FINDING CHECK FAILED: entry (452 bytes of calldata): all 2 emitted the same sequence of events, same emitters, same topics, same data sizes (49 events each)

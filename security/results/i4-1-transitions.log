@@ -1,0 +1,51 @@
+I4.1 rounds and books move only along the allowed path, and unknown ids do not exist
+Run at 2026-12-07T05:02:15.898Z on Sepolia (11155111). Script: security/attacks/i4-1-transitions.ts
+
+  the island has opened 5 round(s), round 5 is open, 9 book(s) bought, reveal delay 96 blocks
+REFUSED roundOf(0), a round never opened: reverted UnknownRound
+REFUSED roundHandlesOf(0): reverted UnknownRound
+REFUSED requestReveal(0): reverted NotSettled
+REFUSED confirmReveal(0): reverted NotRevealRequested
+REFUSED claimPayout(0): reverted NoPayoutPending
+REFUSED roundOf(6), a round never opened: reverted UnknownRound
+REFUSED roundHandlesOf(6): reverted UnknownRound
+REFUSED requestReveal(6): reverted NotSettled
+REFUSED confirmReveal(6): reverted NotRevealRequested
+REFUSED claimPayout(6): reverted NoPayoutPending
+REFUSED roundOf(18446744073709551616), a round never opened: reverted UnknownRound
+REFUSED roundHandlesOf(18446744073709551616): reverted UnknownRound
+REFUSED requestReveal(18446744073709551616): reverted NotSettled
+REFUSED confirmReveal(18446744073709551616): reverted NotRevealRequested
+REFUSED claimPayout(18446744073709551616): reverted NoPayoutPending
+REFUSED bookOf(0), a book never bought: reverted UnknownBook
+REFUSED bookHandlesOf(0): reverted UnknownBook
+REFUSED dig with book 0: reverted UnknownBook
+REFUSED publish book 0: reverted UnknownBook
+REFUSED settle through book 0: reverted UnknownBook
+REFUSED bookOf(10), a book never bought: reverted UnknownBook
+REFUSED bookHandlesOf(10): reverted UnknownBook
+REFUSED dig with book 10: reverted UnknownBook
+REFUSED publish book 10: reverted UnknownBook
+REFUSED settle through book 10: reverted UnknownBook
+REFUSED bookOf(4294967295), a book never bought: reverted UnknownBook
+REFUSED bookHandlesOf(4294967295): reverted UnknownBook
+REFUSED dig with book 4294967295: reverted UnknownBook
+REFUSED publish book 4294967295: reverted UnknownBook
+REFUSED settle through book 4294967295: reverted UnknownBook
+HELD exactly one round is open: Revealed 1,3,4; Won 2; Open 5
+HELD every closed round names a winning book of that same round and that book's player; every open round names none (5 rounds read)
+REFUSED opening a round while one is open: reverted RoundAlreadyOpen
+REFUSED requesting the reveal of the open round: reverted NotSettled
+REFUSED confirming a reveal of the open round: reverted NotRevealRequested
+REFUSED claiming the open round's pot: reverted NoPayoutPending
+REFUSED requesting the reveal of round 4 a second time: reverted NotSettled
+REFUSED settling round 4 again through its winning book: reverted RoundNotOpen
+REFUSED confirming the reveal of round 4 a second time: reverted NotRevealRequested
+REFUSED confirming a reveal of round 2 that nobody requested: reverted NotRevealRequested
+REFUSED settling round 2 again through its winning book: reverted RoundNotOpen
+REFUSED digging in round 2 after its settle: reverted RoundNotOpen
+REFUSED publishing a book of round 2 before its reveal: reverted NotRevealed
+NOT TESTED calls out of order on a round at stage RevealRequested: no round is at that stage right now
+
+No transaction was sent in this run.
+RESULT I4.1: REFUSED as expected (41 attacks refused, 2 checks held); NOT TESTED: 1 (calls out of order on a round at stage RevealRequested)

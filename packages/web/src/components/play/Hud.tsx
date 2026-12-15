@@ -214,7 +214,7 @@ function ChainSlot({ slot, reduced }: { slot: Slot & { kind: "progress" | "done"
   );
 }
 
-function RackSlot({ slot, clock, chain, reduced }: { slot: Slot; clock: StageClock; chain: boolean; reduced: boolean }) {
+function RackSlot({ slot, clock, chain, reduced, prizes }: { slot: Slot; clock: StageClock; chain: boolean; reduced: boolean; prizes: boolean }) {
   if (chain && (slot.kind === "progress" || slot.kind === "done")) return <ChainSlot slot={slot} reduced={reduced} />;
   if (slot.kind === "progress") {
     return (
@@ -244,20 +244,21 @@ function RackSlot({ slot, clock, chain, reduced }: { slot: Slot; clock: StageClo
     );
   }
   return (
-    <li className="pl-slot" data-kind={slot.kind} aria-label={`Dig ${slot.number}, prize ${PRIZES[slot.number - 1]}`}>
+    <li className="pl-slot" data-kind={slot.kind} aria-label={prizes ? `Dig ${slot.number}, prize ${PRIZES[slot.number - 1]}` : `Shovel ${slot.number}`}>
       <ShovelIcon size={40} />
       <span className="pl-slot-number">{slot.number}</span>
-      <span className="pl-slot-prize">{PRIZES[slot.number - 1]}</span>
+      {prizes && <span className="pl-slot-prize">{PRIZES[slot.number - 1]}</span>}
     </li>
   );
 }
 
-export function Rack({ view, clock, chain, reduced }: { view: GameView; clock: StageClock; chain: boolean; reduced: boolean }) {
+/** The six shovels of one hunt, or of one book on the island, where a dig has no prize of its own so the slots show none. */
+export function Rack({ view, clock, chain, reduced, prizes = true }: { view: GameView; clock: StageClock; chain: boolean; reduced: boolean; prizes?: boolean }) {
   const slots = slotsOf(view);
   return (
     <ol className="pl-panel pl-rack" aria-label="Your six shovels">
       {slots.map((slot) => (
-        <RackSlot key={slot.number} slot={slot} clock={clock} chain={chain} reduced={reduced} />
+        <RackSlot key={slot.number} slot={slot} clock={clock} chain={chain} reduced={reduced} prizes={prizes} />
       ))}
     </ol>
   );
@@ -314,7 +315,19 @@ function PeekLine({ huntId }: { huntId: bigint | null }) {
   );
 }
 
-export function CounterPanel({ count, reduced, chain, huntId }: { count: number | null; reduced: boolean; chain: boolean; huntId: bigint | null }) {
+export function CounterPanel({
+  count,
+  reduced,
+  chain,
+  huntId,
+  captionBody = CHAIN_VIEW.captionBody,
+}: {
+  count: number | null;
+  reduced: boolean;
+  chain: boolean;
+  huntId: bigint | null;
+  captionBody?: string;
+}) {
   const number = useRef<HTMLSpanElement>(null);
   // Before the first clue the number waits at 256, so the first clue counts down from there.
   useCountUp(count ?? SQUARES, reduced, String, number);
@@ -329,7 +342,7 @@ export function CounterPanel({ count, reduced, chain, huntId }: { count: number 
           <p className="pl-counter-note">{CHAIN_VIEW.counterNote}</p>
           <div className="pl-counter-caption">
             <p className="pl-chain-caption-title">{CHAIN_VIEW.captionTitle}</p>
-            <p className="pl-chain-caption-body">{CHAIN_VIEW.captionBody}</p>
+            <p className="pl-chain-caption-body">{captionBody}</p>
             <PeekLine huntId={huntId} />
           </div>
         </>
@@ -343,11 +356,11 @@ export function CounterPanel({ count, reduced, chain, huntId }: { count: number 
 }
 
 /** What the chain holds, said once under the switch in the sheet while the chain view is on. A desktop says it in the counter panel. */
-export function ChainCaption({ huntId }: { huntId: bigint | null }) {
+export function ChainCaption({ huntId, body = CHAIN_VIEW.captionBody }: { huntId: bigint | null; body?: string }) {
   return (
     <div className="pl-panel pl-chain-caption pl-chain-caption-sheet">
       <p className="pl-chain-caption-title">{CHAIN_VIEW.captionTitle}</p>
-      <p className="pl-chain-caption-body">{CHAIN_VIEW.captionBody}</p>
+      <p className="pl-chain-caption-body">{body}</p>
       <PeekLine huntId={huntId} />
     </div>
   );

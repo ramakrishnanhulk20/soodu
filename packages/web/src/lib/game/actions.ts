@@ -12,7 +12,7 @@ import {
   type ZamaSDK,
   isEncryptedValueZero,
 } from "@zama-fhe/sdk";
-import { type Address, type Hex, type PublicClient, type TransactionReceipt, BaseError, ContractFunctionRevertedError, getAddress, isAddressEqual } from "viem";
+import { type AbiEvent, type Address, type Hex, type PublicClient, type TransactionReceipt, BaseError, ContractFunctionRevertedError, getAddress, isAddressEqual } from "viem";
 import { deployBlock as OUTFITTER_DEPLOY_BLOCK } from "@/data/abi/Outfitter";
 import { abi as zamaHostAbi } from "@/data/abi/ZamaHost";
 import { CHAIN_ID, CUSDT, ENTRY_FEE, GAME_DEPLOY_BLOCK, OUTFITTER, SOLO_HUNT } from "./contracts";
@@ -75,7 +75,7 @@ export class GameError extends Error {
 }
 
 /** The player's call reverted inside a bundle that itself succeeded. */
-class BundleRevert extends Error {
+export class BundleRevert extends Error {
   readonly errorName: string | undefined;
 
   constructor(errorName: string | undefined) {
@@ -85,7 +85,8 @@ class BundleRevert extends Error {
   }
 }
 
-type Action = "load" | "outfit" | "start" | "dig" | "open" | "permit" | "finish" | "claim" | "reveal" | "publish";
+export type ActionName = "load" | "outfit" | "start" | "dig" | "open" | "permit" | "finish" | "claim" | "reveal" | "publish";
+type Action = ActionName;
 
 const SOMETHING_WRONG = "Something went wrong.";
 const START_WRONG = "Something went wrong starting the hunt.";
@@ -181,7 +182,7 @@ async function explainRevert(s: GameSession, name: string | undefined, action: A
 }
 
 /** Maps any failure of an action to a GameError with a fixed message. */
-async function explain(s: GameSession, error: unknown, action: Action): Promise<GameError> {
+export async function explain(s: GameSession, error: unknown, action: Action): Promise<GameError> {
   if (error instanceof GameError) return error;
   if (error instanceof BundleRevert) return explainRevert(s, error.errorName, action, error);
   if (error instanceof SendError) {
@@ -225,7 +226,7 @@ function assertWalletOnSepolia(s: GameSession): void {
 }
 
 /** Waits until the RPC's latest block is at least `block`, and returns that latest block. */
-async function waitForBlock(publicClient: PublicClient, block: bigint): Promise<bigint> {
+export async function waitForBlock(publicClient: PublicClient, block: bigint): Promise<bigint> {
   const startedAt = Date.now();
   for (;;) {
     try {
@@ -242,7 +243,7 @@ async function waitForBlock(publicClient: PublicClient, block: bigint): Promise<
 }
 
 /** "Two confirmations": the latest block is at least the receipt's block plus 1 (ARCHITECTURE d). */
-function twoConfirmations(publicClient: PublicClient, receipt: TransactionReceipt): Promise<bigint> {
+export function twoConfirmations(publicClient: PublicClient, receipt: TransactionReceipt): Promise<bigint> {
   return waitForBlock(publicClient, receipt.blockNumber + 1n);
 }
 
@@ -257,7 +258,7 @@ function clearOf(values: Record<string, unknown>, handle: Hex): bigint {
 }
 
 /** A contract revert the ABI decodes is a final answer; nothing else is. */
-function isDecodedRevert(error: unknown): boolean {
+export function isDecodedRevert(error: unknown): boolean {
   if (!(error instanceof BaseError)) return false;
   const reverted = error.walk((e) => e instanceof ContractFunctionRevertedError);
   return reverted instanceof ContractFunctionRevertedError && reverted.data !== undefined;
@@ -279,7 +280,7 @@ function isFinalOpenError(error: unknown): boolean {
  * contract revert or an error that needs the player (ARCHITECTURE d5). A broken transport key clears the
  * player's keys and permits so the next open starts clean.
  */
-async function openPrivately(s: GameSession, handle: Hex, contractAddress: Address, sealed: string): Promise<bigint> {
+export async function openPrivately(s: GameSession, handle: Hex, contractAddress: Address, sealed: string): Promise<bigint> {
   const startedAt = Date.now();
   for (;;) {
     const left = OPEN_RETRY_FOR_MS - (Date.now() - startedAt);
@@ -325,7 +326,7 @@ export async function hasPermit(s: GameSession): Promise<boolean> {
   }
 }
 
-type Landed = { hash: Hex; receipt: TransactionReceipt };
+export type Landed = { hash: Hex; receipt: TransactionReceipt };
 
 const OUTFITTED = OUTFITTER.abi.find((item) => item.type === "event" && item.name === "Outfitted")!;
 const HUNT_STARTED = SOLO_HUNT.abi.find((item) => item.type === "event" && item.name === "HuntStarted")!;
@@ -360,7 +361,7 @@ async function recheck(s: GameSession, find: () => Promise<Hex | undefined>): Pr
  * succeeded. A revert inside the bundle becomes a BundleRevert with its decoded name; a send that threw or
  * never settled is rechecked on chain with `find`.
  */
-async function sendAndLand<T extends TargetName, N extends WriteName<T>>(
+export async function sendAndLand<T extends TargetName, N extends WriteName<T>>(
   s: GameSession,
   call: { target: T; functionName: N; args: WriteArgs<T, N> },
   find: (fromBlock: bigint) => Promise<Hex | undefined>,
@@ -384,17 +385,22 @@ async function sendAndLand<T extends TargetName, N extends WriteName<T>>(
  * with everything rebuilt (a fresh encryption for dig and start). A second busy or undecoded failure gets
  * the line section e gives for it.
  */
-async function withOneResend<T>(s: GameSession, action: Action, onState: OnState | undefined, attempt: () => Promise<T>): Promise<T> {
+function withOneResend<T>(s: GameSession, action: Action, onState: OnState | undefined, attempt: () => Promise<T>): Promise<T> {
+  return resendOnce((error) => explain(s, error, action), onState, attempt);
+}
+
+/** The one-resend rule itself, for any game: `explainIt` gives each failure its fixed line and says whether to send again. */
+export async function resendOnce<T>(explainIt: (error: unknown) => Promise<GameError>, onState: OnState | undefined, attempt: () => Promise<T>): Promise<T> {
   try {
     return await attempt();
   } catch (first) {
-    const explained = await explain(s, first, action);
+    const explained = await explainIt(first);
     if (explained.retry === undefined) throw explained;
     onState?.(explained.message);
     try {
       return await attempt();
     } catch (second) {
-      const again = await explain(s, second, action);
+      const again = await explainIt(second);
       if (again.retry === "busy") throw new GameError(again.code, "Try again in a minute.", { cause: second });
       if (again.retry === "undecoded") throw new GameError(again.code, ZAMA_REFUSED, { cause: second });
       throw new GameError(again.code, again.message, { cause: second });
@@ -420,17 +426,9 @@ export async function outfit(s: GameSession, onState?: OnState): Promise<{ hash:
   });
 }
 
-type LogQuery = {
+export type LogQuery = {
   address: Address;
-  event:
-    | typeof OUTFITTED
-    | typeof HUNT_STARTED
-    | typeof DUG
-    | typeof HUNT_FINISHED
-    | typeof PAYOUT_CLAIMED
-    | typeof REVEAL_REQUESTED
-    | typeof TREASURE_REVEALED
-    | typeof HUNT_PUBLISHED;
+  event: AbiEvent;
   args: Record<string, unknown>;
   fromBlock: bigint;
   toBlock?: bigint;
@@ -438,7 +436,7 @@ type LogQuery = {
 };
 
 /** Decoded logs of one event from `address` only: any contract can emit an event with the same signature. */
-type FoundLog = { args: Record<string, unknown>; transactionHash: Hex | null; blockNumber: bigint | null };
+export type FoundLog = { args: Record<string, unknown>; transactionHash: Hex | null; blockNumber: bigint | null };
 
 async function readLogs(s: GameSession, query: LogQuery): Promise<FoundLog[]> {
   const logs = await s.publicClient.getLogs({
@@ -456,7 +454,7 @@ async function readLogs(s: GameSession, query: LogQuery): Promise<FoundLog[]> {
 }
 
 /** The transaction of the one matching log from `address` since `fromBlock`, or undefined. */
-async function logHash(s: GameSession, query: LogQuery): Promise<Hex | undefined> {
+export async function logHash(s: GameSession, query: LogQuery): Promise<Hex | undefined> {
   const matching = await readLogs(s, query);
   return matching.length === 1 ? (matching[0]!.transactionHash ?? undefined) : undefined;
 }
@@ -481,7 +479,7 @@ export async function openBalance(s: GameSession, options: { afterBlock?: bigint
   }
 }
 
-function checkedInput(result: { encryptedValues: readonly Hex[]; inputProof: Hex }): { handle: Hex; proof: Hex } {
+export function checkedInput(result: { encryptedValues: readonly Hex[]; inputProof: Hex }): { handle: Hex; proof: Hex } {
   const handle = result.encryptedValues[0];
   if (result.encryptedValues.length !== 1 || handle === undefined || !HANDLE.test(handle)) throw new GameError("bad-input", SOMETHING_WRONG);
   if (!/^0x[0-9a-fA-F]+$/.test(result.inputProof) || result.inputProof.length <= 2) throw new GameError("bad-input", SOMETHING_WRONG);
@@ -677,7 +675,7 @@ const READ_TRIES = 3;
  * windows at a time and returned in block order. One window after another, the month of blocks between the
  * deploy and judging would add about 10 s to every scan.
  */
-async function scanLogs(s: GameSession, query: Omit<LogQuery, "fromBlock" | "toBlock">, fromBlock: bigint, toBlock: bigint): Promise<FoundLog[]> {
+export async function scanLogs(s: GameSession, query: Omit<LogQuery, "fromBlock" | "toBlock">, fromBlock: bigint, toBlock: bigint): Promise<FoundLog[]> {
   const windows: { fromBlock: bigint; toBlock: bigint }[] = [];
   for (let from = fromBlock; from <= toBlock; from += LOG_WINDOW_BLOCKS) {
     const last = from + LOG_WINDOW_BLOCKS - 1n;
@@ -862,7 +860,7 @@ const SECONDS_PER_BLOCK = 12;
 const UNVERIFIED = "Unverified: Zama's signatures do not match these values.";
 
 /** The decoded contract error a send met, in its simulation or inside the bundle. */
-function revertNameOf(error: unknown): string | undefined {
+export function revertNameOf(error: unknown): string | undefined {
   if (error instanceof SendError) return error.errorName;
   if (error instanceof BundleRevert) return error.errorName;
   return undefined;

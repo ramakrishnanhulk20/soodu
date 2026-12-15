@@ -70,7 +70,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 /** One printable line for the console only, never the page: which library error ended an action, for debugging. */
-function diagnostic(error: unknown): string {
+export function diagnostic(error: unknown): string {
   const parts: string[] = [];
   let current: unknown = error;
   for (let depth = 0; current && typeof current === "object" && depth < 6; depth++) {

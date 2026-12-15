@@ -51,8 +51,17 @@ async function main(): Promise<void> {
   const ownFinish = await tryAs(wallet.address, "finish", [liveId]);
   attack.check(!ownFinish.reverted, "live -> finished by the player is allowed at any time (eth_call, not sent)", ownFinish.reverted ? ownFinish.detail : "");
 
-  // Finished, reveal not yet requested.
-  const finished = await ensureHunt(c, "UW", { finished: true });
+  // Finished, reveal not yet requested. The whole-balance hunt is used the first time. Later scripts reveal the
+  // wallet's finished hunts one by one, so on a later run another finished hunt of the wallet stands in.
+  let finished = await ensureHunt(c, "UW", { finished: true });
+  if ((await huntOf(chain, BigInt(finished.huntId))).stage !== "Finished") {
+    for (const other of Object.values(c.journal.hunts)) {
+      if (other.finish && (await huntOf(chain, BigInt(other.huntId))).stage === "Finished") {
+        finished = other;
+        break;
+      }
+    }
+  }
   const finishedId = BigInt(finished.huntId);
   const finishedState = await huntOf(chain, finishedId);
   const delay = await chain.read<bigint>(scope.game, gameAbi, "revealDelay");
@@ -74,8 +83,18 @@ async function main(): Promise<void> {
     attack.expectRevert("finished: anyone requests the reveal before the delay has passed", await tryAs(stranger, "requestReveal", [finishedId]), ["RevealTooEarly"]);
   }
 
-  // Reveal requested, not yet confirmed.
-  const requested = await ensureRevealRequested(c, await ensureHunt(c, "U4", { finished: true }));
+  // Reveal requested, not yet confirmed. The unpaid hunt is used the first time. Once it is revealed, a spare
+  // hunt of the wallet takes its place: one already waiting in that stage, or a finished spare whose reveal
+  // is requested here. The hunt used for the finished stage above is never taken.
+  let requested = await ensureRevealRequested(c, await ensureHunt(c, "U4", { finished: true }));
+  if ((await huntOf(chain, BigInt(requested.huntId))).stage !== "RevealRequested") {
+    const spares = Object.values(c.journal.hunts).filter((h) => h.kind.startsWith("S") && h.finish && h.huntId !== finished.huntId);
+    const stages = await Promise.all(spares.map(async (h) => (await huntOf(chain, BigInt(h.huntId))).stage));
+    const waiting = spares.find((_, i) => stages[i] === "RevealRequested");
+    const ready = spares.find((_, i) => stages[i] === "Finished");
+    if (waiting) requested = waiting;
+    else if (ready) requested = await ensureRevealRequested(c, ready);
+  }
   const requestedId = BigInt(requested.huntId);
   const requestedState = await huntOf(chain, requestedId);
   attack.note(`reveal requested: hunt ${requestedId} (${requested.kind})${requested.reveal ? `, ${attack.tx("requestReveal", requested.reveal.tx)}` : ""}`);

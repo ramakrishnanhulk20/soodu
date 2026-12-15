@@ -156,7 +156,7 @@ function main(): void {
   const relayerUrl = fheSepolia.relayerUrl.replace(/\/+$/, "");
   if (!/^https:\/\/[a-z0-9.-]+$/.test(relayerUrl)) fail(`the SDK preset's relayer URL ${relayerUrl} is not a plain https origin`);
 
-  const project = (name: "SoloHunt" | "Outfitter"): AbiFile => {
+  const project = (name: "SoloHunt" | "Outfitter" | "SharedIsland"): AbiFile => {
     const source = `artifacts/contracts/${name}.sol/${name}.json`;
     return {
       contractName: name,
@@ -213,6 +213,7 @@ function main(): void {
 
   const files: Record<string, AbiFile> = {
     "SoloHunt.json": project("SoloHunt"),
+    "SharedIsland.json": project("SharedIsland"),
     "Outfitter.json": project("Outfitter"),
     "cUSDT.json": cusdt,
     "KMSVerifier.json": kmsVerifier,

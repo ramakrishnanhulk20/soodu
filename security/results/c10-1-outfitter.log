@@ -1,5 +1,5 @@
 C10.1 the Outfitter keeps nothing, pays fixed amounts, and reaches only its two tokens and the game
-Run at 2026-11-23T09:37:49.912Z on Sepolia (11155111). Script: security/attacks/c10-1-outfitter.ts
+Run at 2026-12-06T19:07:45.356Z on Sepolia (11155111). Script: security/attacks/c10-1-outfitter.ts
 
 HELD the Outfitter's three fixed addresses are the mock USDT, cUSDT and the game in the deployment record
 HELD the amounts are constants: 100 cUSDT per outfit, 100,000 cUSDT per fundBank [100000000, 100000000000]
@@ -14,7 +14,7 @@ HELD fundBank moved mock USDT exactly three times, 100,000 each: minted to the O
 HELD the game logged one Funded event for exactly 100,000 cUSDT from the Outfitter
 HELD the only cUSDT minted by fundBank went to the game
 HELD every log of the fundBank came from the tokens, the game, the Outfitter or a Zama host contract [strangers: []]
-HELD outfit is open to anyone: a fresh address's call would succeed (eth_call, nothing sent) [0xC8194b92096b3A587dFBa10cb1798dE6F56AB8c5]
+HELD outfit is open to anyone: a fresh address's call would succeed (eth_call, nothing sent) [0xF1fc9972D4E3307D498efD116Cd45B5b77228820]
   not covered here: a donation. Anyone can send mock USDT or cUSDT straight to the Outfitter, and it would sit there for good (no rescue). That breaks no call and moves nobody's money.
 
 No transaction was sent in this run.
