@@ -24,4 +24,8 @@ export const TEAM_WALLETS: readonly `0x${string}`[] = [
   "0x6C9B61633E7b1445861361aD7Cb86461cE7C6e18",
   // Island books 7 and 8, a guest wallet made while testing the island in a browser.
   "0x4072E94E66F263EB3BD03f7772bE7E7bE0ca321A",
+  // Hunt 30, a guest wallet made while recording the demo video on the live site.
+  "0x1deEB2e3eBc2D289eeAb909d5FF5E446dd5519Ec",
+  // Hunt 31 and island book 10, the guest wallet the demo video was recorded with.
+  "0x1cc3D3f29C6ECFc55FaB6AbC62f110Ba6bc49626",
 ];

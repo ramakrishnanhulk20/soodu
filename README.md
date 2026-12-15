@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="{{LIVE_URL}}">Live app</a> ·
-  <a href="{{LIVE_URL}}/docs">Docs</a> ·
-  <a href="{{LIVE_URL}}/island">The shared island</a> ·
-  <a href="{{LIVE_URL}}/hunt/23">Check a real hunt</a> ·
-  <a href="{{LIVE_URL}}/round/4">Check a real round</a> ·
-  <a href="{{LIVE_URL}}/peek">Try to peek</a>
+  <a href="https://soodu.vercel.app">Live app</a> ·
+  <a href="https://soodu.vercel.app/docs">Docs</a> ·
+  <a href="https://soodu.vercel.app/island">The shared island</a> ·
+  <a href="https://soodu.vercel.app/hunt/23">Check a real hunt</a> ·
+  <a href="https://soodu.vercel.app/round/4">Check a real round</a> ·
+  <a href="https://soodu.vercel.app/peek">Try to peek</a>
 </p>
 
 <p align="center">
@@ -31,9 +31,9 @@ Built for the Zama Developer Program, Mainnet Season 5, Confidential Gaming boun
 
 | What | Where |
 | --- | --- |
-| The game | {{LIVE_URL}} |
-| The shared island, its second game | {{LIVE_URL}}/island |
-| Docs, inside the app | {{LIVE_URL}}/docs |
+| The game | https://soodu.vercel.app |
+| The shared island, its second game | https://soodu.vercel.app/island |
+| Docs, inside the app | https://soodu.vercel.app/docs |
 | Network | Ethereum Sepolia, chain id 11155111 |
 | SoloHunt, the solo hunt's contract | [`0x99c4de5428523De28A268669B50BB8a431D7AD81`](https://sepolia.etherscan.io/address/0x99c4de5428523De28A268669B50BB8a431D7AD81#code), source verified |
 | SharedIsland, the shared island's contract | [`0xFF32579cff9E2eC852b68722524f26b0017E12bD`](https://sepolia.etherscan.io/address/0xFF32579cff9E2eC852b68722524f26b0017E12bD#code), source verified |
@@ -273,14 +273,14 @@ Every move not on this diagram reverts too. The island's owner can pause new boo
 
 No wallet, no extension and no test ETH are needed for any of these steps.
 
-1. Open [the game]({{LIVE_URL}}/play) and press **Play as guest**, then **Start a hunt**. The first start also gives you 100 test cUSDT, and takes about 45 seconds: it mints the test money, seals your fee and sends it.
+1. Open [the game](https://soodu.vercel.app/play) and press **Play as guest**, then **Start a hunt**. The first start also gives you 100 test cUSDT, and takes about 70 seconds (68 in our recorded run as a brand-new guest): it mints the test money, seals your fee and sends it.
 2. Tap a square, then press the button that names it, for example **Dig G5**. About 40 seconds later the clue appears and the squares the treasure can no longer be under go dark.
 3. Under the Soodu logo, switch from **You see** to **Chain sees**. That is everything Sepolia holds about your hunt: random-looking numbers, each linked to its transaction.
 4. In that view, follow **Try to peek** and press **Try everything**. Your browser attacks your own live hunt and every attempt is refused.
-5. Open [hunt 23]({{LIVE_URL}}/hunt/23). It was played in a browser, found the treasure on dig 5 and won 3 cUSDT. The page reads it from Sepolia, checks Zama's signatures and ticks every clue against the contract's own rule, ending in **Fair.**
-6. Open [round 4]({{LIVE_URL}}/round/4) of the shared island. One book played it and found the treasure at H5 on its sixth dig, for a pot of 5 cUSDT. Your browser opens the pot, the marker after every dig and the published book through Zama, checks the key holders' signatures and ends in **Fair.** In our run that took about 17 seconds.
-7. Open [the shared island]({{LIVE_URL}}/island). It shows the open round and its pot, opened by Zama and checked in your browser. To race for it, press **Buy a book · 5 cUSDT**, which takes about 40 seconds, then dig as in step 2.
-8. Open [the docs]({{LIVE_URL}}/docs). The first page maps the six judging criteria to the clicks you just made.
+5. Open [hunt 23](https://soodu.vercel.app/hunt/23). It was played in a browser, found the treasure on dig 5 and won 3 cUSDT. The page reads it from Sepolia, checks Zama's signatures and ticks every clue against the contract's own rule, ending in **Fair.**
+6. Open [round 4](https://soodu.vercel.app/round/4) of the shared island. One book played it and found the treasure at H5 on its sixth dig, for a pot of 5 cUSDT. Your browser opens the pot, the marker after every dig and the published book through Zama, checks the key holders' signatures and ends in **Fair.** In our run that took about 17 seconds.
+7. Open [the shared island](https://soodu.vercel.app/island). It shows the open round and its pot, opened by Zama and checked in your browser. To race for it, press **Buy a book · 5 cUSDT**, which takes about 40 seconds, then dig as in step 2.
+8. Open [the docs](https://soodu.vercel.app/docs). The first page maps the six judging criteria to the clicks you just made.
 
 A whole hunt of your own takes four to five minutes, and its treasure can be revealed about 19 minutes after it ends. Hunt 23 and round 4 are there so you do not have to wait.
 
@@ -710,7 +710,7 @@ This is a self-audit by the team that wrote the code. It is not an independent a
 - With wallet popups off, the site signs for the embedded wallets it serves. The site limits what it will sign, and the wallets hold test money only.
 - The game has never held real money.
 
-The full list is in the threat model and on the [security page of the docs]({{LIVE_URL}}/docs/security).
+The full list is in the threat model and on the [security page of the docs](https://soodu.vercel.app/docs/security).
 
 ## Licence
 
